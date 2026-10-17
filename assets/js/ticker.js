@@ -58,6 +58,11 @@
     const header = document.querySelector('.header');
     if (header) {
       header.insertBefore(bar, header.firstChild);
+      const updateHeaderHeight = () => {
+        document.documentElement.style.setProperty('--header-total-height', header.offsetHeight + 'px');
+      };
+      updateHeaderHeight();
+      window.addEventListener('resize', updateHeaderHeight, { passive: true });
     } else {
       document.body.insertBefore(bar, document.body.firstChild);
     }

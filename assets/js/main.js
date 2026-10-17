@@ -11,10 +11,21 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll();
 });
 
-/* Sticky Header on Scroll */
+/* Sticky Header & Dynamic Height Synchronizer */
 function initStickyHeader() {
   const header = document.querySelector('.header');
   if (!header) return;
+
+  function syncHeaderHeight() {
+    const h = header.offsetHeight;
+    if (h > 0) {
+      document.documentElement.style.setProperty('--header-total-height', h + 'px');
+    }
+  }
+
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight, { passive: true });
+  window.addEventListener('orientationchange', () => setTimeout(syncHeaderHeight, 150));
 
   window.addEventListener('scroll', () => {
     if (window.scrollY > 30) {
@@ -22,24 +33,39 @@ function initStickyHeader() {
     } else {
       header.classList.remove('scrolled');
     }
-  });
+  }, { passive: true });
 }
 
-/* Mobile Navigation Toggle */
+/* Mobile Navigation Toggle with Backdrop & Smooth Accordion */
 function initMobileNav() {
   const toggleBtn = document.querySelector('.mobile-toggle');
   const navMenu = document.querySelector('.nav-menu');
   if (!toggleBtn || !navMenu) return;
 
+  // Ensure high-end blurred backdrop overlay
+  let backdrop = document.querySelector('.nav-backdrop');
+  if (!backdrop) {
+    backdrop = document.createElement('div');
+    backdrop.className = 'nav-backdrop';
+    document.body.appendChild(backdrop);
+  }
+
   function closeMenu() {
     navMenu.classList.remove('open');
     toggleBtn.classList.remove('active');
+    if (backdrop) backdrop.classList.remove('active');
     document.body.style.overflow = '';
   }
 
   function openMenu() {
+    // Re-verify exact header height right before opening
+    const header = document.querySelector('.header');
+    if (header) {
+      document.documentElement.style.setProperty('--header-total-height', header.offsetHeight + 'px');
+    }
     navMenu.classList.add('open');
     toggleBtn.classList.add('active');
+    if (backdrop) backdrop.classList.add('active');
     document.body.style.overflow = 'hidden';
   }
 
@@ -52,8 +78,13 @@ function initMobileNav() {
     }
   });
 
-  // Handle dropdown accordions on mobile
-  navMenu.querySelectorAll('.nav-item').forEach(item => {
+  if (backdrop) {
+    backdrop.addEventListener('click', closeMenu);
+  }
+
+  // Handle dropdown accordions on mobile with smooth toggle
+  const navItems = navMenu.querySelectorAll('.nav-item');
+  navItems.forEach(item => {
     const link = item.querySelector('.nav-link');
     const dropdown = item.querySelector('.dropdown-menu');
     if (dropdown && link) {
@@ -61,7 +92,12 @@ function initMobileNav() {
         if (window.innerWidth <= 860) {
           e.preventDefault();
           e.stopPropagation();
-          item.classList.toggle('open');
+          const isOpen = item.classList.contains('open');
+          // Close other open accordions for clean single-view accordion
+          navItems.forEach(otherItem => {
+            if (otherItem !== item) otherItem.classList.remove('open');
+          });
+          item.classList.toggle('open', !isOpen);
         }
       });
     } else if (link) {
@@ -73,11 +109,15 @@ function initMobileNav() {
     }
   });
 
-  // Dropdown item links navigate and close menu
+  // Dropdown item links navigate smoothly
   navMenu.querySelectorAll('.dropdown-link').forEach(dLink => {
-    dLink.addEventListener('click', () => {
+    dLink.addEventListener('click', (e) => {
       if (window.innerWidth <= 860) {
-        closeMenu();
+        dLink.classList.add('tap-active');
+        // Allow a quick micro-tick so the user sees their selection before navigation
+        setTimeout(() => {
+          closeMenu();
+        }, 80);
       }
     });
   });
@@ -90,7 +130,7 @@ function initMobileNav() {
       <a href="#" class="btn btn-gold btn-block" data-open-modal="account">Open Live Account</a>
       <div class="mobile-menu-meta">
         <span>Raw Spreads from 0.0 Pips</span>
-        <span>•</span>
+        <span>&bull;</span>
         <span>24/7 Support</span>
       </div>
     `;

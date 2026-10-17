@@ -14,7 +14,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const el = document.getElementById(targetId);
     if (!el) return;
 
-    const headerHeight = 68;
+    // Close mobile nav menu if open
+    const navMenu = document.querySelector('.nav-menu');
+    const toggleBtn = document.querySelector('.mobile-toggle');
+    const backdrop = document.querySelector('.nav-backdrop');
+    if (navMenu && navMenu.classList.contains('open')) {
+      navMenu.classList.remove('open');
+      if (toggleBtn) toggleBtn.classList.remove('active');
+      if (backdrop) backdrop.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    const header = document.querySelector('.header');
+    const headerHeight = header ? header.offsetHeight : 96;
     const stickyHeight = stickyBar ? stickyBar.offsetHeight : 42;
     const totalOffset = headerHeight + stickyHeight + 14;
 

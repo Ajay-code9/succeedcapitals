@@ -13,7 +13,9 @@ const targets = [
   { url: 'http://localhost:3000/compare-accounts.html', name: 'hero_compare_desktop', w: 1440, h: 900 },
   { url: 'http://localhost:3000/compare-accounts.html', name: 'hero_compare_mobile', w: 375, h: 812 },
   { url: 'http://localhost:3000/why-choose-spike.html', name: 'hero_why_desktop', w: 1440, h: 900 },
-  { url: 'http://localhost:3000/why-choose-spike.html', name: 'hero_why_mobile', w: 375, h: 812 }
+  { url: 'http://localhost:3000/why-choose-spike.html', name: 'hero_why_mobile', w: 375, h: 812 },
+  { url: 'http://localhost:3000/spike-in-numbers.html', name: 'hero_numbers_desktop', w: 1440, h: 900 },
+  { url: 'http://localhost:3000/spike-in-numbers.html', name: 'hero_numbers_mobile', w: 375, h: 812 }
 ];
 
 for (const t of targets) {

@@ -2934,3 +2934,40 @@
   #open-account .open-account-actions-row > a { font-size: 0.82rem; min-height: 40px; padding: 7px 16px; }
   #open-account .open-account-trust-footer { font-size: 0.72rem; gap: 8px; flex-wrap: wrap; justify-content: center; }
 }
+
+/* Preserve the supplied banner's proportions and center its overlay content. */
+#open-account.section-open-account-banner {
+  background-image: url('../../public/homepage-images/banner.png');
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat;
+  background-color: #faf7f0;
+  aspect-ratio: 1916 / 472;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: 18px 20px;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#open-account .open-account-center-wrap { width: 68%; max-width: 1000px; margin: 0 auto; padding: 0; }
+#open-account .open-account-tag-pill { margin-bottom: 14px; }
+#open-account .open-account-title { font-size: clamp(1.8rem, 2.8vw, 3.15rem); margin-bottom: 12px; }
+#open-account .open-account-subtitle { font-size: clamp(.95rem, 1.2vw, 1.2rem); margin-bottom: 20px; line-height: 1.55; }
+#open-account .open-account-actions-row { margin-bottom: 18px; }
+#open-account .open-account-trust-footer { font-size: clamp(.68rem, .9vw, .88rem); }
+@media (max-width: 900px) {
+  #open-account.section-open-account-banner { aspect-ratio: auto; min-height: 380px; padding: 36px 20px; }
+  #open-account .open-account-center-wrap { width: 100%; max-width: 620px; }
+}
+@media (max-width: 640px) {
+  #open-account.section-open-account-banner { min-height: 440px; padding: 32px 20px; }
+  #open-account .open-account-center-wrap { padding: 22px 12px; background: rgba(250,247,240,.88) !important; border-radius: 16px; }
+  #open-account .open-account-title { font-size: clamp(1.8rem, 7.4vw, 2.3rem); }
+  #open-account .open-account-subtitle { font-size: 1rem; }
+  #open-account .open-account-trust-footer { font-size: .78rem; }
+}
+#open-account .open-account-center-wrap { transform: none; }

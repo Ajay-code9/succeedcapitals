@@ -1,0 +1,63 @@
+/* Shared SPIKE inner-page system. Intentionally excluded from the homepage. */
+.premium-account .account-page{--inner-ink:#101720;--inner-copy:#505c69;--inner-gold:#a8792d;background:#f7f5f0;color:var(--inner-ink)}
+.premium-account .account-page .ac-container{max-width:1340px;width:calc(100% - 80px)}
+.premium-account .account-page .ac-hero,.premium-account .account-page .pr-hero{padding:64px 0 80px;background:#efece4}
+.premium-account .account-page .ac-hero-grid,.premium-account .account-page .pf-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:64px;align-items:center}
+.premium-account .account-page h1{font-size:clamp(2.7rem,4.1vw,4.1rem);line-height:1.12;letter-spacing:-.05em;max-width:15ch;text-wrap:balance}
+.premium-account .account-page h2{font-size:clamp(2rem,3vw,2.85rem);line-height:1.2;text-wrap:balance}
+.premium-account .account-page h3{line-height:1.4}
+.premium-account .account-page p,.premium-account .account-page li{font-size:1rem;line-height:1.85}
+.premium-account .account-page p{color:var(--inner-copy)}
+.premium-account .account-page .ac-hero p,.premium-account .account-page .pr-hero>.ac-container>.ac-hero-grid p{font-size:1.08rem;line-height:1.85;max-width:49ch;margin:0 0 30px}
+.premium-account .account-page .ac-eyebrow{font-size:.73rem;letter-spacing:.15em;color:var(--inner-gold);line-height:1.65;margin-bottom:20px}
+.premium-account .account-page em{color:#ad8138}
+.premium-account .account-page .ac-breadcrumb{font-size:.8rem;margin-bottom:32px;color:#68717c}
+.premium-account .account-page .ac-button{font-size:.94rem;min-height:50px;padding:14px 22px;border-radius:9px;color:#17202a;border-color:#18212e30;line-height:1.5;text-align:center}
+.premium-account .account-page .ac-primary{background:var(--gold-gradient);border-color:#d6ac55;color:#17130c;box-shadow:0 8px 22px #b98e2b12}
+.premium-account .account-page .ac-text-link{font-size:.94rem;color:#9b702c;line-height:1.6}
+.premium-account .account-page .ac-hero-actions{gap:18px 24px}
+.premium-account .account-page .ac-hero-foot{font-size:.8rem;color:#65707c;line-height:1.7}
+.inner-hero-media{position:relative;width:100%;margin:0;border:1px solid #b28b4655;border-radius:22px;overflow:hidden;background:#0e131c;box-shadow:0 20px 48px #10172014;align-self:center}
+.inner-hero-media img{display:block;width:100%;height:auto;aspect-ratio:var(--hero-ratio,auto);object-fit:contain}
+.inner-hero-media figcaption{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;color:#cbaa67;background:#0e131c;font-size:.58rem;letter-spacing:.14em;font-weight:700;line-height:1.6;border-top:1px solid #b28b4625}
+.premium-account .account-page .fx-section,.premium-account .account-page .pf-section,.premium-account .account-page .pt-section,.premium-account .account-page .rh-section,.premium-account .account-page .ac-tiers,.premium-account .account-page .ac-start,.premium-account .account-page .mh-directory,.premium-account .account-page .mk-examples,.premium-account .account-page .mk-contract{padding-top:88px;padding-bottom:88px}
+.premium-account .account-page .ac-section-head{max-width:740px;margin-bottom:44px}
+.premium-account .account-page .ac-section-head p{max-width:62ch;margin-inline:auto}
+.premium-account .account-page .fx-overview{gap:64px}
+.premium-account .account-page .fx-overview .fx-lead{font-size:1.2rem;color:#26323f}
+.premium-account .account-page .fx-dark,.premium-account .account-page .ac-platforms,.premium-account .account-page .pt-dark{background:#0e131c;color:#f8f5ee}
+.premium-account .account-page :is(.fx-dark,.ac-platforms,.pt-dark) p,.premium-account .account-page :is(.fx-dark,.ac-platforms,.pt-dark) li{color:#b4bdca}
+.premium-account .account-page :is(.fx-dark,.ac-platforms,.pt-dark) .ac-text-link{color:#e5b869}
+.premium-account .account-page :is(.fx-dark,.ac-platforms,.pt-dark) .ac-eyebrow{color:#e5b869}
+.premium-account .account-page .ac-faq-section{padding:80px 0}
+.premium-account .account-page .ac-faq summary{font-size:1rem;padding:23px 0}
+.premium-account .account-page .ac-faq p{font-size:.96rem}
+.premium-account .account-page .ac-close{padding:72px 0;background:#ebe5d8}
+.premium-account .account-page .ac-close p{max-width:62ch;margin:0 auto 28px}
+.premium-account .account-page .rh-hero{text-align:left;max-width:1340px}
+.premium-account .account-page .rh-hero h1,.premium-account .account-page .rh-hero p{margin-left:0;margin-right:0}
+.premium-account .account-page .rh-hero .ac-hero-actions{justify-content:flex-start}
+.premium-account .account-page .rh-overview{margin-top:44px}
+.premium-account .account-page .pr-campaign-grid{margin-top:56px}
+.premium-account .account-page .pr-heading{max-width:none;margin:0;text-align:left}
+.premium-account .account-page :is(.tier-card,.pf-download-grid article,.mk-grid article,.mh-card,.eq-company,.cr-asset){border-color:#14213120}
+.premium-account .account-page :is(.tier-card,.pf-download-grid article,.mh-card){padding:30px}
+.premium-account .account-page .tier-card h3{min-height:0}
+.premium-account .account-page .tier-card :is(dt,dd){font-size:.9rem}
+.premium-account .account-page .tier-note{font-size:.85rem;min-height:0}
+.premium-account .account-page :is(.ac-steps,.fx-benefits){gap:32px}
+.premium-account .account-page .fx-benefits h3,.premium-account .account-page .ac-steps h3{font-size:1.15rem}
+.premium-account .account-page a:focus-visible{outline:2px solid #b58332;outline-offset:5px}
+.spread-cost-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.spread-cost-grid article{padding:28px;border:1px solid #15202c20;border-radius:14px;background:#fffdf8}.spread-cost-grid h3{margin-bottom:14px}.spread-cost-grid article>span{display:block;color:#a8792d;margin-bottom:18px;font-size:.8rem}
+@media(max-width:1100px){.premium-account .account-page .ac-hero-grid,.premium-account .account-page .pf-hero{gap:36px}.premium-account .account-page .ac-container{width:calc(100% - 48px)}.premium-account .account-page :is(.ac-steps,.fx-benefits){gap:24px}.premium-account .account-page .fx-overview{gap:36px}}
+@media(max-width:900px){.premium-account .account-page .ac-hero-grid,.premium-account .account-page .pf-hero{grid-template-columns:minmax(0,1fr);gap:36px}.premium-account .account-page .ac-hero,.premium-account .account-page .pr-hero{padding:32px 0 52px}.premium-account .account-page h1{max-width:18ch;font-size:clamp(2.3rem,6vw,3.5rem)}.inner-hero-media{max-width:640px;margin-inline:auto}.premium-account .account-page .rh-hero{max-width:none}.premium-account .account-page .ac-hero p{max-width:60ch}.spread-cost-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.premium-account .account-page .ac-container{width:calc(100% - 40px)}.premium-account .account-page h1{font-size:clamp(2.15rem,9vw,2.8rem);line-height:1.15}.premium-account .account-page h2{font-size:clamp(1.8rem,7.5vw,2.2rem)}.premium-account .account-page .ac-hero p{font-size:1rem}.premium-account .account-page .ac-eyebrow{font-size:.67rem}.premium-account .account-page .ac-hero-actions{align-items:stretch;gap:16px}.premium-account .account-page .ac-hero-actions .ac-button{justify-content:center}.premium-account .account-page .ac-hero-actions .ac-text-link{align-self:center}.inner-hero-media{border-radius:15px}.inner-hero-media figcaption{font-size:.5rem;padding:14px 16px;gap:10px}.premium-account .account-page .fx-section,.premium-account .account-page .pf-section,.premium-account .account-page .pt-section,.premium-account .account-page .rh-section,.premium-account .account-page .ac-tiers,.premium-account .account-page .ac-start,.premium-account .account-page .mh-directory,.premium-account .account-page .mk-examples,.premium-account .account-page .mk-contract,.premium-account .account-page .ac-faq-section,.premium-account .account-page .ac-close{padding-top:48px;padding-bottom:48px}.premium-account .account-page .ac-section-head{margin-bottom:30px}.premium-account .account-page :is(.tier-card,.pf-download-grid article,.mh-card){padding:24px}.premium-account .account-page :is(.ac-steps,.fx-benefits){grid-template-columns:minmax(0,1fr);gap:28px}.premium-account .account-page .fx-overview .fx-lead{font-size:1.08rem}.premium-account .account-page .pr-campaign-grid{margin-top:36px}.premium-account .account-page .ac-breadcrumb{margin-bottom:25px}}
+@media(prefers-reduced-motion:reduce){.premium-account .account-page *{scroll-behavior:auto!important;animation:none!important}}.premium-account .header{background:#0e131c!important;border-bottom:1px solid #c9a96a25;backdrop-filter:none!important}
+.premium-account .account-page .pf-hero{text-align:left}.premium-account .account-page .pf-hero .ac-hero-actions{justify-content:flex-start}.premium-account .account-page .pf-hero p{margin-inline:0}
+.premium-account .account-page :is(.pr-dark,.rh-dark,.pr-deposit,.pt-ib){background:#0e131c;color:#f8f5ee}
+.premium-account .account-page :is(.pr-dark,.rh-dark,.pr-deposit,.pt-ib,.eq-comparison article:last-child,.cr-comparison article:last-child) :is(p,li){color:#b8c2cf}
+.premium-account .account-page :is(.pr-dark,.rh-dark,.pr-deposit,.pt-ib) :is(.ac-eyebrow,.ac-text-link){color:#e5b869}
+.premium-account .account-page .pr-section{padding:88px 0}
+@media(max-width:600px){.premium-account .account-page .pr-section{padding:48px 0}}
+.premium-account .header{transition:none!important;background-color:#0e131c!important}.premium-account .account-page .pf-terminal{background:#0e131c;}
+body.premium-account .header:not(.scrolled),body.premium-account .header.scrolled{background:#0e131c!important;border-bottom:1px solid #c9a96a25!important;box-shadow:none!important;}

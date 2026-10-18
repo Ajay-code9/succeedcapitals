@@ -379,7 +379,7 @@ ul, ol {
 }
 
 .brand-logo svg, .brand-logo img {
-  height: 34px;
+  height: 42px;
   width: auto;
   object-fit: contain;
   display: block;
@@ -974,7 +974,7 @@ ul, ol {
 }
 
 .footer-brand svg, .footer-brand img {
-  height: 32px;
+  height: 42px;
   width: auto;
   object-fit: contain;
   display: block;
@@ -1299,13 +1299,13 @@ ul, ol {
 
   .brand-logo svg,
   .brand-logo img {
-    height: 28px !important;
+    height: 34px !important;
     transition: height 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
   }
 
   .header.scrolled .brand-logo svg,
   .header.scrolled .brand-logo img {
-    height: 22px !important;
+    height: 26px !important;
   }
 
   .btn-login {
@@ -1603,10 +1603,10 @@ ul, ol {
     height: var(--header-scrolled-height, 44px) !important;
   }
   .brand-logo svg, .brand-logo img {
-    height: 28px;
+    height: 33px;
   }
   .header.scrolled .brand-logo svg, .header.scrolled .brand-logo img {
-    height: 22px !important;
+    height: 25px !important;
   }
   .lang-selector {
     display: none;

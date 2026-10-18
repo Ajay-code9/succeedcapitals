@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     standard: {
       title: 'STANDARD ACCOUNT',
       sub: 'For discretionary & swing traders seeking simple all-in spreads',
-      dep: '$25',
+      dep: '$100',
       spread: '1.8 Pips',
       comm: '$0.00 / Lot',
       speed: '< 25ms STP',
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     pro: {
       title: 'RAW+ ACCOUNT (MOST POPULAR)',
       sub: 'Engineered for fast scalping, day trading & zero-commission execution',
-      dep: '$100',
+      dep: '$500',
       spread: '1.2 Pips',
       comm: '$0.00 / Lot',
       speed: '< 12ms LD4',
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     vip: {
       title: 'ELITE ACCOUNT',
       sub: 'Institutional grade execution with raw interbank spreads',
-      dep: '$500',
+      dep: '$1000',
       spread: '0.3 Pips',
       comm: '$10.00 / Lot',
       speed: '< 2ms LD4',
@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       resultBadge.textContent = 'RECOMMENDED: STANDARD ACCOUNT';
       resultBadge.style.background = '#38BDF8';
-      resultDesc.textContent = 'Standard Account is ideal for swing & discretionary trading with $25 minimum deposit, $0 commission, micro-lot flexibility, and 1:400 leverage.';
+      resultDesc.textContent = 'Standard Account is ideal for swing & discretionary trading with $100 minimum deposit, $0 commission, micro-lot flexibility, and 1:400 leverage.';
       if (resultCta) resultCta.textContent = 'Open Standard Account →';
     }
   }

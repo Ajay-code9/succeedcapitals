@@ -182,99 +182,63 @@
 
 .instruments-split-layout {
   display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 48px;
+  grid-template-columns: 245px 1fr;
+  gap: clamp(24px, 2.5vw, 40px);
   align-items: center;
 }
 
 .instruments-left-col {
-  padding-right: 10px;
+  padding-right: 0;
+  max-width: 250px;
 }
 
 .instruments-title-huge {
-  font-size: clamp(2.2rem, 3.5vw, 3rem);
+  font-size: clamp(1.85rem, 2.3vw, 2.45rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.12;
   color: #0F172A;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   text-transform: uppercase;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .instruments-tall-cards-row {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 16px;
-  align-items: stretch;
+  gap: clamp(10px, 1.1vw, 15px);
+  align-items: center;
 }
 
 .instrument-full-card-link {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  border-radius: 12px;
+  display: block;
+  border-radius: 16px;
   overflow: hidden;
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #0E141E;
   text-decoration: none;
+  background: transparent;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, filter 0.3s ease;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+  line-height: 0;
 }
 
 .instrument-full-card-link:hover {
-  transform: translateY(-8px);
-  border-color: rgba(201, 150, 50, 0.45);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(201, 150, 50, 0.2);
+  transform: translateY(-8px) scale(1.025);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.38), 0 0 24px rgba(229, 184, 105, 0.45);
+  z-index: 2;
 }
 
-.instrument-full-card-img-wrap {
-  position: relative;
+.instrument-card-full-img {
   width: 100%;
-  height: 200px;
-  overflow: hidden;
-}
-
-.instrument-full-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 942 / 1669;
   display: block;
-  transition: transform 0.5s ease;
+  object-fit: contain;
+  border-radius: 16px;
+  transition: filter 0.3s ease;
 }
 
-.instrument-full-card-link:hover .instrument-full-card-img {
-  transform: scale(1.08);
-}
-
-.instrument-full-card-info {
-  padding: 16px;
-  background: linear-gradient(180deg, #0F1622 0%, #0A0E15 100%);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.instrument-tag {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #C99632;
-  text-transform: uppercase;
-}
-
-.instrument-name {
-  font-size: 1rem;
-  font-weight: 800;
-  color: #FFFFFF;
-}
-
-.instrument-sub {
-  font-size: 0.74rem;
-  color: #94A3B8;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 4px;
+.instrument-full-card-link:hover .instrument-card-full-img {
+  filter: brightness(1.05);
 }
 
 /* ==========================================================================
@@ -287,7 +251,7 @@
   background-color: #070A0F;
   background-image: 
     linear-gradient(90deg, #070A0F 0%, rgba(7, 10, 15, 0.45) 10%, rgba(7, 10, 15, 0) 28%, rgba(7, 10, 15, 0) 72%, rgba(7, 10, 15, 0.45) 90%, #070A0F 100%),
-    url('/public/homepage-images/div-background-updated.png');
+    url('/public/homepage-images/div-background-final.png');
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: 100% 100%, min(1800px, 100%) auto;
@@ -398,9 +362,179 @@
   flex-direction: column;
   gap: clamp(10px, 1.1vw, 16px);
   width: 100%;
-  max-width: 340px;
+  max-width: 350px;
   margin-left: auto;
   z-index: 2;
+}
+
+/* ==========================================================================
+   METATRADER 5 SHOWCASE SUITE CARD WITH CLICKABLE CHANNELS
+   ========================================================================== */
+.platforms-mt5-suite-card {
+  background: linear-gradient(180deg, rgba(14, 20, 31, 0.92) 0%, rgba(9, 13, 20, 0.96) 100%);
+  border: 1px solid rgba(229, 184, 105, 0.28);
+  border-radius: 16px;
+  padding: 20px 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(229, 184, 105, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.platforms-mt5-suite-card:hover {
+  border-color: rgba(229, 184, 105, 0.45);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.7), 0 0 30px rgba(229, 184, 105, 0.16);
+}
+
+.mt5-suite-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.mt5-suite-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: rgba(229, 184, 105, 0.12);
+  border: 1px solid rgba(229, 184, 105, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(229, 184, 105, 0.2);
+}
+
+.mt5-suite-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--gold-primary);
+}
+
+.mt5-suite-header-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.mt5-suite-badge {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--gold-primary);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.mt5-suite-title {
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.mt5-suite-desc {
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.80rem;
+  color: #94A3B8;
+  margin: 0 0 14px;
+  line-height: 1.45;
+}
+
+.mt5-suite-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(229, 184, 105, 0.4) 0%, rgba(229, 184, 105, 0.1) 80%, transparent 100%);
+  margin-bottom: 12px;
+}
+
+.mt5-channels-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mt5-channel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.mt5-channel-row:hover {
+  background: rgba(229, 184, 105, 0.10);
+  border-color: rgba(229, 184, 105, 0.45);
+  transform: translateX(3px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.mt5-channel-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mt5-channel-icon-wrap {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #E2E8F0;
+  transition: color 0.2s ease;
+}
+
+.mt5-channel-icon-wrap svg {
+  width: 17px;
+  height: 17px;
+}
+
+.mt5-channel-row:hover .mt5-channel-icon-wrap {
+  color: var(--gold-primary);
+}
+
+.mt5-channel-name {
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+.mt5-channel-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mt5-channel-tag {
+  font-size: 0.70rem;
+  color: #8A99AD;
+  transition: color 0.2s ease;
+}
+
+.mt5-channel-row:hover .mt5-channel-tag {
+  color: #CBD5E1;
+}
+
+.mt5-channel-arrow {
+  color: #64748B;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.mt5-channel-row:hover .mt5-channel-arrow {
+  color: var(--gold-primary);
+  transform: translateX(2px);
 }
 
 .platform-feature-card {
@@ -703,82 +837,194 @@
 
 /* ==========================================================================
    SECTION 8: STAY AHEAD WITH EXPERT ANALYSIS (MARKET INSIGHTS)
-   Light Sand Background
+/* ==========================================================================
+   SECTION 8: START YOUR JOURNEY - CREATE AN ACCOUNT
+   Panoramic Crypto/Gold/Globe Background
    ========================================================================== */
 
-.section-insights-light {
-  background: #F7F5F0;
-  color: var(--text-light-heading);
-  padding: 105px 0;
-}
+/* ==========================================================================
+   SECTION 8: START YOUR JOURNEY - CREATE AN ACCOUNT
+   Direct on Panoramic Image (No Card Background)
+   ========================================================================== */
 
-.insights-split-layout {
-  display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 48px;
-  align-items: center;
-}
-
-.insights-3cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.insight-compact-card {
-  background: #FFFFFF;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-  display: flex;
-  flex-direction: column;
-  transition: var(--transition-smooth);
-  text-decoration: none;
-  padding: 16px 16px 14px;
-}
-
-.insight-compact-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
-  border-color: var(--gold-primary);
-}
-
-.insight-compact-img {
+.section-open-account-banner {
+  position: relative;
   width: 100%;
-  height: 135px;
-  object-fit: cover;
-  border-radius: 6px;
-  display: block;
-}
-
-.insight-compact-body {
-  padding: 14px 4px 4px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.insight-compact-date {
-  font-size: 0.72rem;
-  color: #94A3B8;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.insight-compact-title {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #0F172A;
-  line-height: 1.4;
+  aspect-ratio: 2170 / 725;
+  background-color: #FCF9F5;
+  background-image: url('../../public/homepage-images/open-account-bg.png');
+  background-size: 100% 100%;
+  background-position: center center;
+  background-repeat: no-repeat;
+  padding: 0 20px;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
+  justify-content: center;
 }
 
-.insight-compact-card:hover .insight-compact-title {
-  color: var(--gold-dark);
+@media (max-width: 900px) {
+  .section-open-account-banner {
+    aspect-ratio: auto;
+    min-height: 480px;
+    background-size: cover !important;
+    background-position: center center !important;
+    padding: 60px 20px;
+  }
+}
+
+.open-account-center-wrap {
+  max-width: 680px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 10px 20px;
+}
+
+.open-account-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(229, 184, 105, 0.22);
+  border: 1px solid rgba(229, 184, 105, 0.6);
+  color: #785412;
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.open-account-tag-pill svg {
+  color: #8C6A2E;
+}
+
+.open-account-title {
+  font-size: 2.6rem;
+  font-weight: 850;
+  color: #0B0E14;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+}
+
+.open-account-title span {
+  background: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #996515 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (max-width: 1200px) {
+  .open-account-title {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .open-account-title {
+    font-size: 1.85rem;
+  }
+}
+
+.open-account-subtitle {
+  font-size: 1.1rem;
+  color: #334155;
+  line-height: 1.55;
+  max-width: 560px;
+  margin: 0 auto 24px;
+  font-weight: 500;
+}
+
+@media (max-width: 1200px) {
+  .open-account-subtitle {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+}
+
+.open-account-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.btn-open-account-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #FDE68A 0%, #E5B869 50%, #B8860B 100%);
+  color: #0B0E14 !important;
+  font-weight: 750;
+  font-size: 1rem;
+  padding: 13px 32px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: 1px solid rgba(229, 184, 105, 0.7);
+  box-shadow: 0 8px 24px rgba(229, 184, 105, 0.45);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.btn-open-account-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(229, 184, 105, 0.6);
+  color: #0B0E14 !important;
+}
+
+.btn-open-account-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #0F172A !important;
+  font-weight: 650;
+  font-size: 1rem;
+  padding: 13px 26px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.btn-open-account-secondary:hover {
+  background: #FFFFFF;
+  border-color: #0F172A;
+  color: #0F172A !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.open-account-trust-footer {
+  font-size: 0.8rem;
+  color: #475569;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.open-account-trust-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 /* ==========================================================================
@@ -877,97 +1123,377 @@
 }
 
 /* ==========================================================================
-   SECTION 10: TRUSTED BY TRADERS WORLDWIDE (TESTIMONIALS)
-   Dark Charcoal Background
+   SECTION 10: SPIKE COPY TRADING (CREATIVE LAYERED 3D STAGE)
+   Pure CSS & Vector Layering — No raster background image
    ========================================================================== */
 
-.section-testimonials-dark {
-  background: #0A0D14;
-  border-top: 1px solid var(--border-dark);
-  padding: 72px 0;
+.section-copy-trading-stage {
+  position: relative;
+  width: 100%;
+  background-color: #FAF8F5;
+  padding: 75px 0 85px;
+  overflow: hidden;
+  scroll-margin-top: 100px;
 }
 
-.testimonials-header-bar {
+@media (min-width: 1400px) {
+  .section-copy-trading-stage {
+    padding: 90px 0 100px;
+  }
+}
+
+/* Background Layers (Pure Vector & Gradient) */
+.copy-trading-bg-layers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.copy-trading-base-left {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FAF8F4 50%, #F5EFE6 100%);
+}
+
+.copy-trading-diagonal-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.copy-trading-ambient-spotlight {
+  position: absolute;
+  top: 15%;
+  right: 15%;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(229, 184, 105, 0.18) 0%, rgba(229, 184, 105, 0.05) 50%, transparent 75%);
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+/* 50/50 Split Stage Layout */
+.copy-trading-stage-layout {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  gap: clamp(20px, 3.5vw, 50px);
+  align-items: center;
+  position: relative;
+  z-index: 3;
+}
+
+/* Left Column: 3D Phones Stage */
+.copy-trading-phones-col {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 36px;
+  justify-content: center;
+  position: relative;
 }
 
-.testimonials-heading-clean {
-  font-size: 1.25rem;
+.copy-trading-phones-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 560px;
+}
+
+.copy-trading-phones-img {
+  width: 100%;
+  height: auto;
+  max-height: 540px;
+  object-fit: contain;
+  display: block;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 25px 45px rgba(0, 0, 0, 0.18)) drop-shadow(0 8px 18px rgba(166, 117, 48, 0.12));
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.copy-trading-phones-wrap:hover .copy-trading-phones-img {
+  transform: translateY(-8px) scale(1.015);
+}
+
+.copy-trading-floor-shadow {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82%;
+  height: 32px;
+  background: radial-gradient(ellipse at center, rgba(166, 117, 48, 0.32) 0%, rgba(0, 0, 0, 0.22) 35%, transparent 75%);
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.copy-trading-phones-wrap:hover .copy-trading-floor-shadow {
+  transform: translateX(-50%) scale(0.95);
+  opacity: 0.8;
+}
+
+/* Right Column: Highlighted Content */
+.copy-trading-right-content {
+  position: relative;
+  z-index: 3;
+  max-width: 580px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(212, 163, 89, 0.4);
+  border-radius: 24px;
+  padding: clamp(24px, 2.8vw, 36px) clamp(24px, 3vw, 40px);
+  box-shadow: 0 18px 45px rgba(166, 117, 48, 0.12), 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.copy-trading-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(166, 117, 48, 0.12);
+  border: 1px solid rgba(166, 117, 48, 0.28);
+  padding: 4px 13px;
+  border-radius: 50px;
+  margin-bottom: 12px;
+}
+
+.copy-trading-tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #A6732E;
+  box-shadow: 0 0 8px rgba(166, 117, 48, 0.7);
+}
+
+.copy-trading-tag-text {
+  font-size: 0.78rem;
   font-weight: 800;
-  color: #FFFFFF;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: #8A5716;
 }
 
-.testimonials-3cards {
+.copy-trading-headline {
+  font-size: clamp(1.8rem, 2.5vw, 2.85rem);
+  font-weight: 900;
+  color: #0B0E14;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #B88035 0%, #D4A054 50%, #8F5E1B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+}
+
+.copy-trading-subhead {
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.copy-trading-desc {
+  font-size: clamp(0.82rem, 0.92vw, 0.96rem);
+  color: #334155;
+  line-height: 1.55;
+  margin-bottom: 22px;
+  max-width: 500px;
+}
+
+.copy-trading-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.btn-copy-explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #B58037 0%, #966322 100%);
+  color: #FFFFFF !important;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 11px 26px;
+  border-radius: 50px;
+  text-decoration: none;
+  border: 1px solid #B58037;
+  box-shadow: 0 4px 16px rgba(166, 117, 48, 0.35);
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-copy-explore:hover {
+  background: linear-gradient(135deg, #966322 0%, #7D5118 100%);
+  border-color: #966322;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(166, 117, 48, 0.45);
+}
+
+.btn-copy-provider {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  color: #0B0E14 !important;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 11px 26px;
+  border-radius: 50px;
+  text-decoration: none;
+  border: 1.5px solid #0B0E14;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.btn-copy-provider:hover {
+  background: #0B0E14;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.copy-trading-steps-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  margin-bottom: 14px;
 }
 
-.testimonial-sleek-card {
-  background: rgba(14, 19, 28, 0.6);
-  border: 1px solid var(--border-dark);
-  border-radius: 12px;
-  padding: 32px 28px;
+.copy-step-item {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transition: var(--transition-smooth);
 }
 
-.testimonial-sleek-card:hover {
-  background: rgba(18, 25, 36, 0.9);
-  border-color: rgba(229, 184, 105, 0.3);
-}
-
-.testimonial-sleek-quote {
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: #CBD5E1;
-  margin-bottom: 20px;
-}
-
-.testimonial-sleek-footer {
+.copy-step-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 3px;
 }
 
-.testimonial-sleek-user {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.copy-step-num {
+  font-weight: 800;
+  color: #A6732E;
+  font-size: 0.88rem;
 }
 
-.testimonial-sleek-avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--gold-primary);
-  display: block;
-  flex-shrink: 0;
+.copy-step-title {
+  font-weight: 750;
+  color: #0B0E14;
+  font-size: 0.92rem;
 }
 
-.testimonial-sleek-name {
-  font-size: 0.82rem;
+.copy-step-gt {
+  color: #A6732E;
+  font-size: 0.88rem;
   font-weight: 700;
-  color: #FFFFFF;
+  margin-left: 1px;
 }
 
-.testimonial-sleek-geo {
+.copy-step-desc {
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.copy-trading-disclaimer {
   font-size: 0.72rem;
-  color: #94A3B8;
+  color: #64748B;
+  line-height: 1.4;
 }
 
-.testimonial-stars-gold {
-  color: #FBBF24;
-  font-size: 0.85rem;
-  letter-spacing: 2px;
+/* Responsive Breakpoints */
+@media (max-width: 991px) {
+  .section-copy-trading-stage {
+    padding: 50px 0 60px;
+  }
+
+  .copy-trading-stage-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .copy-trading-phones-col {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .copy-trading-phones-img {
+    max-height: 400px;
+  }
+
+  .copy-trading-right-content {
+    max-width: 100%;
+    padding: 30px 22px;
+  }
+
+  .copy-trading-diagonal-svg {
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-copy-trading-stage {
+    padding: 40px 0 50px;
+  }
+
+  .copy-trading-phones-col {
+    max-width: 300px;
+  }
+
+  .copy-trading-phones-img {
+    max-height: 280px;
+  }
+
+  .copy-trading-right-content {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+
+  .copy-trading-headline {
+    font-size: 2rem;
+  }
+
+  .copy-trading-steps-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .copy-trading-btn-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-copy-explore,
+  .btn-copy-provider {
+    width: 100%;
+    text-align: center;
+  }
 }
 
 /* ==========================================================================
@@ -1064,7 +1590,17 @@
    ========================================================================== */
 
 @media (max-width: 1100px) {
-  .instruments-split-layout,
+  .instruments-split-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .instruments-left-col {
+    max-width: 650px;
+  }
+  .instruments-tall-cards-row {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
   .accounts-split-layout,
   .trust-split-layout,
   .insights-split-layout {
@@ -1278,7 +1814,7 @@
     aspect-ratio: auto;
     background: 
       linear-gradient(180deg, rgba(7, 10, 15, 0.94) 0%, rgba(7, 10, 15, 0.84) 40%, rgba(7, 10, 15, 0.97) 100%),
-      #070A0F url('/public/homepage-images/div-background-updated.png') no-repeat center top;
+      #070A0F url('/public/homepage-images/div-background-final.png') no-repeat center top;
     background-size: cover;
     padding: 50px 24px 32px;
   }

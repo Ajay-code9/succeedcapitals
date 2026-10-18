@@ -362,7 +362,6 @@ ul, ol {
 .brand-logo svg, .brand-logo img {
   height: 34px;
   width: auto;
-  mix-blend-mode: screen;
   object-fit: contain;
   display: block;
   transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -388,9 +387,15 @@ ul, ol {
   color: #CBD5E1;
   padding: 10px 0;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  background: none;
+  border: none;
+  text-decoration: none;
+  transition: color var(--transition-fast);
 }
 
-.nav-link:hover, .nav-item.active .nav-link {
+.nav-link:hover, .nav-item:hover .nav-link, .nav-item.active .nav-link {
   color: #FFFFFF;
 }
 
@@ -952,7 +957,6 @@ ul, ol {
 .footer-brand svg, .footer-brand img {
   height: 32px;
   width: auto;
-  mix-blend-mode: screen;
   object-fit: contain;
   display: block;
 }

@@ -35,6 +35,16 @@
       });
     });
 
+    // Timeframe Buttons Click Handler
+    const tfButtons = workstation.querySelectorAll('.chart-tf-btn');
+    tfButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        tfButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
     // Double-click drag handle to reset to default 620px
     if (handle) {
       handle.addEventListener('dblclick', () => {

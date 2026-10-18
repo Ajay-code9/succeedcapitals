@@ -88,9 +88,9 @@ function initMobileNav() {
     const dropdown = item.querySelector('.dropdown-menu');
     if (dropdown && link) {
       link.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         if (window.innerWidth <= 860) {
-          e.preventDefault();
-          e.stopPropagation();
           const isOpen = item.classList.contains('open');
           // Close other open accordions for clean single-view accordion
           navItems.forEach(otherItem => {

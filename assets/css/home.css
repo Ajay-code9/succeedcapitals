@@ -953,7 +953,7 @@
     min-height: 100dvh;
     height: auto;
     max-height: none;
-    padding: var(--header-nav-height, 60px) 0 0;
+    padding: var(--header-nav-height, 52px) 0 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;

@@ -102,14 +102,29 @@ async function run() {
   fs.writeFileSync(path.join(artifactDir, 'home_hero_mobSE_initial.png'), Buffer.from(shotSE.data, 'base64'));
   console.log('Captured home_hero_mobSE_initial.png');
 
-  // 4. Scroll down to show next section
+  // 4. Scroll down 400px on homepage to test compact sticky header
   await send('Runtime.evaluate', {
-    expression: `window.scrollBy({ top: 700, behavior: 'instant' })`
+    expression: `window.scrollTo({ top: 400, behavior: 'instant' }); window.dispatchEvent(new Event('scroll'));`
   });
   await sleep(400);
-  const shotScrolled = await send('Page.captureScreenshot', { format: 'png' });
-  fs.writeFileSync(path.join(artifactDir, 'home_hero_scrolled_next.png'), Buffer.from(shotScrolled.data, 'base64'));
-  console.log('Captured home_hero_scrolled_next.png');
+  const shotHomeScrolled = await send('Page.captureScreenshot', { format: 'png' });
+  fs.writeFileSync(path.join(artifactDir, 'header_home_mob_scrolled.png'), Buffer.from(shotHomeScrolled.data, 'base64'));
+  console.log('Captured header_home_mob_scrolled.png');
+
+  // 5. Test Subpage (platforms.html) initial and scrolled
+  await send('Page.navigate', { url: 'http://localhost:3000/platforms.html' });
+  await sleep(800);
+  const shotSubTop = await send('Page.captureScreenshot', { format: 'png' });
+  fs.writeFileSync(path.join(artifactDir, 'header_sub_mob_top.png'), Buffer.from(shotSubTop.data, 'base64'));
+  console.log('Captured header_sub_mob_top.png');
+
+  await send('Runtime.evaluate', {
+    expression: `window.scrollTo({ top: 400, behavior: 'instant' }); window.dispatchEvent(new Event('scroll'));`
+  });
+  await sleep(400);
+  const shotSubScrolled = await send('Page.captureScreenshot', { format: 'png' });
+  fs.writeFileSync(path.join(artifactDir, 'header_sub_mob_scrolled.png'), Buffer.from(shotSubScrolled.data, 'base64'));
+  console.log('Captured header_sub_mob_scrolled.png');
 
   chromeProc.kill();
   process.exit(0);

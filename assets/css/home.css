@@ -2864,3 +2864,38 @@
   .hero-docked-props-bar .hero-docked-prop-title { font-size: .73rem; }
   .hero-docked-props-bar .hero-docked-prop-sub { font-size: .65rem; }
 }
+
+/* Centered copy-trading content with a stronger typographic hierarchy. */
+#copy-trading .copy-trading-right-content { text-align: center; }
+#copy-trading .copy-trading-right-content::before { margin-inline: auto; }
+#copy-trading .copy-trading-tag-pill { justify-content: center; }
+#copy-trading .copy-trading-headline { font-weight: 900; }
+#copy-trading .copy-trading-subhead { font-weight: 800; margin-inline: auto; }
+#copy-trading .copy-trading-desc { max-width: 43ch; margin-inline: auto; font-weight: 600; color: #d0d2d9; }
+#copy-trading .copy-trading-btn-row { justify-content: center; }
+#copy-trading .btn-copy-explore,
+#copy-trading .btn-copy-provider { font-weight: 800; }
+#copy-trading .copy-step-item { text-align: center; }
+#copy-trading .copy-step-header { justify-content: center; flex-wrap: wrap; }
+#copy-trading .copy-step-title { font-weight: 800; }
+#copy-trading .copy-step-desc { font-weight: 600; }
+#copy-trading .copy-trading-disclaimer { margin-inline: auto; text-align: center; }
+
+/* Account banner: aligned central stack, equal actions, balanced supporting points. */
+#open-account .open-account-center-wrap { max-width: 760px; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 24px 20px; }
+#open-account .open-account-tag-pill { justify-content: center; margin: 0 0 18px; }
+#open-account .open-account-title { width: 100%; margin: 0 0 16px; text-align: center; text-wrap: balance; font-weight: 850; }
+#open-account .open-account-subtitle { width: 100%; max-width: 48ch; text-wrap: balance; text-align: center; margin: 0 auto 24px; line-height: 1.65; }
+#open-account .open-account-actions-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; max-width: 380px; gap: 12px; margin: 0 auto 22px; }
+#open-account .open-account-actions-row > a { width: 100%; min-height: 48px; padding: 12px 16px; font-weight: 750; }
+#open-account .open-account-trust-footer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 12px; align-items: start; font-size: .72rem; line-height: 1.5; }
+#open-account .open-account-trust-footer > span { justify-content: center; align-items: flex-start; text-align: center; }
+#open-account .open-account-trust-footer svg { flex-shrink: 0; margin-top: 3px; }
+@media (max-width: 640px) {
+  #open-account .open-account-center-wrap { padding: 20px 0; }
+  #open-account .open-account-title { font-size: clamp(1.75rem, 7vw, 2.25rem); }
+  #open-account .open-account-subtitle { font-size: .9rem; max-width: 34ch; }
+  #open-account .open-account-actions-row { max-width: 340px; }
+  #open-account .open-account-actions-row > a { font-size: .85rem; padding-inline: 10px; }
+  #open-account .open-account-trust-footer { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: .73rem; }
+}

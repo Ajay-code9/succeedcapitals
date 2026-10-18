@@ -108,16 +108,16 @@ html {
   max-width: 100vw;
 }
 
-/* Desktop Proportional Scaling for Refined, Spacious Viewport (90% proportional scale) */
+/* Desktop Viewport Sizing (100% Full-Width MacBook & Expansive Desktop Display) */
 @media (min-width: 1025px) {
   html {
-    font-size: 14.5px;
+    font-size: 15.5px;
   }
   :root {
-    --container-max: 1180px;
-    --container-wide: 1280px;
-    --header-nav-height: 64px;
-    --header-total-height: 100px;
+    --container-max: 1240px;
+    --container-wide: 1360px;
+    --header-nav-height: 68px;
+    --header-total-height: 104px;
   }
 }
 

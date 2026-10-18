@@ -7,8 +7,10 @@
 .commodities-hero,
 .market-hero-centered {
   position: relative;
-  min-height: 520px;
-  padding: 145px 0 65px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(var(--header-nav-height, 68px) + 24px) 0 32px;
+  box-sizing: border-box;
   background-color: #080B10;
   background-image: 
     radial-gradient(circle at 50% 25%, rgba(229, 184, 105, 0.14) 0%, transparent 55%),
@@ -59,34 +61,34 @@
 .market-hero-centered .section-tag {
   display: inline-block;
   font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
-  font-size: 0.8rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #E5B869;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 /* ==================== MAGNETIC CENTERED HEADLINE ==================== */
 .commodities-hero-headline,
 .market-hero-headline {
-  font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
   font-weight: 800;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: -0.025em;
   color: #FFFFFF;
-  margin: 0 auto 20px;
-  max-width: 880px;
+  margin: 0 auto 12px;
+  max-width: 860px;
 }
 
 /* ==================== CENTERED LEAD TEXT ==================== */
 .commodities-hero-lead,
 .market-hero-lead {
-  font-size: clamp(1.05rem, 1.8vw, 1.18rem);
-  line-height: 1.72;
+  font-size: clamp(0.90rem, 1.35vw, 1.02rem);
+  line-height: 1.54;
   color: #94A3B8;
-  max-width: 780px;
-  margin: 0 auto 34px;
+  max-width: 740px;
+  margin: 0 auto 20px;
 }
 
 .commodities-hero-lead strong,
@@ -99,18 +101,18 @@
 .commodities-hero-ctas,
 .market-hero-ctas {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  margin-bottom: 42px;
+  margin-bottom: 22px;
 }
 
 /* Centered Glossary Search Hub */
 .market-hero-center .glossary-search-container {
   width: 100%;
   max-width: 760px;
-  margin: 0 auto 38px;
+  margin: 0 auto 28px;
 }
 
 .market-hero-center .glossary-quick-tags {
@@ -122,7 +124,7 @@
 .market-props-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 14px;
   width: 100%;
   max-width: 1040px;
   margin: 0 auto;
@@ -134,56 +136,91 @@
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  padding: 22px 20px;
+  border-radius: 10px;
+  padding: 12px 16px;
   text-align: left;
   transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
 }
 
 .commodity-prop-card:hover,
 .market-prop-card:hover {
   border-color: rgba(229, 184, 105, 0.4);
-  transform: translateY(-3px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 25px rgba(229, 184, 105, 0.12);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 20px rgba(229, 184, 105, 0.12);
   background: rgba(19, 25, 36, 0.9);
 }
 
 .prop-card-header {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .prop-icon-check {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: rgba(0, 192, 135, 0.15);
   color: #00C087;
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   font-weight: 800;
   border: 1px solid rgba(0, 192, 135, 0.4);
   flex-shrink: 0;
 }
 
 .prop-card-title {
-  font-size: 0.96rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: #FFFFFF;
   letter-spacing: -0.01em;
 }
 
 .prop-card-desc {
-  font-size: 0.85rem;
-  line-height: 1.58;
-  color: #94A3B8;
+  font-size: 0.78rem;
+  line-height: 1.44;
+  color: #8F9CAE;
   margin: 0;
+}
+
+@media (max-height: 740px) and (min-width: 901px) {
+  .commodities-hero,
+  .market-hero-centered {
+    padding: calc(var(--header-nav-height, 68px) + 14px) 0 20px;
+  }
+  .commodities-hero-headline,
+  .market-hero-headline {
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    margin-bottom: 8px;
+  }
+  .commodities-hero-lead,
+  .market-hero-lead {
+    font-size: 0.86rem;
+    line-height: 1.45;
+    margin-bottom: 14px;
+  }
+  .commodities-hero-ctas,
+  .market-hero-ctas {
+    margin-bottom: 16px;
+    gap: 10px;
+  }
+  .commodity-prop-card,
+  .market-prop-card {
+    padding: 10px 14px;
+    gap: 4px;
+  }
+  .prop-card-title {
+    font-size: 0.82rem;
+  }
+  .prop-card-desc {
+    font-size: 0.74rem;
+    line-height: 1.38;
+  }
 }
 
 /* ==================== RESPONSIVE BREAKPOINTS ==================== */
@@ -191,7 +228,7 @@
   .commodities-props-grid,
   .market-props-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 10px;
     max-width: 540px;
   }
   .commodity-prop-card,
@@ -203,13 +240,13 @@
 @media (max-width: 600px) {
   .commodities-hero,
   .market-hero-centered {
-    padding: 130px 0 45px;
+    padding: calc(var(--header-nav-height, 52px) + 24px) 0 35px;
   }
   .commodities-hero .section-tag,
   .market-hero-centered .section-tag {
     font-size: 0.7rem;
     letter-spacing: 0.08em;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .commodities-hero-headline,
   .market-hero-headline {

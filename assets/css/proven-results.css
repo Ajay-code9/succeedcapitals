@@ -37,9 +37,9 @@
   pointer-events: none;
 }
 
-/* Constrain container to 1180px so all stats, cards and banners share the exact same margins */
+/* Standard container-wide matching the rest of homepage sections */
 .proven-results-section .container-wide {
-  max-width: 1180px;
+  max-width: var(--container-wide, 1360px);
   margin: 0 auto;
   padding: 0 24px;
   width: 100%;
@@ -88,65 +88,72 @@
 }
 
 /* ==========================================================================
-   TOP 3 STAT COUNTERS - PERFECT EQUAL GAP (LEFT & RIGHT)
+   TOP 3 STAT COUNTERS - COMPACT, BALANCED & LUXURY TELEMETRY BAR
    ========================================================================== */
 .proven-stats-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  margin-bottom: 58px;
-  align-items: flex-start;
+  gap: 0;
+  max-width: 740px;
+  margin: 0 auto 52px;
+  align-items: center;
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, rgba(15, 21, 33, 0.72) 0%, rgba(9, 13, 20, 0.85) 100%);
+  border: 1px solid rgba(229, 184, 105, 0.24);
+  border-radius: 20px;
+  padding: 28px 18px;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.55), 
+              0 0 30px rgba(229, 184, 105, 0.08),
+              inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .proven-stat-item {
   display: flex;
   flex-direction: column;
-}
-
-/* Left item aligned to the left edge of cards */
-.proven-stat-item:nth-child(1) {
-  align-items: flex-start;
-  text-align: left;
-}
-.proven-stat-item:nth-child(1) .proven-stat-desc {
-  text-align: left;
-  max-width: 280px;
-}
-
-/* Middle item centered in the middle of cards */
-.proven-stat-item:nth-child(2) {
   align-items: center;
   text-align: center;
-}
-.proven-stat-item:nth-child(2) .proven-stat-desc {
-  text-align: center;
-  max-width: 280px;
-  margin: 0 auto;
+  position: relative;
+  padding: 4px 12px;
+  box-sizing: border-box;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Right item aligned to the right edge of cards - perfectly symmetrical to left! */
-.proven-stat-item:nth-child(3) {
-  align-items: flex-end;
-  text-align: right;
+.proven-stat-item:hover {
+  transform: translateY(-2px);
 }
-.proven-stat-item:nth-child(3) .proven-stat-desc {
-  text-align: right;
-  max-width: 280px;
-  margin-left: auto;
+
+.proven-stat-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 12%;
+  height: 76%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent 0%, rgba(229, 184, 105, 0.35) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.proven-stat-item .proven-stat-desc {
+  text-align: center;
+  max-width: 195px;
+  margin: 0 auto;
 }
 
 .proven-stat-num {
   font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
-  font-size: 3.75rem;
+  font-size: clamp(2.2rem, 3.0vw, 2.85rem);
   font-weight: 800;
   color: #FFFFFF;
   line-height: 1.1;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   letter-spacing: -0.03em;
   white-space: nowrap;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
 .proven-stat-num .proven-counter {
@@ -156,9 +163,12 @@
 }
 
 .proven-stat-num .proven-unit {
-  color: #E5B869;
+  background: linear-gradient(135deg, #FDE68A 0%, #E5B869 55%, #C99632 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   font-weight: 800;
-  margin-left: 2px;
+  margin-left: 4px;
+  filter: drop-shadow(0 0 12px rgba(229, 184, 105, 0.3));
 }
 
 .proven-stat-zero {
@@ -170,9 +180,9 @@
 
 .proven-stat-desc {
   font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
-  font-size: 0.96rem;
+  font-size: 0.86rem;
   color: #94A3B8;
-  line-height: 1.55;
+  line-height: 1.45;
   font-weight: 400;
 }
 
@@ -295,27 +305,29 @@
 .proven-floating-safety-wrap {
   position: relative;
   z-index: 35;
-  margin-top: 50px;
-  margin-bottom: -95px; /* Exactly half of the card hangs across into the next section */
+  margin-top: 45px;
+  margin-bottom: -75px; /* Exactly half of the card hangs across into the next section */
   width: 100%;
-  max-width: 100%;
+  display: flex;
+  justify-content: center;
   box-sizing: border-box;
 }
 
 .proven-safety-card {
   position: relative;
   width: 100%;
-  max-width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
   box-sizing: border-box;
   background: linear-gradient(135deg, #090E17 0%, #0E1422 45%, #121A2C 100%);
   border: 1.5px solid rgba(229, 184, 105, 0.45);
-  border-radius: 18px;
-  padding: 30px 44px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 45px rgba(229, 184, 105, 0.2);
+  border-radius: 16px;
+  padding: 22px 36px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(229, 184, 105, 0.2);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 36px;
+  gap: 30px;
   overflow: hidden;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -325,9 +337,9 @@
 .proven-safety-card::before {
   content: '';
   position: absolute;
-  inset: 8px;
+  inset: 7px;
   border: 1px solid rgba(229, 184, 105, 0.18);
-  border-radius: 12px;
+  border-radius: 11px;
   pointer-events: none;
 }
 
@@ -355,16 +367,16 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono, monospace);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   color: #E5B869;
   text-transform: uppercase;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .proven-safety-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: #E5B869;
   box-shadow: 0 0 8px #E5B869;
@@ -372,21 +384,21 @@
 
 .proven-safety-title {
   font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
-  font-size: 2.1rem;
+  font-size: 1.82rem;
   font-weight: 800;
   color: #FFFFFF;
   line-height: 1.25;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   letter-spacing: -0.02em;
 }
 
 .proven-safety-desc {
   font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
-  font-size: 1rem;
+  font-size: 0.90rem;
   color: #94A3B8;
-  line-height: 1.6;
+  line-height: 1.52;
   margin: 0;
-  max-width: 720px;
+  max-width: 660px;
 }
 
 .proven-safety-desc strong {
@@ -398,8 +410,8 @@
 .proven-safety-visual {
   position: relative;
   flex-shrink: 0;
-  width: 160px;
-  height: 160px;
+  width: 130px;
+  height: 130px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -407,13 +419,13 @@
 }
 
 .proven-vault-img {
-  width: 150px;
+  width: 120px;
   max-width: 100%;
-  height: 150px;
+  height: 120px;
   object-fit: cover;
   border-radius: 50%;
   border: 2px solid rgba(229, 184, 105, 0.45);
-  box-shadow: 0 0 30px rgba(229, 184, 105, 0.35);
+  box-shadow: 0 0 25px rgba(229, 184, 105, 0.35);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   box-sizing: border-box;
 }
@@ -424,11 +436,11 @@
 
 .proven-vault-glow {
   position: absolute;
-  width: 130px;
-  height: 130px;
+  width: 105px;
+  height: 105px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(229, 184, 105, 0.35) 0%, rgba(14, 165, 233, 0.15) 50%, transparent 75%);
-  filter: blur(15px);
+  filter: blur(14px);
   z-index: -1;
 }
 
@@ -442,11 +454,7 @@
 }
 
 .section-platforms-dark .platforms-aspect-container {
-  padding-top: 125px !important;
-  aspect-ratio: auto !important;
-  min-height: 680px !important;
-  background-size: 100% 100%, min(1080px, 62vw) auto !important;
-  background-position: center center, center bottom !important;
+  padding-top: 135px !important;
 }
 
 .spreads-next-section {
@@ -482,7 +490,7 @@
     height: 125px;
   }
   .section-platforms-dark .platforms-aspect-container {
-    padding-top: 160px !important;
+    padding-top: 110px !important;
   }
   .spreads-next-section {
     padding-top: 150px !important;
@@ -501,25 +509,33 @@
   }
   .proven-stats-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 24px;
+    max-width: 360px;
+    padding: 24px 16px;
     text-align: center;
     margin-bottom: 40px;
   }
-  .proven-stat-item:nth-child(1),
-  .proven-stat-item:nth-child(2),
-  .proven-stat-item:nth-child(3) {
+  .proven-stat-item:not(:last-child)::after {
+    right: 15%;
+    left: 15%;
+    top: auto;
+    bottom: -12px;
+    width: 70%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(229, 184, 105, 0.3) 50%, transparent 100%);
+  }
+  .proven-stat-item {
     align-items: center;
     text-align: center;
+    padding: 6px 0;
   }
-  .proven-stat-item:nth-child(1) .proven-stat-desc,
-  .proven-stat-item:nth-child(2) .proven-stat-desc,
-  .proven-stat-item:nth-child(3) .proven-stat-desc {
+  .proven-stat-item .proven-stat-desc {
     text-align: center;
-    max-width: 320px;
+    max-width: 260px;
     margin: 0 auto;
   }
   .proven-stat-num {
-    font-size: 2.9rem;
+    font-size: 2.5rem;
   }
   .proven-cards-grid {
     grid-template-columns: 1fr;

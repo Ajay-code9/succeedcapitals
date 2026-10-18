@@ -2,7 +2,7 @@ const { spawn } = require('child_process');
 const http = require('http');
 
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const PORT = 9222;
+const PORT = 9240;
 
 const PAGES = [
   'index.html',
@@ -59,7 +59,7 @@ async function run() {
     `--remote-debugging-port=${PORT}`,
     '--no-first-run',
     '--no-default-browser-check',
-    '--user-data-dir=C:\\Users\\ASUS\\AppData\\Local\\Temp\\chrome-debug-profile',
+    '--user-data-dir=C:\\Users\\ASUS\\AppData\\Local\\Temp\\chrome-overflow-diag',
     'about:blank'
   ]);
 
@@ -98,7 +98,16 @@ async function run() {
   function sendCommand(method, params = {}) {
     return new Promise((resolve, reject) => {
       const id = msgId++;
-      pending.set(id, { resolve, reject });
+      const timer = setTimeout(() => {
+        if (pending.has(id)) {
+          pending.delete(id);
+          reject(new Error(`Command ${method} timed out after 5000ms`));
+        }
+      }, 5000);
+      pending.set(id, {
+        resolve: (val) => { clearTimeout(timer); resolve(val); },
+        reject: (err) => { clearTimeout(timer); reject(err); }
+      });
       ws.send(JSON.stringify({ id, method, params }));
     });
   }
@@ -120,55 +129,59 @@ async function run() {
     });
 
     for (const page of PAGES) {
-      const url = `http://localhost:3000/${page}`;
-      await sendCommand('Page.navigate', { url });
-      await sleep(600); // Wait for layout & fonts
+      try {
+        const url = `http://localhost:3000/${page}`;
+        await sendCommand('Page.navigate', { url });
+        await sleep(400); // Wait for layout & fonts
 
-      const evalRes = await sendCommand('Runtime.evaluate', {
-        expression: `
-          (() => {
-            const docWidth = document.documentElement.clientWidth;
-            const scrollWidth = document.documentElement.scrollWidth;
-            const overflowing = [];
-            const all = document.querySelectorAll('*');
-            for (const el of all) {
-              const rect = el.getBoundingClientRect();
-              if (rect.right > docWidth + 1.5) {
-                // Ignore script, style, head, etc.
-                if (['SCRIPT', 'STYLE', 'HEAD', 'META', 'TITLE', 'LINK'].includes(el.tagName)) continue;
-                overflowing.push({
-                  tag: el.tagName.toLowerCase(),
-                  id: el.id || '',
-                  class: (typeof el.className === 'string' ? el.className.trim() : ''),
-                  width: Math.round(rect.width),
-                  right: Math.round(rect.right),
-                  excess: Math.round(rect.right - docWidth)
-                });
+        const evalRes = await sendCommand('Runtime.evaluate', {
+          expression: `
+            (() => {
+              const docWidth = document.documentElement.clientWidth;
+              const scrollWidth = document.documentElement.scrollWidth;
+              const overflowing = [];
+              const all = document.querySelectorAll('*');
+              for (const el of all) {
+                const rect = el.getBoundingClientRect();
+                if (rect.right > docWidth + 1.5) {
+                  // Ignore script, style, head, etc.
+                  if (['SCRIPT', 'STYLE', 'HEAD', 'META', 'TITLE', 'LINK'].includes(el.tagName)) continue;
+                  overflowing.push({
+                    tag: el.tagName.toLowerCase(),
+                    id: el.id || '',
+                    class: (typeof el.className === 'string' ? el.className.trim() : ''),
+                    width: Math.round(rect.width),
+                    right: Math.round(rect.right),
+                    excess: Math.round(rect.right - docWidth)
+                  });
+                }
               }
-            }
-            // Sort by excess descending
-            overflowing.sort((a, b) => b.excess - a.excess);
-            return {
-              docWidth,
-              scrollWidth,
-              hasOverflow: scrollWidth > docWidth + 1,
-              excessTotal: scrollWidth - docWidth,
-              topItems: overflowing.slice(0, 4)
-            };
-          })()
-        `,
-        returnByValue: true
-      });
-
-      const res = evalRes.result.value;
-      if (res.hasOverflow) {
-        console.log(`❌ [${page}] OVERFLOW DETECTED: docWidth=${res.docWidth}, scrollWidth=${res.scrollWidth} (Diff: +${res.excessTotal}px)`);
-        res.topItems.forEach(item => {
-          console.log(`   -> <${item.tag} class="${item.class}" id="${item.id}"> width=${item.width}px, excess=+${item.excess}px`);
+              // Sort by excess descending
+              overflowing.sort((a, b) => b.excess - a.excess);
+              return {
+                docWidth,
+                scrollWidth,
+                hasOverflow: scrollWidth > docWidth + 1,
+                excessTotal: scrollWidth - docWidth,
+                topItems: overflowing.slice(0, 4)
+              };
+            })()
+          `,
+          returnByValue: true
         });
-        report[vp.name].push({ page, ...res });
-      } else {
-        process.stdout.write(`✅ ${page} | `);
+
+        const res = evalRes && evalRes.result ? evalRes.result.value : null;
+        if (res && res.hasOverflow) {
+          console.log(`\n❌ [${page}] OVERFLOW: doc=${res.docWidth}, scroll=${res.scrollWidth} (+${res.excessTotal}px)`);
+          res.topItems.forEach(item => {
+            console.log(`   -> <${item.tag} class="${item.class}"> excess=+${item.excess}px`);
+          });
+          report[vp.name].push({ page, ...res });
+        } else {
+          process.stdout.write(`✅ ${page} `);
+        }
+      } catch (err) {
+        console.error(`\n⚠️ Error checking ${page}: ${err.message}`);
       }
     }
     console.log('');

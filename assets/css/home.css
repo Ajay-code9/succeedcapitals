@@ -785,29 +785,43 @@
 .platforms-bottom-badges {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: clamp(12px, 1.8vw, 24px);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: clamp(14px, 1.8vw, 26px);
-  margin-top: clamp(14px, 1.6vw, 24px);
+  gap: clamp(14px, 1.6vw, 24px);
+  border-top: 1px solid rgba(229, 184, 105, 0.16);
+  padding-top: clamp(16px, 2vw, 28px);
+  margin-top: clamp(16px, 1.8vw, 28px);
+  width: 100%;
+  box-sizing: border-box;
   z-index: 2;
 }
 
 .platform-badge-item {
   display: flex;
   align-items: center;
-  gap: clamp(10px, 1.1vw, 14px);
-  background: rgba(11, 15, 23, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-  padding: clamp(8px, 1vw, 12px) clamp(10px, 1.2vw, 16px);
-  backdrop-filter: blur(8px);
+  justify-content: center;
+  gap: clamp(12px, 1.2vw, 16px);
+  background: rgba(14, 20, 31, 0.72);
+  border: 1px solid rgba(229, 184, 105, 0.16);
+  border-radius: 10px;
+  padding: clamp(12px, 1.3vh, 16px) clamp(14px, 1.4vw, 20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  box-sizing: border-box;
+}
+
+.platform-badge-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(229, 184, 105, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(229, 184, 105, 0.12);
 }
 
 .platform-badge-icon-box {
-  width: clamp(28px, 2.4vw, 36px);
-  height: clamp(28px, 2.4vw, 36px);
-  border-radius: 6px;
-  background: rgba(229, 184, 105, 0.1);
+  width: clamp(32px, 2.5vw, 40px);
+  height: clamp(32px, 2.5vw, 40px);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(229, 184, 105, 0.18) 0%, rgba(229, 184, 105, 0.06) 100%);
+  border: 1px solid rgba(229, 184, 105, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -815,23 +829,26 @@
 }
 
 .platform-badge-icon {
-  width: clamp(16px, 1.3vw, 20px);
-  height: clamp(16px, 1.3vw, 20px);
+  width: clamp(18px, 1.3vw, 22px);
+  height: clamp(18px, 1.3vw, 22px);
   color: var(--gold-primary);
   flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
 }
 
 .platform-badge-title {
-  font-size: clamp(0.78rem, 0.9vw, 0.9rem);
+  font-size: clamp(0.82rem, 0.95vw, 0.94rem);
   font-weight: 700;
   color: #FFFFFF;
-  line-height: 1.2;
+  line-height: 1.25;
+  white-space: nowrap;
 }
 
 .platform-badge-sub {
-  font-size: clamp(0.68rem, 0.78vw, 0.78rem);
+  font-size: clamp(0.70rem, 0.8vw, 0.78rem);
   color: #94A3B8;
-  margin-top: 2px;
+  margin-top: 3px;
+  white-space: nowrap;
 }
 
 
@@ -2190,4 +2207,12 @@
     font-size: 0.66rem;
     padding: 8px 10px;
   }
+}
+
+/* Keep the instrument heading on two lines within its narrow column. */
+.instruments-left-col .instruments-title-huge {
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+}
+.instruments-title-line {
+  white-space: nowrap;
 }

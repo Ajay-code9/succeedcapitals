@@ -7,8 +7,8 @@
 .commodities-hero,
 .market-hero-centered {
   position: relative;
-  min-height: 600px;
-  padding: 165px 0 75px;
+  min-height: 520px;
+  padding: 145px 0 65px;
   background-color: #080B10;
   background-image: 
     radial-gradient(circle at 50% 25%, rgba(229, 184, 105, 0.14) 0%, transparent 55%),

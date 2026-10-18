@@ -1,0 +1,566 @@
+/* ==========================================================================
+   SPIKE BROKERAGE - PROVEN IN NUMBERS (RESULTS & SAFETY TELEMETRY)
+   Perfect symmetrical left/right alignment + 50% half-and-half overlap banner
+   ========================================================================== */
+
+.proven-results-section {
+  position: relative;
+  padding: 105px 0 0 0;
+  background-color: #080B10;
+  overflow: visible; /* Required so floating banner crosses section boundary */
+  z-index: 20;
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   CREATIVE GLOWING GOLD SECTION DIVIDER LINE
+   Visible across the entire screen running directly behind the middle of the card
+   ========================================================================== */
+.proven-results-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(229, 184, 105, 0.2) 10%, 
+    rgba(229, 184, 105, 0.8) 30%, 
+    #FDE68A 50%, 
+    rgba(229, 184, 105, 0.8) 70%, 
+    rgba(229, 184, 105, 0.2) 90%, 
+    transparent 100%
+  );
+  box-shadow: 0 0 16px rgba(229, 184, 105, 0.65), 0 0 35px rgba(229, 184, 105, 0.35);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Constrain container to 1180px so all stats, cards and banners share the exact same margins */
+.proven-results-section .container-wide {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Luxury Ambient Glow matching SPIKE theme (Gold & Deep Cyan Nodes) */
+.proven-results-section::before {
+  content: '';
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 950px;
+  height: 550px;
+  background: radial-gradient(ellipse at center, rgba(229, 184, 105, 0.12) 0%, rgba(14, 19, 28, 0.6) 40%, transparent 75%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.proven-results-header {
+  text-align: center;
+  margin-bottom: 56px;
+  position: relative;
+  z-index: 1;
+}
+
+.proven-results-title {
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
+  font-size: 2.85rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.proven-results-desc {
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.05rem;
+  color: #94A3B8;
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   TOP 3 STAT COUNTERS - PERFECT EQUAL GAP (LEFT & RIGHT)
+   ========================================================================== */
+.proven-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 58px;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.proven-stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Left item aligned to the left edge of cards */
+.proven-stat-item:nth-child(1) {
+  align-items: flex-start;
+  text-align: left;
+}
+.proven-stat-item:nth-child(1) .proven-stat-desc {
+  text-align: left;
+  max-width: 280px;
+}
+
+/* Middle item centered in the middle of cards */
+.proven-stat-item:nth-child(2) {
+  align-items: center;
+  text-align: center;
+}
+.proven-stat-item:nth-child(2) .proven-stat-desc {
+  text-align: center;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+/* Right item aligned to the right edge of cards - perfectly symmetrical to left! */
+.proven-stat-item:nth-child(3) {
+  align-items: flex-end;
+  text-align: right;
+}
+.proven-stat-item:nth-child(3) .proven-stat-desc {
+  text-align: right;
+  max-width: 280px;
+  margin-left: auto;
+}
+
+.proven-stat-num {
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
+  font-size: 3.75rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.proven-stat-num .proven-counter {
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+  color: #FFFFFF;
+}
+
+.proven-stat-num .proven-unit {
+  color: #E5B869;
+  font-weight: 800;
+  margin-left: 2px;
+}
+
+.proven-stat-zero {
+  display: inline-block;
+  color: #FFFFFF;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.proven-stat-desc {
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.96rem;
+  color: #94A3B8;
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   4 VALUE PROPOSITION CARDS (SPIKE LUXURY DARK & GOLD)
+   ========================================================================== */
+.proven-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 46px;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.proven-card {
+  background: linear-gradient(180deg, #0E131C 0%, #0A0E15 100%);
+  border: 1px solid rgba(229, 184, 105, 0.22);
+  border-radius: 14px;
+  padding: 26px 24px;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.28s ease,
+              box-shadow 0.28s ease,
+              background 0.28s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.proven-card:hover {
+  transform: translateY(-4px);
+  border-color: #E5B869;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 25px rgba(229, 184, 105, 0.2);
+  background: linear-gradient(180deg, #131A26 0%, #0D131E 100%);
+}
+
+.proven-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(229, 184, 105, 0.38);
+  background: rgba(229, 184, 105, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #E5B869;
+  margin-bottom: 20px;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.proven-card:hover .proven-card-icon {
+  transform: scale(1.08);
+  background: rgba(229, 184, 105, 0.18);
+  border-color: #E5B869;
+  box-shadow: 0 0 15px rgba(229, 184, 105, 0.3);
+}
+
+.proven-card-title {
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.proven-card-desc {
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.88rem;
+  color: #94A3B8;
+  line-height: 1.55;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   CENTERED ACTION BUTTON (SPIKE GOLD LUXURY)
+   ========================================================================== */
+.proven-action-wrap {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.proven-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #FDE68A 0%, #E5B869 45%, #C99632 100%);
+  color: #080B10;
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
+  font-weight: 800;
+  font-size: 0.98rem;
+  padding: 15px 38px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 6px 24px rgba(229, 184, 105, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+}
+
+.proven-cta-btn:hover {
+  background: linear-gradient(135deg, #FFF0B8 0%, #F5D28E 45%, #DFAD48 100%);
+  color: #080B10;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(229, 184, 105, 0.55);
+}
+
+.proven-cta-btn:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   FLOATING SAFETY BANNER (HALF UPPER SECTION, HALF LOWER SECTION)
+   Positioned right across the glowing gold section boundary line
+   ========================================================================== */
+.proven-floating-safety-wrap {
+  position: relative;
+  z-index: 35;
+  margin-top: 50px;
+  margin-bottom: -95px; /* Exactly half of the card hangs across into the next section */
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.proven-safety-card {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #090E17 0%, #0E1422 45%, #121A2C 100%);
+  border: 1.5px solid rgba(229, 184, 105, 0.45);
+  border-radius: 18px;
+  padding: 30px 44px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 45px rgba(229, 184, 105, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Inset double-line accent */
+.proven-safety-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(229, 184, 105, 0.18);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+/* Subtle ambient gold reflection */
+.proven-safety-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(229, 184, 105, 0.06), transparent);
+  transform: rotate(25deg);
+  pointer-events: none;
+}
+
+.proven-safety-content {
+  flex: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.proven-safety-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: #E5B869;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.proven-safety-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #E5B869;
+  box-shadow: 0 0 8px #E5B869;
+}
+
+.proven-safety-title {
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.25;
+  margin-bottom: 10px;
+  letter-spacing: -0.02em;
+}
+
+.proven-safety-desc {
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1rem;
+  color: #94A3B8;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 720px;
+}
+
+.proven-safety-desc strong {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+/* 3D Gold Bank Vault Graphic (replaces XM blue shield) */
+.proven-safety-visual {
+  position: relative;
+  flex-shrink: 0;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.proven-vault-img {
+  width: 150px;
+  max-width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(229, 184, 105, 0.45);
+  box-shadow: 0 0 30px rgba(229, 184, 105, 0.35);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.proven-safety-card:hover .proven-vault-img {
+  transform: rotate(6deg) scale(1.05);
+}
+
+.proven-vault-glow {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 184, 105, 0.35) 0%, rgba(14, 165, 233, 0.15) 50%, transparent 75%);
+  filter: blur(15px);
+  z-index: -1;
+}
+
+/* ==========================================================================
+   ENSURE NEXT SECTIONS ARE PUSHED DOWN WITH LUXURY BREATHING SPACE
+   Generous top padding so content is 100px below the 95px hanging banner
+   ========================================================================== */
+.section-platforms-dark {
+  overflow: visible !important;
+  background-color: #070A0F;
+}
+
+.section-platforms-dark .platforms-aspect-container {
+  padding-top: 125px !important;
+  aspect-ratio: auto !important;
+  min-height: 680px !important;
+  background-size: 100% 100%, min(1080px, 62vw) auto !important;
+  background-position: center center, center bottom !important;
+}
+
+.spreads-next-section {
+  padding-top: 185px !important; /* 95px overhang + 90px generous breathing room before content starts! */
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .proven-results-section {
+    padding-top: 85px;
+  }
+  .proven-results-title {
+    font-size: 2.3rem;
+  }
+  .proven-stat-num {
+    font-size: 3.1rem;
+  }
+  .proven-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .proven-safety-title {
+    font-size: 1.85rem;
+  }
+  .proven-safety-visual {
+    width: 135px;
+    height: 135px;
+  }
+  .proven-vault-img {
+    width: 125px;
+    height: 125px;
+  }
+  .section-platforms-dark .platforms-aspect-container {
+    padding-top: 160px !important;
+  }
+  .spreads-next-section {
+    padding-top: 150px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .proven-results-section {
+    padding-top: 65px;
+  }
+  .proven-results-title {
+    font-size: 1.95rem;
+  }
+  .proven-results-desc {
+    font-size: 0.95rem;
+  }
+  .proven-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .proven-stat-item:nth-child(1),
+  .proven-stat-item:nth-child(2),
+  .proven-stat-item:nth-child(3) {
+    align-items: center;
+    text-align: center;
+  }
+  .proven-stat-item:nth-child(1) .proven-stat-desc,
+  .proven-stat-item:nth-child(2) .proven-stat-desc,
+  .proven-stat-item:nth-child(3) .proven-stat-desc {
+    text-align: center;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .proven-stat-num {
+    font-size: 2.9rem;
+  }
+  .proven-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 35px;
+  }
+  .proven-card {
+    padding: 22px 20px;
+  }
+  .proven-action-wrap {
+    margin-bottom: 40px;
+  }
+  /* Floating safety card responsive adjustments */
+  .proven-floating-safety-wrap {
+    margin-top: 10px;
+    margin-bottom: -60px;
+  }
+  .proven-safety-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 26px 20px;
+    gap: 18px;
+  }
+  .proven-safety-title {
+    font-size: 1.55rem;
+  }
+  .proven-safety-desc {
+    font-size: 0.92rem;
+  }
+  .proven-safety-visual {
+    width: 120px;
+    height: 120px;
+  }
+  .proven-vault-img {
+    width: 110px;
+    height: 110px;
+  }
+  .section-platforms-dark .platforms-aspect-container {
+    padding-top: 110px !important;
+  }
+  .spreads-next-section {
+    padding-top: 110px !important;
+  }
+}

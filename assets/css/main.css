@@ -7,6 +7,7 @@
 @import url('toast.css');
 @import url('ticker.css');
 @import url('calculator.css');
+@import url('proven-results.css');
 @import url('video-modal.css');
 @import url('chart-terminal.css');
 @import url('commodities-hero.css');
@@ -105,6 +106,19 @@ html {
   overflow-x: hidden !important;
   width: 100%;
   max-width: 100vw;
+}
+
+/* Desktop Proportional Scaling for Refined, Spacious Viewport (90% proportional scale) */
+@media (min-width: 1025px) {
+  html {
+    font-size: 14.5px;
+  }
+  :root {
+    --container-max: 1180px;
+    --container-wide: 1280px;
+    --header-nav-height: 64px;
+    --header-total-height: 100px;
+  }
 }
 
 body {

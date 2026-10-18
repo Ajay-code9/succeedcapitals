@@ -117,8 +117,8 @@
             Open Raw+ Account
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
           </a>
-          <a href="#calculator" class="btn btn-outline btn-lg">
-            Launch Pip Calculator &darr;
+          <a href="#proven-numbers" class="btn btn-outline btn-lg">
+            Our Results in Numbers &darr;
           </a>
         </div>
 
@@ -301,127 +301,127 @@
     </div>
   </section>
 
-  <!-- ==================== 3. INTERACTIVE TRADING COST & PIP CALCULATOR ==================== -->
-  <section class="calc-section" id="calculator">
+  <!-- ==================== 3. PROVEN RESULTS IN NUMBERS ==================== -->
+  <section class="proven-results-section" id="proven-numbers">
+    <a id="calculator" style="display:block; position:relative; top:-100px; visibility:hidden;"></a>
     <div class="container-wide">
-      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px;">
-        <div>
-          <span class="section-tag">PRECISION FINANCIAL TOOLS</span>
-          <h2 class="section-title">INTERACTIVE TRADING COST &amp; <span class="text-gradient-gold">PIP CALCULATOR</span></h2>
-        </div>
-        <p class="section-desc" style="text-align: right; max-width: 500px;">
-          Calculate pip values, required margin, and exact trading costs in real time before placing any order.
+      <div class="proven-results-header">
+        <h2 class="proven-results-title">Our Results Are <span class="text-gradient-gold">Proven in Numbers</span></h2>
+        <p class="proven-results-desc">
+          Nobody does more to provide you with what you need to maximise your trading potential.
         </p>
       </div>
 
-      <div class="calc-widget-container">
-        <div class="calc-grid">
-          <!-- Input Controls -->
-          <div class="calc-inputs-panel">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
-              <!-- Instrument Select -->
-              <div class="calc-input-group">
-                <label for="calcInstrument">Select Instrument</label>
-                <select id="calcInstrument" class="calc-select">
-                  <option value="EUR/USD">EUR/USD (Euro / US Dollar)</option>
-                  <option value="GBP/USD">GBP/USD (British Pound / USD)</option>
-                  <option value="USD/JPY">USD/JPY (US Dollar / Japanese Yen)</option>
-                  <option value="XAU/USD">XAU/USD (Spot Gold)</option>
-                  <option value="US30">US30 (Wall Street 30)</option>
-                  <option value="UKOIL">UKOIL (Brent Crude Oil)</option>
-                  <option value="NVDA">NVDA (NVIDIA Corporation)</option>
-                  <option value="BTC/USD">BTC/USD (Bitcoin)</option>
-                </select>
-              </div>
-
-              <!-- Account Type -->
-              <div class="calc-input-group">
-                <label for="calcAccountType">Account Type</label>
-                <select id="calcAccountType" class="calc-select">
-                  <option value="raw">Raw ECN Account (0.0 pips + $3.50/side)</option>
-                  <option value="standard">Standard Account (Zero Commission)</option>
-                </select>
-              </div>
-            </div>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
-              <!-- Account Currency -->
-              <div class="calc-input-group">
-                <label for="calcCurrency">Account Currency</label>
-                <select id="calcCurrency" class="calc-select">
-                  <option value="USD">USD ($)</option>
-                  <option value="EUR">EUR (€)</option>
-                  <option value="GBP">GBP (£)</option>
-                </select>
-              </div>
-
-              <!-- Leverage -->
-              <div class="calc-input-group">
-                <label for="calcLeverage">Leverage</label>
-                <select id="calcLeverage" class="calc-select">
-                  <option value="400">1:400 (Forex Standard)</option>
-                  <option value="200">1:200 (Metals &amp; Indices)</option>
-                  <option value="100">1:100 (Commodities)</option>
-                  <option value="50">1:50 (Crypto / Exotic)</option>
-                  <option value="20">1:20 (Equities / Shares)</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Trade Size / Lots Slider & Input -->
-            <div class="calc-input-group">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <label for="calcLots" style="margin-bottom: 0;">Trade Size (Lots)</label>
-                <span style="font-size: 0.78rem; color: #94A3B8;">0.01 micro to 10.00 standard lots</span>
-              </div>
-              <input type="number" id="calcLots" class="calc-input-number" min="0.01" max="10.00" step="0.01" value="1.00">
-              <div class="calc-slider-wrapper">
-                <input type="range" id="calcLotsSlider" class="calc-slider" min="0.01" max="10.00" step="0.01" value="1.00">
-              </div>
-            </div>
+      <!-- Top 3 Stat Counters -->
+      <div class="proven-stats-grid">
+        <!-- Stat 1 -->
+        <div class="proven-stat-item">
+          <div class="proven-stat-num">
+            <span class="proven-counter" data-target="13.2" data-decimals="1">0.0</span> <span class="proven-unit">Billion</span>
           </div>
+          <div class="proven-stat-desc">
+            trades have been executed on XM Platforms
+          </div>
+        </div>
 
-          <!-- Computed Results Panel -->
-          <div class="calc-results-panel">
-            <div>
-              <div class="calc-results-title">
-                <span>Calculated Trade Summary</span>
-                <span style="font-size: 0.75rem; color: var(--gold-primary); text-transform: uppercase;">Real-Time Math</span>
-              </div>
+        <!-- Stat 2 -->
+        <div class="proven-stat-item">
+          <div class="proven-stat-num">
+            <span class="proven-stat-zero">Zero</span>
+          </div>
+          <div class="proven-stat-desc">
+            rejections or requotes on trades.
+          </div>
+        </div>
 
-              <div class="calc-results-grid">
-                <div class="calc-result-box">
-                  <div class="label">Pip / Point Value</div>
-                  <div class="value gold" id="calcOutPipValue">$10.00</div>
-                </div>
+        <!-- Stat 3 -->
+        <div class="proven-stat-item">
+          <div class="proven-stat-num">
+            <span class="proven-counter" data-target="92.9" data-decimals="1">0.0</span><span class="proven-unit">%</span>
+          </div>
+          <div class="proven-stat-desc">
+            of our withdrawals are automatically approved.
+          </div>
+        </div>
+      </div>
 
-                <div class="calc-result-box">
-                  <div class="label">Estimated Spread Cost</div>
-                  <div class="value" id="calcOutSpreadCost">$1.00</div>
-                </div>
+      <!-- 4 Value Proposition Cards -->
+      <div class="proven-cards-grid">
+        <!-- Card 1: Tight Spreads -->
+        <div class="proven-card">
+          <div class="proven-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </div>
+          <h3 class="proven-card-title">Tight Spreads</h3>
+          <p class="proven-card-desc">Trade with spreads as low as 0.0 pips.</p>
+        </div>
 
-                <div class="calc-result-box">
-                  <div class="label">Commission (Round Turn)</div>
-                  <div class="value" id="calcOutCommission">$7.00</div>
-                </div>
+        <!-- Card 2: No hidden costs. -->
+        <div class="proven-card">
+          <div class="proven-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="7 8 12 13 17 8"></polyline>
+              <polyline points="7 13 12 18 17 13"></polyline>
+            </svg>
+          </div>
+          <h3 class="proven-card-title">No hidden costs.</h3>
+          <p class="proven-card-desc">Pay no swap fees and zero commission.</p>
+        </div>
 
-                <div class="calc-result-box">
-                  <div class="label">Required Margin</div>
-                  <div class="value green" id="calcOutMargin">$215.88</div>
-                </div>
+        <!-- Card 3: Superior Execution. -->
+        <div class="proven-card">
+          <div class="proven-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 15 15"></polyline>
+            </svg>
+          </div>
+          <h3 class="proven-card-title">Superior Execution.</h3>
+          <p class="proven-card-desc">Enjoy fair prices with no requotes or rejections.</p>
+        </div>
 
-                <div class="calc-result-box" style="grid-column: span 2;">
-                  <div class="label">Total Notional Position Value</div>
-                  <div class="value" id="calcOutNotional" style="font-size: 1.5rem;">$107,940.00</div>
-                </div>
-              </div>
+        <!-- Card 4: Instant Withdrawals -->
+        <div class="proven-card">
+          <div class="proven-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h3 class="proven-card-title">Instant Withdrawals</h3>
+          <p class="proven-card-desc">Get your funds easily and pay no fees.</p>
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <div class="proven-action-wrap">
+        <a href="#" class="proven-cta-btn" data-open-modal="account">
+          Start Trading Today &rarr;
+        </a>
+      </div>
+
+      <!-- Floating Safety Banner (Half in this section, half in next section) -->
+      <div class="proven-floating-safety-wrap">
+        <div class="proven-safety-card">
+          <div class="proven-safety-content">
+            <div class="proven-safety-badge">
+              <span class="proven-safety-dot"></span>
+              <span>INSTITUTIONAL CAPITAL PROTECTION</span>
             </div>
-
-            <!-- Savings Banner -->
-            <div class="calc-savings-banner">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"></polyline></svg>
-              <span id="calcOutSavings">With SPIKE Raw ECN, you save approximately $32.00 in trading friction on this single order!</span>
-            </div>
+            <h3 class="proven-safety-title">
+              Your Funds Are Always <span class="text-gradient-gold">Safe and Secure</span>
+            </h3>
+            <p class="proven-safety-desc">
+              Trade with a <strong>multi-regulated broker</strong> that has built long-standing partnerships with top global banks to ensure your funds are always secure.
+            </p>
+          </div>
+          <div class="proven-safety-visual">
+            <img src="public/homepage-images/vault-security.jpg" alt="Institutional Bank Vault Security" class="proven-vault-img">
+            <div class="proven-vault-glow"></div>
           </div>
         </div>
       </div>
@@ -429,7 +429,7 @@
   </section>
 
   <!-- ==================== 4. TRADING RULES & EXECUTION TRANSPARENCY ==================== -->
-  <section style="padding: 90px 0; background: #06090E; border-bottom: 1px solid var(--border-dark);">
+  <section class="spreads-next-section" style="padding: 140px 0 90px 0; background: #06090E; border-bottom: 1px solid var(--border-dark);">
     <div class="container-wide">
       <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;">
         <div>
@@ -708,6 +708,7 @@
   <!-- JavaScript -->
   <script src="assets/js/toast.js"></script>
   <script src="assets/js/ticker.js"></script>
+  <script src="assets/js/proven-results.js"></script>
   <script src="assets/js/symbol-icons.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/spreads.js"></script>

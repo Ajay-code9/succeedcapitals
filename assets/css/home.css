@@ -6,10 +6,10 @@
 /* Hero Section */
 .hero-home {
   position: relative;
-  min-height: 720px;
-  height: 100vh;
-  max-height: 960px;
-  padding: var(--header-nav-height, 68px) 0 0;
+  min-height: 560px;
+  height: 86vh;
+  max-height: 860px;
+  padding: var(--header-nav-height, 64px) 0 0;
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
@@ -248,8 +248,7 @@
   position: relative;
   background-color: #070A0F;
   width: 100%;
-  overflow: hidden;
-  border-top: 1px solid var(--border-dark);
+  overflow: visible;
 }
 
 .platforms-aspect-container {
@@ -257,25 +256,27 @@
   width: 100%;
   max-width: 2032px;
   margin: 0 auto;
-  aspect-ratio: 2032 / 820;
+  aspect-ratio: auto;
+  min-height: 680px;
   background: 
-    linear-gradient(90deg, rgba(7, 10, 15, 0.95) 0%, rgba(7, 10, 15, 0.6) 24%, rgba(7, 10, 15, 0.15) 50%, rgba(7, 10, 15, 0.6) 76%, rgba(7, 10, 15, 0.95) 100%),
-    #070A0F url('/public/homepage-images/div-background.png') no-repeat center center;
-  background-size: cover;
+    linear-gradient(90deg, rgba(7, 10, 15, 0.95) 0%, rgba(7, 10, 15, 0.5) 22%, rgba(7, 10, 15, 0.1) 50%, rgba(7, 10, 15, 0.5) 78%, rgba(7, 10, 15, 0.95) 100%),
+    #070A0F url('/public/homepage-images/div-background.png') no-repeat center bottom;
+  background-size: 100% 100%, min(1080px, 62vw) auto;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(24px, 3.5vw, 60px) clamp(24px, 4.5vw, 80px) clamp(20px, 2.5vw, 40px);
+  padding: 125px clamp(20px, 3.5vw, 60px) 30px clamp(20px, 3.5vw, 60px);
   box-sizing: border-box;
 }
 
 .platforms-3col-layout {
   display: grid;
-  grid-template-columns: 28% 40% 32%;
+  grid-template-columns: 29% 42% 29%;
   align-items: center;
   width: 100%;
   flex: 1;
-  gap: clamp(16px, 2vw, 36px);
+  gap: clamp(16px, 1.8vw, 32px);
+  margin-top: 10px;
 }
 
 /* Left Column: Heading, Description & CTA */
@@ -843,7 +844,7 @@
 .section-testimonials-dark {
   background: #0A0D14;
   border-top: 1px solid var(--border-dark);
-  padding: 100px 0;
+  padding: 72px 0;
 }
 
 .testimonials-header-bar {

@@ -1067,6 +1067,13 @@
   border: none !important;
   box-shadow: none !important;
   padding: 10px 20px;
+  transform: translateX(clamp(-55px, -3.2vw, -35px));
+}
+
+@media (max-width: 900px) {
+  .open-account-center-wrap {
+    transform: none;
+  }
 }
 
 .open-account-tag-pill {
@@ -2908,3 +2915,19 @@
 #platforms .platform-scene-status { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:10px; padding:24px; color:#6f7b6b; font-size:.75rem; text-align:center; }
 #platforms .platform-scene-dot { width:7px; height:7px; flex-shrink:0; border-radius:50%; background:#ad8b4c; }
 #platforms .platform-spline-stage[data-state="ready"] .platform-scene-status { display:none; }
+
+/* Larger, clearer typography in the account signup banner. */
+#open-account .open-account-center-wrap { max-width: 920px; }
+#open-account .open-account-tag-pill { font-size: .88rem; }
+#open-account .open-account-title { font-size: clamp(2.4rem, 3.5vw, 3.15rem); }
+#open-account .open-account-subtitle { font-size: 1.2rem; max-width: 43ch; line-height: 1.65; }
+#open-account .open-account-actions-row { max-width: 440px; }
+#open-account .open-account-actions-row > a { font-size: 1.05rem; min-height: 54px; }
+#open-account .open-account-trust-footer { font-size: .88rem; gap: 18px; }
+@media (max-width: 640px) {
+  #open-account .open-account-tag-pill { font-size: .75rem; }
+  #open-account .open-account-title { font-size: clamp(1.95rem, 8vw, 2.5rem); }
+  #open-account .open-account-subtitle { font-size: 1rem; }
+  #open-account .open-account-actions-row > a { font-size: .95rem; min-height: 50px; }
+  #open-account .open-account-trust-footer { font-size: .82rem; gap: 9px; }
+}

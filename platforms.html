@@ -255,7 +255,7 @@
             </div>
           </div>
 
-          <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <div class="platform-action-row" style="display: flex; gap: 14px; flex-wrap: wrap;">
             <a href="#downloads" class="btn btn-gold btn-lg">
               Download Desktop Suite &darr;
             </a>
@@ -278,7 +278,7 @@
                 <span class="terminal-status-indicator"></span>
                 SPIKE MT5 PRO TERMINAL &bull; BUILD 4260 (64-BIT)
               </div>
-              <div style="display: flex; align-items: center; gap: 8px; font-size: 0.72rem; color: #8A99AD;">
+              <div class="terminal-telemetry" style="display: flex; align-items: center; gap: 8px; font-size: 0.72rem; color: #8A99AD;">
                 <span style="color: #34D399; font-weight: 700;">&bull; 8.2ms NY4</span>
                 <span style="color: rgba(255,255,255,0.2);">|</span>
                 <span style="background: rgba(229,184,105,0.12); color: var(--gold-primary); padding: 1px 6px; border-radius: 3px; font-weight: 700;">PRO #849201</span>
@@ -382,7 +382,7 @@
                       <td class="price-val" id="domLiveAsk">1.08452</td>
                       <td class="dom-ask-volume-cell" style="font-weight: 800;">
                         <span class="dom-depth-bar-ask" style="width: 30%;"></span>
-                        15.0 Lots <span style="font-size: 0.65rem; color: #FCA5A5;">(Best Ask)</span>
+                        15.0 Lots <span class="dom-tag-note" style="font-size: 0.65rem; color: #FCA5A5;">(Best Ask)</span>
                       </td>
                     </tr>
 
@@ -390,7 +390,7 @@
                     <tr>
                       <td colspan="3" style="padding: 0;">
                         <div class="dom-spread-divider">
-                          <span>&blacktriangledown; 0.1 PIP SPREAD &bull; DIRECT EQUINIX NY4 STP MATCH &blacktriangle;</span>
+                          <span>&blacktriangledown; 0.1 PIP SPREAD <span class="hide-mobile">&bull; DIRECT EQUINIX NY4 STP MATCH</span> &blacktriangle;</span>
                         </div>
                       </td>
                     </tr>
@@ -399,7 +399,7 @@
                     <tr class="dom-bid-row" style="background: rgba(16, 185, 129, 0.08);">
                       <td class="dom-bid-volume-cell" style="font-weight: 800;">
                         <span class="dom-depth-bar-bid" style="width: 35%;"></span>
-                        <span style="font-size: 0.65rem; color: #86EFAC;">(Best Bid)</span> 18.5 Lots
+                        <span class="dom-tag-note" style="font-size: 0.65rem; color: #86EFAC;">(Best Bid)</span> 18.5 Lots
                       </td>
                       <td class="price-val" id="domLiveBid">1.08451</td>
                       <td>&mdash;</td>
@@ -1018,7 +1018,7 @@
             </div>
           </div>
 
-          <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <div class="platform-action-row" style="display: flex; gap: 14px; flex-wrap: wrap;">
             <a href="#" class="btn btn-gold btn-lg" data-open-modal="account">
               Launch WebTrader in Browser &nearr;
             </a>
@@ -1084,7 +1084,7 @@
           </div>
 
           <!-- Store Badges & Download -->
-          <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 24px;">
+          <div class="platform-action-row" style="display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 24px;">
             <a href="#downloads" class="btn btn-gold btn-lg">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.98.6-2.62 1.34-.56.64-1.05 1.69-.92 2.71 1 .08 2.02-.45 2.61-1.2z"/></svg>
               Apple App Store (iOS)
@@ -1581,7 +1581,7 @@ Console.<span class="code-fn">WriteLine</span>(<span class="code-str">$"Executed
             </div>
           </div>
 
-          <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px;">
+          <div class="platform-action-row" style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px;">
             <a href="#" class="btn btn-gold btn-lg" onclick="event.preventDefault(); SpikeToast.info('FIX Protocol Access', 'Institutional API credentials inquiry received. Our Prime Solutions desk will contact you.');">
               Request FIX Session Access &rarr;
             </a>
@@ -2035,7 +2035,7 @@ Console.<span class="code-fn">WriteLine</span>(<span class="code-str">$"Executed
           <p class="section-desc" style="color: #CBD5E1; margin-bottom: 28px;">
             Join over 150,000 global traders who rely on SPIKE for institutional pricing, sub-15ms execution, and industry-leading multi-device platforms.
           </p>
-          <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <div class="platform-action-row" style="display: flex; gap: 14px; flex-wrap: wrap;">
             <a href="#" class="btn btn-gold btn-lg" data-open-modal="account">
               Open Live Account
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>

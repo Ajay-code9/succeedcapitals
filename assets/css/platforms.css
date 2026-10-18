@@ -155,6 +155,9 @@ nav::-webkit-scrollbar {
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
   position: relative;
   transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .platform-panel-top-tag {
@@ -275,10 +278,23 @@ nav::-webkit-scrollbar {
   grid-template-columns: 1.15fr 1fr;
   gap: 56px;
   align-items: center;
+  max-width: 100%;
 }
 
 .platform-2col-grid.reverse {
   grid-template-columns: 1fr 1.15fr;
+}
+
+.platform-2col-grid > div {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.platform-action-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
 .platform-feature-badge-list {
@@ -1945,11 +1961,22 @@ nav::-webkit-scrollbar {
 @media (max-width: 1024px) {
   .platform-showcase-panel {
     padding: 30px;
+    max-width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
   }
   .platform-2col-grid,
   .platform-2col-grid.reverse {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 36px;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .platform-2col-grid > div {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
   .protocols-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1992,14 +2019,24 @@ nav::-webkit-scrollbar {
   .platform-showcase-panel {
     padding: 22px 18px;
     border-radius: 12px;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
   }
   .platform-feature-badge-list {
     grid-template-columns: 1fr;
+    width: 100%;
+  }
+  .platform-feature-badge {
+    width: 100%;
+    box-sizing: border-box;
   }
   .platform-specs-strip {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
   }
   .download-hub-grid {
     grid-template-columns: 1fr;
@@ -2020,6 +2057,37 @@ nav::-webkit-scrollbar {
   .matrix-table td {
     padding: 12px 16px;
     font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hide-mobile {
+    display: none !important;
+  }
+  .platform-action-row {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+  .platform-action-row .btn,
+  .platform-action-row .btn-lg {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 12px 16px !important;
+    font-size: 0.88rem !important;
+    box-sizing: border-box !important;
+  }
+  .webtrader-url-bar {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .webtrader-docked-order {
+    position: static;
+    margin: 8px auto;
+    width: calc(100% - 16px);
+    justify-content: space-between;
+    box-sizing: border-box;
   }
 }
 
@@ -2050,86 +2118,360 @@ nav::-webkit-scrollbar {
     height: 40px;
   }
   .platform-showcase-panel {
-    padding: 18px 14px;
+    padding: 16px 12px;
     border-radius: 10px;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  /* Desktop Terminal & DOM */
+  .terminal-window {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
   }
   .terminal-header {
     flex-wrap: wrap;
-    gap: 8px;
-    padding: 10px 12px;
+    gap: 6px;
+    padding: 8px 10px;
+    justify-content: space-between;
   }
   .terminal-title-text {
-    font-size: 0.72rem;
+    font-size: 0.68rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: calc(100% - 40px);
+  }
+  .terminal-telemetry {
+    display: none !important;
   }
   .terminal-sub-ribbon {
-    padding: 6px 10px;
+    padding: 6px 8px;
     gap: 8px;
     font-size: 0.68rem;
+    overflow-x: auto;
   }
   .terminal-tf-group {
     display: none;
+  }
+  .terminal-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    scrollbar-width: none !important;
+  }
+  .terminal-tab-item {
+    flex-shrink: 0;
+    padding: 8px 10px;
+    font-size: 0.72rem;
+  }
+  .terminal-body {
+    padding: 10px 8px;
+    min-height: auto;
+  }
+  .dom-ladder-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
   }
   .dom-top-bar {
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
+    padding: 8px 10px;
+  }
+  .dom-tag-note {
+    display: none !important;
+  }
+  .dom-ladder-table {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 0.7rem;
   }
   .dom-ladder-table th,
   .dom-ladder-table td {
-    padding: 6px 8px;
-    font-size: 0.72rem;
+    padding: 5px 4px;
+    font-size: 0.68rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .dom-actions-grid {
+  .dom-ask-volume-cell {
+    padding-right: 6px;
+  }
+  .dom-bid-volume-cell {
+    padding-left: 6px;
+  }
+  .dom-spread-divider {
+    font-size: 0.58rem;
+    padding: 4px 6px;
+    letter-spacing: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dom-controls-dock {
+    padding: 10px 8px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .dom-inputs-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-bottom: 8px;
+    width: 100%;
+  }
+  .dom-input-group {
+    padding: 6px 8px;
+    box-sizing: border-box;
+  }
+  .dom-order-actions {
+    display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
+    width: 100%;
   }
-  .chart-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .btn-dom-sell,
+  .btn-dom-buy {
+    padding: 8px 4px;
+    font-size: 0.72rem;
+    min-width: 0;
   }
-  .protocols-grid {
-    grid-template-columns: 1fr;
+  .dom-btn-main {
+    font-size: 0.74rem;
+  }
+  .dom-btn-price {
+    font-size: 0.64rem;
+  }
+
+  /* Cloud WebTrader */
+  .webtrader-browser-frame {
+    max-width: 100%;
+    width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  .webtrader-url-bar {
+    padding: 6px 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .webtrader-url-box {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.62rem;
+    padding: 2px 8px;
+    flex: 1;
+  }
+  .webtrader-layout {
+    max-width: 100%;
+    overflow: hidden;
+    min-height: 320px;
+  }
+  .webtrader-left-toolbar {
+    width: 32px;
+    padding: 6px 0;
+    gap: 8px;
+  }
+  .webtrader-tool-icon {
+    width: 22px;
+    height: 22px;
+  }
+  .webtrader-tool-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+  .webtrader-main-stage {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .webtrader-chart-topbar {
+    padding: 6px 8px;
+    gap: 6px;
+    font-size: 0.68rem;
+  }
+  .webtrader-instrument-tag strong {
+    font-size: 0.78rem;
+  }
+  .webtrader-price-pill {
+    font-size: 0.68rem;
+  }
+  .webtrader-chart-viewport {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .webtrader-docked-order {
+    position: static;
+    margin: 6px;
+    justify-content: space-between;
+    padding: 4px 8px;
+    font-size: 0.68rem;
+  }
+  .webtrader-chart-svg {
+    width: 100%;
+    height: 190px;
+    max-width: 100%;
+    display: block;
+  }
+  .webtrader-bottom-status {
+    padding: 6px 8px;
+    font-size: 0.64rem;
+  }
+
+  /* API & Developer IDE */
+  .api-ide-window {
+    max-width: 100%;
+    width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  .api-ide-titlebar {
+    padding: 6px 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.66rem;
+  }
+  .api-file-tabs {
+    overflow-x: auto;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  .api-file-tab {
+    padding: 6px 10px;
+    font-size: 0.68rem;
+    flex-shrink: 0;
+  }
+  .api-editor-top-actions {
+    padding: 6px 10px;
+    font-size: 0.66rem;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .api-code-editor-layout {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
   }
   .api-line-numbers {
     display: none;
   }
   .code-block {
-    font-size: 0.73rem;
-    padding: 12px 10px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre;
+    padding: 10px 10px;
+    font-size: 0.7rem;
+    box-sizing: border-box;
+  }
+  .api-console-drawer {
+    max-width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
   }
   .api-console-header {
-    font-size: 0.68rem;
-    padding: 8px 10px;
+    padding: 6px 10px;
+    font-size: 0.66rem;
   }
   .api-console-logs {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 8px 10px;
+    font-size: 0.66rem;
     max-height: 140px;
-    font-size: 0.68rem;
+    box-sizing: border-box;
+  }
+  .protocols-grid {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+  .protocol-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Mobile App Phone Mockup */
+  .mobile-phone-wrapper {
+    max-width: 290px;
+    padding: 8px;
+    margin: 0 auto;
   }
   .phone-screen-container {
     width: 100%;
-    max-width: 310px;
+    max-width: 290px;
     margin: 0 auto;
   }
+  .qr-download-box {
+    max-width: 100%;
+    padding: 10px 12px;
+    gap: 12px;
+    box-sizing: border-box;
+  }
+  .qr-code-img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .download-hub-card {
+    padding: 20px 14px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .download-hub-meta {
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.72rem;
+  }
+
+  /* VPS Promo Banner */
   .vps-promo-banner {
-    padding: 18px 16px;
+    padding: 18px 14px;
+    width: 100%;
+    box-sizing: border-box;
   }
   .vps-promo-banner .btn {
     width: 100%;
     justify-content: center;
   }
+
+  /* Setup Steps */
+  .setup-step-card {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 16px;
+  }
+
+  /* Section Spacing */
   .section-platform-dark,
+  .section-platform-alt,
   .section-comparison-matrix,
   .section-downloads-hub,
   .section-platform-faq {
-    padding: 50px 0;
+    padding: 44px 0;
   }
   .section-title {
-    font-size: 1.6rem;
+    font-size: 1.55rem;
+    line-height: 1.22;
+  }
+  .section-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
   }
 }
 
 @media (max-width: 380px) {
   .platforms-hero-title {
-    font-size: 1.55rem;
+    font-size: 1.5rem;
   }
   .platform-nav-pill {
     padding: 4px 8px;
@@ -2139,10 +2481,29 @@ nav::-webkit-scrollbar {
     padding: 14px 10px;
   }
   .dom-ladder-table {
-    font-size: 0.68rem;
+    font-size: 0.65rem;
   }
   .dom-ladder-table th,
   .dom-ladder-table td {
-    padding: 4px 6px;
+    padding: 4px 2px;
+    font-size: 0.64rem;
+  }
+  .dom-order-actions {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .mobile-phone-wrapper {
+    max-width: 270px;
+    padding: 6px;
+  }
+  .download-hub-card {
+    padding: 16px 10px;
+  }
+  .qr-download-box {
+    padding: 8px 8px;
+    gap: 8px;
+  }
+  .qr-download-box > div {
+    min-width: 0;
   }
 }

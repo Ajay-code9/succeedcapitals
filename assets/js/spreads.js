@@ -129,29 +129,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Micro-fluctuations simulator
-  setInterval(() => {
-    const randomIdx = Math.floor(Math.random() * instruments.length);
-    const inst = instruments[randomIdx];
-    const row = document.querySelector(`tr[data-symbol="${inst.symbol}"]`);
-    if (!row) return;
-
-    const delta = (Math.random() - 0.49) * (inst.bid * 0.00015);
-    inst.bid += delta;
-    inst.ask = inst.bid + (inst.rawSpread * (inst.decimals === 4 ? 0.0001 : 0.01));
-
-    const bidCell = row.querySelector('.cell-bid');
-    const askCell = row.querySelector('.cell-ask');
-    if (bidCell && askCell) {
-      bidCell.textContent = inst.bid.toLocaleString('en-US', { minimumFractionDigits: inst.decimals, maximumFractionDigits: inst.decimals });
-      askCell.textContent = inst.ask.toLocaleString('en-US', { minimumFractionDigits: inst.decimals, maximumFractionDigits: inst.decimals });
-      bidCell.style.color = delta >= 0 ? '#00C087' : '#F43F5E';
-      setTimeout(() => {
-        if (bidCell) bidCell.style.color = '#00C087';
-      }, 900);
-    }
-  }, 2400);
-
   // Initial table render
   renderSpreadsTable();
 

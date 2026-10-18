@@ -243,19 +243,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnPhoneBuy) btnPhoneBuy.addEventListener('click', () => triggerTradeSimulation('BUY', 'EURUSD', 1.00));
   if (btnPhoneSell) btnPhoneSell.addEventListener('click', () => triggerTradeSimulation('SELL', 'EURUSD', 1.00));
 
-  // Micro-tick price fluctuation in DOM & WebTrader
-  let baseBid = 1.08451;
-  setInterval(() => {
-    const delta = (Math.random() - 0.5) * 0.00006;
-    baseBid = Number((baseBid + delta).toFixed(5));
-    const baseAsk = Number((baseBid + 0.00001).toFixed(5));
-
-    const bidDisplay = document.getElementById('domLiveBid');
-    const askDisplay = document.getElementById('domLiveAsk');
-    if (bidDisplay) bidDisplay.textContent = baseBid.toFixed(5);
-    if (askDisplay) askDisplay.textContent = baseAsk.toFixed(5);
-  }, 2200);
-
   // ==================== 4. FAQ ACCORDION ====================
   const faqItems = document.querySelectorAll('.faq-item');
   faqItems.forEach(item => {

@@ -144,28 +144,5 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   renderTable();
-
-  // Micro-fluctuations simulator
-  setInterval(() => {
-    const randomIdx = Math.floor(Math.random() * instruments.length);
-    const inst = instruments[randomIdx];
-    const row = document.querySelector(`tr[data-symbol="${inst.symbol}"]`);
-    if (!row) return;
-
-    const delta = (Math.random() - 0.49) * (inst.bid * 0.0002);
-    inst.bid += delta;
-    inst.ask = inst.bid + (inst.spread * (inst.decimals === 4 ? 0.0001 : 0.01));
-    inst.isUp = delta >= 0;
-
-    const bidCell = row.querySelector('.cell-bid');
-    const askCell = row.querySelector('.cell-ask');
-    if (bidCell && askCell) {
-      bidCell.textContent = inst.bid.toLocaleString('en-US', { minimumFractionDigits: inst.decimals, maximumFractionDigits: inst.decimals });
-      askCell.textContent = inst.ask.toLocaleString('en-US', { minimumFractionDigits: inst.decimals, maximumFractionDigits: inst.decimals });
-      
-      const newClass = inst.isUp ? 'spec-price-green' : 'spec-price-red';
-      bidCell.className = `cell-bid ${newClass}`;
-      askCell.className = `cell-ask ${newClass}`;
-    }
-  }, 2600);
 });
+

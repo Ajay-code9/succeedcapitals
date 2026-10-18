@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
       spread: '1.8 Pips',
       comm: '$0.00 / Lot',
       speed: '< 25ms STP',
-      lev: '1:400',
+      lev: '1:500',
       features: [
         'Zero commission across 1,000+ instruments',
         'Micro-lot trading starting at 0.01 lots',
@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       resultBadge.textContent = 'RECOMMENDED: STANDARD ACCOUNT';
       resultBadge.style.background = '#38BDF8';
-      resultDesc.textContent = 'Standard Account is ideal for swing & discretionary trading with $100 minimum deposit, $0 commission, micro-lot flexibility, and 1:400 leverage.';
+      resultDesc.textContent = 'Standard Account is ideal for swing & discretionary trading with $100 minimum deposit, $0 commission, micro-lot flexibility, and 1:500 leverage.';
       if (resultCta) resultCta.textContent = 'Open Standard Account →';
     }
   }

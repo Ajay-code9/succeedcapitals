@@ -75,8 +75,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 3. INSTRUMENTS SPECS TABLE (Overview Section)
   const instruments = [
-    { symbol: 'EUR/USD', market: 'Forex', category: 'forex', flag: '🇪🇺', contract: '100,000 EUR', minLot: '0.01 Micro', hours: '24 Hours / 5 Days', leverage: '1:400' },
-    { symbol: 'GBP/USD', market: 'Forex', category: 'forex', flag: '🇬🇧', contract: '100,000 GBP', minLot: '0.01 Micro', hours: '24 Hours / 5 Days', leverage: '1:400' },
+    { symbol: 'EUR/USD', market: 'Forex', category: 'forex', flag: '🇪🇺', contract: '100,000 EUR', minLot: '0.01 Micro', hours: '24 Hours / 5 Days', leverage: '1:500' },
+    { symbol: 'GBP/USD', market: 'Forex', category: 'forex', flag: '🇬🇧', contract: '100,000 GBP', minLot: '0.01 Micro', hours: '24 Hours / 5 Days', leverage: '1:500' },
     { symbol: 'XAU/USD', market: 'Metals', category: 'metals', flag: '🪙', contract: '100 Troy Oz', minLot: '0.01 Lots', hours: '23 Hours / 5 Days', leverage: '1:200' },
     { symbol: 'US30', market: 'Indices', category: 'indices', flag: '🇺🇸', contract: '1 Index Unit', minLot: '0.10 Contracts', hours: '24 Hours / 5 Days', leverage: '1:200' },
     { symbol: 'UKOIL', market: 'Commodities', category: 'commodities', flag: '🛢️', contract: '1,000 Barrels', minLot: '0.01 Lots', hours: '23 Hours / 5 Days', leverage: '1:100' },

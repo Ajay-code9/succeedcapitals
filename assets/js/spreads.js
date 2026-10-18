@@ -7,13 +7,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. INSTRUMENTS DATA REPOSITORY (INSTITUTIONAL CONTRACT SPECIFICATIONS)
   const instruments = [
     // Forex
-    { symbol: 'EUR/USD', name: 'Euro / US Dollar', category: 'forex', flag: '🇪🇺', assetClass: 'Major Forex', contractSize: '100,000 EUR', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:400' },
-    { symbol: 'GBP/USD', name: 'British Pound / US Dollar', category: 'forex', flag: '🇬🇧', assetClass: 'Major Forex', contractSize: '100,000 GBP', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:400' },
-    { symbol: 'USD/JPY', name: 'US Dollar / Japanese Yen', category: 'forex', flag: '🇯🇵', assetClass: 'Major Forex', contractSize: '100,000 USD', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:400' },
-    { symbol: 'AUD/USD', name: 'Australian Dollar / US Dollar', category: 'forex', flag: '🇦🇺', assetClass: 'Major Forex', contractSize: '100,000 AUD', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:400' },
-    { symbol: 'USD/CAD', name: 'US Dollar / Canadian Dollar', category: 'forex', flag: '🇨🇦', assetClass: 'Major Forex', contractSize: '100,000 USD', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:400' },
-    { symbol: 'USD/CHF', name: 'US Dollar / Swiss Franc', category: 'forex', flag: '🇨🇭', assetClass: 'Major Forex', contractSize: '100,000 USD', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:400' },
-    { symbol: 'EUR/GBP', name: 'Euro / British Pound', category: 'forex', flag: '🇪🇺', assetClass: 'Minor Cross', contractSize: '100,000 EUR', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:400' },
+    { symbol: 'EUR/USD', name: 'Euro / US Dollar', category: 'forex', flag: '🇪🇺', assetClass: 'Major Forex', contractSize: '100,000 EUR', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:500' },
+    { symbol: 'GBP/USD', name: 'British Pound / US Dollar', category: 'forex', flag: '🇬🇧', assetClass: 'Major Forex', contractSize: '100,000 GBP', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:500' },
+    { symbol: 'USD/JPY', name: 'US Dollar / Japanese Yen', category: 'forex', flag: '🇯🇵', assetClass: 'Major Forex', contractSize: '100,000 USD', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:500' },
+    { symbol: 'AUD/USD', name: 'Australian Dollar / US Dollar', category: 'forex', flag: '🇦🇺', assetClass: 'Major Forex', contractSize: '100,000 AUD', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:500' },
+    { symbol: 'USD/CAD', name: 'US Dollar / Canadian Dollar', category: 'forex', flag: '🇨🇦', assetClass: 'Major Forex', contractSize: '100,000 USD', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:500' },
+    { symbol: 'USD/CHF', name: 'US Dollar / Swiss Franc', category: 'forex', flag: '🇨🇭', assetClass: 'Major Forex', contractSize: '100,000 USD', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:500' },
+    { symbol: 'EUR/GBP', name: 'Euro / British Pound', category: 'forex', flag: '🇪🇺', assetClass: 'Minor Cross', contractSize: '100,000 EUR', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:500' },
 
     // Metals
     { symbol: 'XAU/USD', name: 'Spot Gold / USD', category: 'metals', flag: '🪙', assetClass: 'Precious Metal', contractSize: '100 Troy Oz', minTrade: '0.01 Lots', hours: '23 hrs / 5 days', leverage: '1:200' },

@@ -2836,3 +2836,17 @@
 
 /* Remove horizontal gutters around the central animation. */
 #platforms .platforms-3col-layout { column-gap: 0; }
+
+/* Give the copy-trading phones more visual presence. */
+@media (min-width: 992px) {
+  #copy-trading .copy-trading-phones-wrap { max-width: 640px; }
+  #copy-trading .copy-trading-phones-img { max-height: 540px; }
+}
+@media (min-width: 641px) and (max-width: 991px) {
+  #copy-trading .copy-trading-phones-col { max-width: 510px; }
+  #copy-trading .copy-trading-phones-img { max-height: 410px; }
+}
+@media (max-width: 640px) {
+  #copy-trading .copy-trading-mobile-visual { max-width: 350px; padding: 6px; }
+  #copy-trading .copy-trading-mobile-visual img { height: 270px; }
+}

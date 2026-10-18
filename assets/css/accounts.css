@@ -898,6 +898,195 @@ nav::-webkit-scrollbar {
   line-height: 1.6;
 }
 
+/* ==================== INTERACTIVE TRADING COST CALCULATOR WIDGET ==================== */
+#cost-calc {
+  padding: 35px 0 35px;
+}
+
+.cost-calculator-widget {
+  margin-top: 0;
+  padding: 24px 28px;
+  background: linear-gradient(135deg, rgba(20, 27, 38, 0.92) 0%, rgba(8, 11, 16, 0.98) 100%);
+  border: 1px solid rgba(229, 184, 105, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+}
+
+.cost-calc-header {
+  margin-bottom: 20px;
+}
+
+.cost-calc-title {
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.cost-calc-desc {
+  font-size: 0.82rem;
+  color: #94A3B8;
+  margin: 0;
+  max-width: 480px;
+  line-height: 1.5;
+}
+
+.cost-calc-body {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 28px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.cost-calc-slider-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.cost-calc-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #CBD5E1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.cost-calc-lots-num {
+  color: var(--gold-primary);
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-family: var(--font-mono, monospace);
+}
+
+.cost-calc-range-slider {
+  width: 100%;
+  accent-color: var(--gold-primary);
+  cursor: pointer;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+
+.cost-calc-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #64748B;
+  margin-top: 6px;
+  user-select: none;
+}
+
+.cost-calc-ticks small {
+  color: #475569;
+  font-size: 0.64rem;
+}
+
+.cost-calc-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+
+.cost-tier-card {
+  background: rgba(8, 11, 16, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 12px 10px;
+  text-align: center;
+  transition: all 0.25s ease;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.cost-tier-card:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+}
+
+.cost-tier-card.cost-card-standard .cost-tier-price {
+  color: #FFFFFF;
+}
+
+.cost-tier-card.cost-card-pro {
+  background: rgba(229, 184, 105, 0.08);
+  border: 1px solid rgba(229, 184, 105, 0.35);
+  box-shadow: 0 0 16px rgba(229, 184, 105, 0.08);
+}
+
+.cost-tier-card.cost-card-pro:hover {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 20px rgba(229, 184, 105, 0.18);
+}
+
+.cost-tier-card.cost-card-pro .cost-tier-name,
+.cost-tier-card.cost-card-pro .cost-tier-price {
+  color: var(--gold-primary);
+}
+
+.cost-tier-card.cost-card-vip {
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+.cost-tier-card.cost-card-vip .cost-tier-name,
+.cost-tier-card.cost-card-vip .cost-tier-price {
+  color: #38BDF8;
+}
+
+.cost-tier-name {
+  font-size: 0.72rem;
+  color: #64748B;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cost-tier-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cost-tier-sub {
+  font-size: 0.65rem;
+  color: #94A3B8;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cost-calc-result-banner {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.25);
+  padding: 12px 18px;
+}
+
+.cost-calc-result-banner .result-badge {
+  background: #10B981;
+  color: #040609;
+  font-size: 0.7rem;
+  padding: 4px 9px;
+  font-weight: 800;
+}
+
+.cost-calc-result-banner .result-explanation {
+  font-size: 0.8rem;
+  color: #E2E8F0;
+}
+
 /* ==================== SECTION 2: COMPARISON MATRIX ==================== */
 .section-compare-accounts {
   background: #0B0F17;
@@ -1569,5 +1758,105 @@ nav::-webkit-scrollbar {
   }
   .matrix-search-box {
     width: 100%;
+  }
+
+  /* Quiz & Fast Selector Mobile Responsiveness */
+  .account-selector-widget {
+    padding: 24px 18px;
+  }
+  .quiz-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .selector-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .quiz-result-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 16px;
+  }
+  .result-text-block {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .quiz-result-banner .btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* Cost Calculator Mobile Responsiveness */
+  .cost-calculator-widget {
+    padding: 20px 16px;
+  }
+  .cost-calc-body {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .cost-calc-cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .cost-tier-card {
+    padding: 12px 6px;
+  }
+  .cost-tier-price {
+    font-size: 1.12rem;
+  }
+  .cost-tier-sub {
+    font-size: 0.62rem;
+  }
+  .cost-calc-result-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+  }
+  .cost-calc-result-banner .result-text-block {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .cost-calc-result-banner .btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .cost-calculator-widget {
+    padding: 16px 12px;
+    border-radius: 12px;
+  }
+  .cost-calc-title {
+    font-size: 1.12rem;
+  }
+  .cost-calc-cards {
+    gap: 5px;
+  }
+  .cost-tier-card {
+    padding: 10px 4px;
+    border-radius: 8px;
+  }
+  .cost-tier-name {
+    font-size: 0.64rem;
+  }
+  .cost-tier-price {
+    font-size: 1.02rem;
+  }
+  .cost-tier-sub {
+    font-size: 0.56rem;
+  }
+  .cost-calc-ticks {
+    font-size: 0.64rem;
+  }
+  .cost-calc-ticks small {
+    display: none;
   }
 }

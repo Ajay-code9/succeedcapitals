@@ -533,6 +533,10 @@ ul, ol {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-sizing: border-box;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .mobile-toggle:hover {
@@ -546,6 +550,7 @@ ul, ol {
   width: 100%;
   background: #FFFFFF;
   border-radius: 2px;
+  pointer-events: none;
   transition: var(--transition-smooth);
 }
 

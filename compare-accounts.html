@@ -163,57 +163,57 @@
   </section>
 
   <!-- ==================== INTERACTIVE TRADING COST CALCULATOR ==================== -->
-  <section class="section-account-types" id="cost-calc" style="padding: 35px 0 35px;">
+  <section class="section-account-types" id="cost-calc">
     <div class="container-wide">
-      <div class="account-selector-widget" style="margin-top: 0; padding: 22px 28px; background: linear-gradient(135deg, rgba(20, 27, 38, 0.9) 0%, rgba(8, 11, 16, 0.98) 100%);">
-        <div class="selector-header" style="margin-bottom: 16px;">
+      <div class="account-selector-widget cost-calculator-widget">
+        <div class="selector-header cost-calc-header">
           <div class="selector-title-wrap">
-            <span class="section-tag" style="margin-bottom: 4px;">CALCULATE TRADING EXPENSES</span>
-            <h3 style="font-size: 1.25rem; font-weight: 800; color: #FFFFFF; margin: 0;">Interactive Trading Cost &amp; Savings Calculator</h3>
+            <span class="section-tag">CALCULATE TRADING EXPENSES</span>
+            <h3 class="cost-calc-title">Interactive Trading Cost &amp; Savings Calculator</h3>
           </div>
-          <p style="font-size: 0.78rem; color: #94A3B8; margin: 0; max-width: 480px;">Estimate your monthly transaction costs (spreads + commission) based on your trading volume.</p>
+          <p class="cost-calc-desc">Estimate your monthly transaction costs (spreads + commission) based on your trading volume.</p>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 16px; align-items: center;">
-          <div>
-            <label style="font-size: 0.78rem; font-weight: 700; color: #CBD5E1; display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <div class="cost-calc-body">
+          <div class="cost-calc-slider-panel">
+            <label class="cost-calc-label">
               <span>Monthly Volume (Lots):</span>
-              <span id="calc-lots-val" style="color: var(--gold-primary); font-size: 1.05rem; font-weight: 800;">10</span>
+              <span id="calc-lots-val" class="cost-calc-lots-num">10</span>
             </label>
-            <input type="range" id="calc-lots" min="1" max="100" value="10" step="1" style="width: 100%; accent-color: var(--gold-primary); cursor: pointer;">
-            <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: #64748B; margin-top: 4px;">
-              <span>1 Lot ($100k)</span>
+            <input type="range" id="calc-lots" min="1" max="100" value="10" step="1" class="cost-calc-range-slider" aria-label="Monthly trading volume in lots">
+            <div class="cost-calc-ticks">
+              <span>1 Lot <small>($100k)</small></span>
               <span>25 Lots</span>
               <span>50 Lots</span>
-              <span>100 Lots ($10M)</span>
+              <span>100 Lots <small>($10M)</small></span>
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
-            <div style="background: rgba(8, 11, 16, 0.7); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 10px; text-align: center;">
-              <div style="font-size: 0.68rem; color: #64748B; text-transform: uppercase; font-weight: 700;">Standard</div>
-              <div id="cost-std-val" style="font-size: 1.15rem; font-weight: 800; color: #FFFFFF; margin-top: 2px;">$120</div>
-              <div style="font-size: 0.64rem; color: #94A3B8; margin-top: 2px;">$12.00 / lot all-in</div>
+          <div class="cost-calc-cards">
+            <div class="cost-tier-card cost-card-standard">
+              <div class="cost-tier-name">Standard</div>
+              <div id="cost-std-val" class="cost-tier-price">$120</div>
+              <div class="cost-tier-sub">$12.00 / lot all-in</div>
             </div>
 
-            <div style="background: rgba(229, 184, 105, 0.08); border: 1px solid rgba(229, 184, 105, 0.3); border-radius: 8px; padding: 10px; text-align: center;">
-              <div style="font-size: 0.68rem; color: var(--gold-primary); text-transform: uppercase; font-weight: 800;">Pro ECN</div>
-              <div id="cost-pro-val" style="font-size: 1.15rem; font-weight: 800; color: var(--gold-primary); margin-top: 2px;">$80</div>
-              <div style="font-size: 0.64rem; color: #CBD5E1; margin-top: 2px;">$8.00 / lot total</div>
+            <div class="cost-tier-card cost-card-pro">
+              <div class="cost-tier-name">Pro ECN</div>
+              <div id="cost-pro-val" class="cost-tier-price">$80</div>
+              <div class="cost-tier-sub">$8.00 / lot total</div>
             </div>
 
-            <div style="background: rgba(8, 11, 16, 0.7); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; padding: 10px; text-align: center;">
-              <div style="font-size: 0.68rem; color: #38BDF8; text-transform: uppercase; font-weight: 700;">VIP Inst.</div>
-              <div id="cost-vip-val" style="font-size: 1.15rem; font-weight: 800; color: #38BDF8; margin-top: 2px;">$45</div>
-              <div style="font-size: 0.64rem; color: #94A3B8; margin-top: 2px;">$4.50 / lot total</div>
+            <div class="cost-tier-card cost-card-vip">
+              <div class="cost-tier-name">VIP Inst.</div>
+              <div id="cost-vip-val" class="cost-tier-price">$45</div>
+              <div class="cost-tier-sub">$4.50 / lot total</div>
             </div>
           </div>
         </div>
 
-        <div class="quiz-result-banner" style="background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.25); padding: 10px 16px;">
+        <div class="quiz-result-banner cost-calc-result-banner">
           <div class="result-text-block">
-            <span class="result-badge" style="background: #10B981; color: #040609; font-size: 0.7rem; padding: 3px 8px;">YOUR SAVINGS</span>
-            <span class="result-explanation" style="font-size: 0.78rem;">By choosing <strong>Pro ECN</strong>, you save approximately <strong id="cost-savings-val" style="color: #34D399;">$40</strong> every month compared to standard retail spread accounts.</span>
+            <span class="result-badge">YOUR SAVINGS</span>
+            <span class="result-explanation">By choosing <strong>Pro ECN</strong>, you save approximately <strong id="cost-savings-val">$40</strong> every month compared to standard retail spread accounts.</span>
           </div>
           <a href="#" class="btn btn-gold btn-sm" data-open-modal="account">Open Pro ECN Account &rarr;</a>
         </div>

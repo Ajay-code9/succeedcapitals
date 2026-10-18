@@ -2903,3 +2903,8 @@
 .hero-docked-props-bar, .platforms-mt5-suite-card, .platform-badge-item,
 .copy-trading-right-content { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
 .copy-trading-ambient-spotlight { filter:none; background:radial-gradient(circle, #e5b86914, transparent 70%); }
+
+/* No unrelated image before the live 3D scene. */
+#platforms .platform-scene-status { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:10px; padding:24px; color:#6f7b6b; font-size:.75rem; text-align:center; }
+#platforms .platform-scene-dot { width:7px; height:7px; flex-shrink:0; border-radius:50%; background:#ad8b4c; }
+#platforms .platform-spline-stage[data-state="ready"] .platform-scene-status { display:none; }

@@ -12,7 +12,7 @@ if (stage) {
   const onMessage = event => {
     if (event.origin !== location.origin || event.source !== frame?.contentWindow) return;
     if (event.data?.type === 'spike-spline-ready') { stage.dataset.state = 'ready'; syncPlayback(); }
-    if (event.data?.type === 'spike-spline-error') stage.dataset.state = 'fallback';
+    if (event.data?.type === 'spike-spline-error') { stage.dataset.state = 'fallback'; stage.querySelector('.platform-scene-status-text').textContent = '3D preview unavailable. Explore our platforms below.'; }
   };
   window.addEventListener('message', onMessage);
   const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncPlayback(); }, { threshold: 0 });
@@ -20,7 +20,7 @@ if (stage) {
   const loader = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     loader.disconnect();
-    if (reducedMotion.matches) { stage.dataset.state = 'fallback'; return; }
+    if (reducedMotion.matches) { stage.dataset.state = 'fallback'; stage.querySelector('.platform-scene-status-text').textContent = '3D motion is disabled by your device preference.'; return; }
     stage.dataset.state = 'loading';
     frame = document.createElement('iframe');
     frame.className = 'platform-spline-frame';

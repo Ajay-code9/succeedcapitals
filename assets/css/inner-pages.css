@@ -61,3 +61,17 @@
 @media(max-width:600px){.premium-account .account-page .pr-section{padding:48px 0}}
 .premium-account .header{transition:none!important;background-color:#0e131c!important}.premium-account .account-page .pf-terminal{background:#0e131c;}
 body.premium-account .header:not(.scrolled),body.premium-account .header.scrolled{background:#0e131c!important;border-bottom:1px solid #c9a96a25!important;box-shadow:none!important;}
+/* Product-studio hero artwork: edge-to-edge visual, no photo card or caption. */
+.premium-account .account-page .inner-hero-media{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;max-width:720px;width:100%;margin:0;isolation:isolate}
+.premium-account .account-page .inner-hero-media img{display:block;width:100%;height:auto;object-fit:contain;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 72% 76% at 50% 52%,#000 56%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse 72% 76% at 50% 52%,#000 56%,transparent 78%)}
+.premium-account .account-page .inner-hero-media figcaption{display:none}
+.premium-account .account-page .ac-hero-grid,.premium-account .account-page .pf-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:36px}
+@media(max-width:900px){.premium-account .account-page .ac-hero-grid,.premium-account .account-page .pf-hero{grid-template-columns:minmax(0,1fr);gap:24px}.premium-account .account-page .inner-hero-media{max-width:600px;margin-inline:auto}}
+.premium-account .account-page .pf-mt5-copy .ac-button.pf-mt5-secondary{color:#f4f1e9;border-color:#b5bfce60;background:#ffffff05}.premium-account .account-page .pf-mt5-copy .ac-button.pf-mt5-secondary:hover{color:#fff;background:#ffffff12;border-color:#e5b869}
+.premium-account .account-page .pf-web-copy .ac-button.pf-web-secondary{color:#f4f1e9;border-color:#b5bfce60;background:#ffffff05}.premium-account .account-page .pf-web-copy .ac-button.pf-web-secondary:hover{color:#fff;border-color:#e5b869;background:#ffffff12}
+/* Crypto-only short-screen spacing fix: preserve the original large typography. */
+@media(min-width:901px) and (max-height:850px){
+.premium-account .crypto-page .ac-hero{padding-top:24px;padding-bottom:32px;height:auto;max-height:none;overflow:visible}
+.premium-account .crypto-page .ac-hero .ac-breadcrumb{margin-bottom:24px}
+.premium-account .crypto-page .ac-hero .ac-hero-foot{margin-top:22px}
+}

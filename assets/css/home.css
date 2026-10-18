@@ -2919,55 +2919,19 @@
 #platforms .platform-scene-dot { width:7px; height:7px; flex-shrink:0; border-radius:50%; background:#ad8b4c; }
 #platforms .platform-spline-stage[data-state="ready"] .platform-scene-status { display:none; }
 
-/* Compact, elegant typography in the account signup banner */
-#open-account .open-account-center-wrap { max-width: 680px; padding: 6px 16px; }
-#open-account .open-account-tag-pill { font-size: 0.72rem; padding: 4px 14px; margin-bottom: 8px; letter-spacing: 0.12em; }
-#open-account .open-account-title { font-size: clamp(1.8rem, 2.3vw, 2.25rem); margin-bottom: 8px; line-height: 1.15; }
-#open-account .open-account-subtitle { font-size: 0.92rem; max-width: 44ch; line-height: 1.5; margin: 0 auto 16px; }
-#open-account .open-account-actions-row { max-width: 380px; gap: 12px; margin: 0 auto 12px; }
-#open-account .open-account-actions-row > a { font-size: 0.88rem; min-height: 42px; padding: 8px 20px; }
-#open-account .open-account-trust-footer { font-size: 0.76rem; gap: 14px; margin-top: 10px; }
-@media (max-width: 640px) {
-  #open-account .open-account-tag-pill { font-size: 0.68rem; padding: 3px 10px; }
-  #open-account .open-account-title { font-size: clamp(1.5rem, 6.5vw, 1.85rem); }
-  #open-account .open-account-subtitle { font-size: 0.85rem; }
-  #open-account .open-account-actions-row > a { font-size: 0.82rem; min-height: 40px; padding: 7px 16px; }
-  #open-account .open-account-trust-footer { font-size: 0.72rem; gap: 8px; flex-wrap: wrap; justify-content: center; }
-}
-
-/* Preserve the supplied banner's proportions and center its overlay content. */
-#open-account.section-open-account-banner {
-  background-image: url('../../public/homepage-images/banner.png');
-  background-size: contain !important;
-  background-position: center !important;
-  background-repeat: no-repeat;
-  background-color: #faf7f0;
-  aspect-ratio: 1916 / 472;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  max-height: none;
-  padding: 18px 20px;
-  overflow: visible;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#open-account .open-account-center-wrap { width: 68%; max-width: 1000px; margin: 0 auto; padding: 0; }
-#open-account .open-account-tag-pill { margin-bottom: 14px; }
-#open-account .open-account-title { font-size: clamp(1.8rem, 2.8vw, 3.15rem); margin-bottom: 12px; }
-#open-account .open-account-subtitle { font-size: clamp(.95rem, 1.2vw, 1.2rem); margin-bottom: 20px; line-height: 1.55; }
-#open-account .open-account-actions-row { margin-bottom: 18px; }
-#open-account .open-account-trust-footer { font-size: clamp(.68rem, .9vw, .88rem); }
-@media (max-width: 900px) {
-  #open-account.section-open-account-banner { aspect-ratio: auto; min-height: 380px; padding: 36px 20px; }
-  #open-account .open-account-center-wrap { width: 100%; max-width: 620px; }
-}
-@media (max-width: 640px) {
-  #open-account.section-open-account-banner { min-height: 440px; padding: 32px 20px; }
-  #open-account .open-account-center-wrap { padding: 22px 12px; background: rgba(250,247,240,.88) !important; border-radius: 16px; }
-  #open-account .open-account-title { font-size: clamp(1.8rem, 7.4vw, 2.3rem); }
-  #open-account .open-account-subtitle { font-size: 1rem; }
-  #open-account .open-account-trust-footer { font-size: .78rem; }
-}
-#open-account .open-account-center-wrap { transform: none; }
+/* Account invitation: natural-ratio artwork and a centred, measured content stack. */
+#open-account.section-open-account-banner{background-image:url('../../public/homepage-images/open-account-bg.webp');background-size:contain!important;background-position:center!important;background-repeat:no-repeat;background-color:#faf7f0;aspect-ratio:1920/641;width:100%;height:auto;min-height:0;max-height:none;padding:32px 24px;display:flex;align-items:center;justify-content:center;overflow:visible}
+#open-account .open-account-center-wrap{display:flex;flex-direction:column;align-items:center;width:72%;max-width:1100px;margin:0 auto;padding:0;gap:0;text-align:center;transform:none}
+#open-account .open-account-tag-pill{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:9px 20px;margin:0 0 22px;font-size:clamp(.7rem,.85vw,.9rem);line-height:1.4;letter-spacing:.13em;font-weight:750}
+#open-account .open-account-tag-pill svg{width:17px;height:17px;flex-shrink:0}
+#open-account .open-account-title{width:100%;font-size:clamp(1.8rem,2.7vw,3.25rem);font-weight:800;line-height:1.18;letter-spacing:-.04em;text-wrap:balance;margin:0 0 20px}
+#open-account .open-account-subtitle{width:100%;max-width:43ch;font-size:clamp(1rem,1.2vw,1.35rem);font-weight:500;line-height:1.65;text-wrap:balance;margin:0 auto 28px;color:#334155}
+#open-account .open-account-actions-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;width:100%;max-width:480px;gap:16px;margin:0 auto 30px}
+#open-account .open-account-actions-row>a{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:14px 22px;font-size:1rem;font-weight:750;line-height:1.4;border-radius:10px}
+#open-account .open-account-actions-row svg{flex-shrink:0;width:18px;height:18px}
+#open-account .open-account-trust-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 30px;width:100%;margin:0;padding:0;font-size:clamp(.72rem,.87vw,.95rem);line-height:1.6;font-weight:550;color:#475569}
+#open-account .open-account-trust-footer>span{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:left}
+#open-account .open-account-trust-footer svg{flex-shrink:0;width:15px;height:15px;margin:0}
+@media(min-width:901px) and (max-width:1200px){#open-account.section-open-account-banner{padding:22px}#open-account .open-account-center-wrap{width:76%}#open-account .open-account-tag-pill{margin-bottom:14px;padding:6px 16px}#open-account .open-account-title{margin-bottom:14px}#open-account .open-account-subtitle{margin-bottom:20px}#open-account .open-account-actions-row{margin-bottom:20px;max-width:420px}#open-account .open-account-actions-row>a{min-height:48px;padding:12px 18px}#open-account .open-account-trust-footer{gap:8px 18px}}
+@media(max-width:900px){#open-account.section-open-account-banner{aspect-ratio:auto;min-height:440px;padding:48px 24px}#open-account .open-account-center-wrap{width:100%;max-width:620px;padding:28px 24px;background:#faf7f0ed!important;border-radius:18px}#open-account .open-account-title{font-size:clamp(1.9rem,4.8vw,2.7rem)}#open-account .open-account-tag-pill{margin-bottom:20px}#open-account .open-account-trust-footer{gap:10px 20px}}
+@media(max-width:540px){#open-account.section-open-account-banner{padding:36px 20px;min-height:0}#open-account .open-account-center-wrap{padding:26px 16px}#open-account .open-account-tag-pill{font-size:.65rem;padding:8px 13px;gap:7px;margin-bottom:20px}#open-account .open-account-title{font-size:clamp(1.8rem,7.8vw,2.25rem);margin-bottom:18px}#open-account .open-account-subtitle{font-size:1rem;line-height:1.7;margin-bottom:24px}#open-account .open-account-actions-row{grid-template-columns:1fr;gap:12px;max-width:320px;margin-bottom:26px}#open-account .open-account-actions-row>a{min-height:50px;padding:13px 18px;font-size:.94rem}#open-account .open-account-trust-footer{display:grid;grid-template-columns:1fr;gap:12px;font-size:.79rem;width:fit-content}#open-account .open-account-trust-footer>span{justify-content:flex-start;gap:9px}}

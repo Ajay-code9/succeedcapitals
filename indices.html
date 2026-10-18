@@ -167,49 +167,139 @@
   <section class="ticker-bar-section">
     <div class="container-wide">
       <div class="ticker-grid">
-        <div class="ticker-card">
+        <!-- US30 -->
+        <div class="ticker-card" data-ticker-id="us30">
           <div>
-            <div class="ticker-symbol">US30 (Dow Jones)</div>
+            <div class="ticker-symbol">
+              <span>US30 (Dow Jones)</span>
+              <span class="ticker-spread-tag">1.0 pt</span>
+            </div>
             <div class="ticker-price">38,452.6</div>
             <div class="ticker-change bullish">+101.4 (+0.26%)</div>
           </div>
-          <svg class="sparkline-svg" viewBox="0 0 60 24"><polyline fill="none" stroke="#00C087" stroke-width="1.8" points="0,16 12,18 26,14 38,10 50,12 60,5"/></svg>
+          <div class="ticker-chart-wrap">
+            <svg class="ticker-chart-svg" viewBox="0 0 100 42" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="grad_idx_us30" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#059669" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#059669" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="26" x2="100" y2="26" class="chart-ref-line"/>
+              <path class="chart-area-path" fill="url(#grad_idx_us30)" d="M 0 32 C 16 34, 26 22, 42 24 C 56 26, 68 14, 82 15 C 90 16, 95 8, 98 7 L 98 42 L 0 42 Z"/>
+              <path class="chart-trend-path" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M 0 32 C 16 34, 26 22, 42 24 C 56 26, 68 14, 82 15 C 90 16, 95 8, 98 7"/>
+              <circle class="chart-live-pulse" cx="98" cy="7" r="4.5" fill="#059669"/>
+              <circle class="chart-live-dot" cx="98" cy="7" r="2.5" fill="#059669"/>
+            </svg>
+          </div>
         </div>
 
-        <div class="ticker-card">
+        <!-- NAS100 -->
+        <div class="ticker-card" data-ticker-id="nas100">
           <div>
-            <div class="ticker-symbol">NAS100 (Nasdaq)</div>
+            <div class="ticker-symbol">
+              <span>NAS100 (Nasdaq)</span>
+              <span class="ticker-spread-tag">0.8 pt</span>
+            </div>
             <div class="ticker-price">18,214.5</div>
             <div class="ticker-change bullish">+142.3 (+0.79%)</div>
           </div>
-          <svg class="sparkline-svg" viewBox="0 0 60 24"><polyline fill="none" stroke="#00C087" stroke-width="1.8" points="0,19 14,16 28,12 40,8 50,10 60,3"/></svg>
+          <div class="ticker-chart-wrap">
+            <svg class="ticker-chart-svg" viewBox="0 0 100 42" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="grad_idx_nas100" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#059669" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#059669" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="24" x2="100" y2="24" class="chart-ref-line"/>
+              <path class="chart-area-path" fill="url(#grad_idx_nas100)" d="M 0 28 C 18 29, 30 20, 48 22 C 62 24, 76 16, 86 12 C 92 10, 96 9, 98 8 L 98 42 L 0 42 Z"/>
+              <path class="chart-trend-path" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M 0 28 C 18 29, 30 20, 48 22 C 62 24, 76 16, 86 12 C 92 10, 96 9, 98 8"/>
+              <circle class="chart-live-pulse" cx="98" cy="8" r="4.5" fill="#059669"/>
+              <circle class="chart-live-dot" cx="98" cy="8" r="2.5" fill="#059669"/>
+            </svg>
+          </div>
         </div>
 
-        <div class="ticker-card">
+        <!-- SPX500 -->
+        <div class="ticker-card" data-ticker-id="spx500">
           <div>
-            <div class="ticker-symbol">SPX500 (S&amp;P 500)</div>
+            <div class="ticker-symbol">
+              <span>SPX500 (S&amp;P 500)</span>
+              <span class="ticker-spread-tag">0.4 pt</span>
+            </div>
             <div class="ticker-price">5,234.1</div>
             <div class="ticker-change bullish">+18.6 (+0.36%)</div>
           </div>
-          <svg class="sparkline-svg" viewBox="0 0 60 24"><polyline fill="none" stroke="#00C087" stroke-width="1.8" points="0,18 12,15 26,17 38,11 48,13 60,5"/></svg>
+          <div class="ticker-chart-wrap">
+            <svg class="ticker-chart-svg" viewBox="0 0 100 42" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="grad_idx_spx500" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#059669" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#059669" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="22" x2="100" y2="22" class="chart-ref-line"/>
+              <path class="chart-area-path" fill="url(#grad_idx_spx500)" d="M 0 24 C 14 22, 24 35, 40 33 C 56 31, 70 18, 82 14 C 90 11, 95 9, 98 8 L 98 42 L 0 42 Z"/>
+              <path class="chart-trend-path" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M 0 24 C 14 22, 24 35, 40 33 C 56 31, 70 18, 82 14 C 90 11, 95 9, 98 8"/>
+              <circle class="chart-live-pulse" cx="98" cy="8" r="4.5" fill="#059669"/>
+              <circle class="chart-live-dot" cx="98" cy="8" r="2.5" fill="#059669"/>
+            </svg>
+          </div>
         </div>
 
-        <div class="ticker-card">
+        <!-- GER40 -->
+        <div class="ticker-card" data-ticker-id="ger40">
           <div>
-            <div class="ticker-symbol">GER40 (DAX)</div>
+            <div class="ticker-symbol">
+              <span>GER40 (DAX)</span>
+              <span class="ticker-spread-tag">1.2 pt</span>
+            </div>
             <div class="ticker-price">18,495.2</div>
             <div class="ticker-change bearish">-32.5 (-0.18%)</div>
           </div>
-          <svg class="sparkline-svg" viewBox="0 0 60 24"><polyline fill="none" stroke="#F43F5E" stroke-width="1.8" points="0,7 14,10 28,9 42,15 52,14 60,20"/></svg>
+          <div class="ticker-chart-wrap">
+            <svg class="ticker-chart-svg" viewBox="0 0 100 42" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="grad_idx_ger40" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#DC2626" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#DC2626" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="18" x2="100" y2="18" class="chart-ref-line"/>
+              <path class="chart-area-path" fill="url(#grad_idx_ger40)" d="M 0 12 C 16 10, 26 22, 42 20 C 58 18, 70 30, 82 28 C 90 27, 95 34, 98 35 L 98 42 L 0 42 Z"/>
+              <path class="chart-trend-path" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M 0 12 C 16 10, 26 22, 42 20 C 58 18, 70 30, 82 28 C 90 27, 95 34, 98 35"/>
+              <circle class="chart-live-pulse" cx="98" cy="35" r="4.5" fill="#DC2626"/>
+              <circle class="chart-live-dot" cx="98" cy="35" r="2.5" fill="#DC2626"/>
+            </svg>
+          </div>
         </div>
 
-        <div class="ticker-card">
+        <!-- UK100 -->
+        <div class="ticker-card" data-ticker-id="uk100">
           <div>
-            <div class="ticker-symbol">UK100 (FTSE)</div>
+            <div class="ticker-symbol">
+              <span>UK100 (FTSE)</span>
+              <span class="ticker-spread-tag">1.0 pt</span>
+            </div>
             <div class="ticker-price">8,245.8</div>
             <div class="ticker-change bullish">+14.2 (+0.17%)</div>
           </div>
-          <svg class="sparkline-svg" viewBox="0 0 60 24"><polyline fill="none" stroke="#00C087" stroke-width="1.8" points="0,17 15,16 30,12 42,14 52,8 60,4"/></svg>
+          <div class="ticker-chart-wrap">
+            <svg class="ticker-chart-svg" viewBox="0 0 100 42" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="grad_idx_uk100" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#059669" stop-opacity="0.32"/>
+                  <stop offset="100%" stop-color="#059669" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="24" x2="100" y2="24" class="chart-ref-line"/>
+              <path class="chart-area-path" fill="url(#grad_idx_uk100)" d="M 0 28 C 18 29, 30 20, 48 22 C 62 24, 76 16, 86 12 C 92 10, 96 9, 98 8 L 98 42 L 0 42 Z"/>
+              <path class="chart-trend-path" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M 0 28 C 18 29, 30 20, 48 22 C 62 24, 76 16, 86 12 C 92 10, 96 9, 98 8"/>
+              <circle class="chart-live-pulse" cx="98" cy="8" r="4.5" fill="#059669"/>
+              <circle class="chart-live-dot" cx="98" cy="8" r="2.5" fill="#059669"/>
+            </svg>
+          </div>
         </div>
       </div>
     </div>

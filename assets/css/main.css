@@ -563,16 +563,18 @@ ul, ol {
 }
 
 /* ==========================================================================
-   LIVE TICKER BAR (EXACT AS IN DESIGNS)
+   LIVE TICKER BAR - BRIGHT LUXURY THEME (REAL GRAPHS & DYNAMIC STREAM)
    ========================================================================== */
 
 .ticker-bar-section {
-  background: #070A0F;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  padding: 14px 0 16px;
+  background: #F8FAFC;
+  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 45%, #F1F5F9 100%);
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 16px 0 18px;
   position: relative;
   z-index: 20;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .ticker-header {
@@ -580,14 +582,14 @@ ul, ol {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 12px;
+  border-bottom: 1px solid #E2E8F0;
 }
 
 .ticker-categories {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 10px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -599,41 +601,34 @@ ul, ol {
 .ticker-cat-btn {
   font-size: 0.82rem;
   font-weight: 600;
-  color: #7E8B9B;
+  color: #64748B;
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
+  border-radius: 20px;
   cursor: pointer;
   white-space: nowrap;
-  padding: 4px 0 6px;
+  padding: 5px 14px;
   position: relative;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
 }
 
 .ticker-cat-btn:hover {
-  color: #E2E8F0;
+  color: #0F172A;
+  background: #EDF2F7;
 }
 
 .ticker-cat-btn.active {
-  color: #FFFFFF;
+  color: #0F172A;
+  background: #FFFFFF;
+  border-color: #CBD5E1;
   font-weight: 700;
-}
-
-.ticker-cat-btn.active::after {
-  content: '';
-  position: absolute;
-  bottom: -11px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--gold-primary);
-  border-radius: 2px;
-  box-shadow: 0 0 8px rgba(229, 184, 105, 0.5);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
 }
 
 .ticker-view-all {
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--gold-primary);
+  color: #B45309;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -643,7 +638,7 @@ ul, ol {
 }
 
 .ticker-view-all:hover {
-  color: var(--gold-light);
+  color: #92400E;
   transform: translateX(3px);
 }
 
@@ -660,91 +655,164 @@ ul, ol {
 }
 
 .ticker-card {
-  background: #0B0E14;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  padding: 12px 14px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 13px 15px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   text-decoration: none;
   cursor: pointer;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 
 .ticker-card:hover {
-  border-color: rgba(229, 184, 105, 0.45);
-  background: #111622;
+  border-color: #CBD5E1;
+  background: #FFFFFF;
   transform: translateY(-3px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(229, 184, 105, 0.1);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09), 0 0 0 1px rgba(229, 184, 105, 0.55);
 }
 
 .ticker-card.tick-up {
-  border-color: rgba(0, 192, 135, 0.65) !important;
-  box-shadow: 0 0 14px rgba(0, 192, 135, 0.25) !important;
+  border-color: rgba(16, 185, 129, 0.85) !important;
+  background: #F0FDF4 !important;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.25) !important;
 }
 
 .ticker-card.tick-down {
-  border-color: rgba(244, 63, 94, 0.65) !important;
-  box-shadow: 0 0 14px rgba(244, 63, 94, 0.25) !important;
+  border-color: rgba(239, 68, 68, 0.85) !important;
+  background: #FEF2F2 !important;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.25) !important;
 }
 
 .ticker-symbol {
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  color: #FFFFFF;
+  color: #0F172A;
   display: flex;
   align-items: center;
   gap: 6px;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.1px;
 }
 
 .ticker-spread-tag {
   font-size: 0.65rem;
-  font-weight: 500;
-  color: #64748B;
-  padding: 1px 4px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.03);
+  font-weight: 600;
+  color: #475569;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
 }
 
 .ticker-price {
   font-family: var(--font-mono);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #FFFFFF;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0F172A;
   margin-top: 3px;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   transition: color 0.3s ease;
 }
 
 .ticker-change {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  margin-top: 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-top: 3px;
   letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 5px;
 }
 
 .ticker-change.bullish {
-  color: #00C087;
+  color: #059669;
+  background: rgba(16, 185, 129, 0.12);
 }
 
 .ticker-change.bearish {
-  color: #F43F5E;
+  color: #DC2626;
+  background: rgba(239, 68, 68, 0.12);
 }
 
+/* ==========================================================================
+   REAL FINANCIAL GRAPH STYLING (CURVES, GRADIENTS, LIVE PULSING DOT)
+   ========================================================================== */
+
+.ticker-chart-wrap {
+  width: 105px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.ticker-chart-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.chart-ref-line {
+  stroke: #E2E8F0;
+  stroke-dasharray: 2 2;
+  stroke-width: 1;
+}
+
+.chart-area-path {
+  transition: d 0.35s ease, fill 0.3s ease;
+}
+
+.chart-trend-path {
+  transition: d 0.35s ease, stroke 0.3s ease;
+}
+
+.chart-live-dot {
+  transition: cx 0.35s ease, cy 0.35s ease, fill 0.3s ease;
+}
+
+.chart-live-pulse {
+  animation: chartDotPulse 1.8s infinite ease-out;
+  transform-origin: center;
+}
+
+@keyframes chartDotPulse {
+  0% {
+    r: 3px;
+    opacity: 0.95;
+  }
+  65% {
+    r: 7.5px;
+    opacity: 0;
+  }
+  100% {
+    r: 7.5px;
+    opacity: 0;
+  }
+}
+
+/* Fallback for legacy sparkline svg */
 .sparkline-svg {
-  width: 68px;
-  height: 28px;
+  width: 80px;
+  height: 32px;
   flex-shrink: 0;
   transition: transform 0.25s ease;
 }
 
+.ticker-card:hover .ticker-chart-wrap,
 .ticker-card:hover .sparkline-svg {
-  transform: scale(1.08);
+  transform: scale(1.04);
 }
 
 @media (max-width: 1100px) {

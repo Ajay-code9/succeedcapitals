@@ -2850,3 +2850,17 @@
   #copy-trading .copy-trading-mobile-visual { max-width: 350px; padding: 6px; }
   #copy-trading .copy-trading-mobile-visual img { height: 270px; }
 }
+
+/* Keep the landing benefits visually secondary to the hero. */
+.hero-docked-props-bar { padding: 9px 0; }
+.hero-docked-props-bar .hero-docked-prop-item { gap: 6px; }
+.hero-docked-props-bar .hero-docked-prop-icon { width: 20px; height: 20px; }
+.hero-docked-props-bar .hero-docked-prop-title { font-size: .78rem; line-height: 1.25; }
+.hero-docked-props-bar .hero-docked-prop-sub { font-size: .67rem; line-height: 1.4; color: #a6b1bf; }
+@media (max-width: 860px) {
+  .hero-docked-props-bar .hero-docked-prop-item,
+  .hero-docked-props-bar .hero-docked-prop-item:last-child { padding: 8px; gap: 5px; }
+  .hero-docked-props-bar .hero-docked-prop-icon { width: 18px; height: 18px; }
+  .hero-docked-props-bar .hero-docked-prop-title { font-size: .73rem; }
+  .hero-docked-props-bar .hero-docked-prop-sub { font-size: .65rem; }
+}

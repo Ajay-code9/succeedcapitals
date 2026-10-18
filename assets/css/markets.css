@@ -89,6 +89,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none !important;
   -ms-overflow-style: none !important;
@@ -936,6 +938,8 @@
   background: rgba(8, 11, 16, 0.8);
   border-bottom: 1px solid var(--border-dark);
   overflow-x: auto;
+  min-width: 0;
+  max-width: 100%;
   scrollbar-width: none !important;
   -ms-overflow-style: none !important;
 }

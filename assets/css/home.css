@@ -256,7 +256,7 @@
   background-color: #070A0F;
   background-image: 
     linear-gradient(90deg, #070A0F 0%, rgba(7, 10, 15, 0.45) 10%, rgba(7, 10, 15, 0) 28%, rgba(7, 10, 15, 0) 72%, rgba(7, 10, 15, 0.45) 90%, #070A0F 100%),
-    url('/public/homepage-images/div-background-final.png');
+    url('/public/homepage-images/div-background-final.webp');
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: 100% 100%, min(1800px, 100%) auto;
@@ -1033,7 +1033,7 @@
   width: 100%;
   aspect-ratio: 2170 / 725;
   background-color: #FCF9F5;
-  background-image: url('../../public/homepage-images/open-account-bg.png');
+  background-image: url('../../public/homepage-images/open-account-bg.webp');
   background-size: 100% 100%;
   background-position: center center;
   background-repeat: no-repeat;
@@ -1214,7 +1214,7 @@
    ========================================================================== */
 
 .section-numbers-dark {
-  background: #080B10 url('/public/homepage-images/div2-background.png') no-repeat center bottom;
+  background: #080B10 url('/public/homepage-images/div2-background.webp') no-repeat center bottom;
   background-size: cover;
   padding: 105px 0 115px;
   position: relative;
@@ -1684,7 +1684,7 @@
 
 .section-cta-opportunity {
   position: relative;
-  background: #080B10 url('/public/homepage-images/div3-background.png') no-repeat center center;
+  background: #080B10 url('/public/homepage-images/div3-background.webp') no-repeat center center;
   background-size: cover;
   padding: 110px 0;
   border-top: 1px solid var(--border-dark);
@@ -1995,7 +1995,7 @@
     aspect-ratio: auto;
     background: 
       linear-gradient(180deg, rgba(7, 10, 15, 0.94) 0%, rgba(7, 10, 15, 0.84) 40%, rgba(7, 10, 15, 0.97) 100%),
-      #070A0F url('/public/homepage-images/div-background-final.png') no-repeat center top;
+      #070A0F url('/public/homepage-images/div-background-final.webp') no-repeat center top;
     background-size: cover;
     padding: 50px 24px 32px;
   }
@@ -2424,3 +2424,415 @@
   .platform-phone-speaker { margin-bottom: 10px; }
   .platform-mobile-preview svg { margin: 6px 0; }
 }
+
+/* Center the icon and copy inside every hero benefit card. */
+.hero-docked-props-bar .hero-docked-prop-item,
+.hero-docked-props-bar .hero-docked-prop-item:last-child {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.hero-docked-props-bar .hero-docked-prop-item > div {
+  text-align: center;
+  min-width: 0;
+}
+
+/* Give the instruments introduction a centered, readable small-screen rhythm. */
+@media (max-width: 1100px) {
+  .section-instruments-light { padding: 64px 0; }
+  .section-instruments-light .instruments-split-layout { gap: 36px; }
+  .section-instruments-light .instruments-left-col {
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+    text-align: center;
+    padding: 0;
+  }
+  .section-instruments-light .section-tag {
+    color: #96651f;
+    font-size: .72rem;
+    letter-spacing: .18em;
+    margin-bottom: 18px;
+  }
+  .section-instruments-light .instruments-title-huge {
+    font-size: clamp(1.7rem, 5.3vw, 2.8rem);
+    line-height: 1.15;
+    letter-spacing: -.035em;
+    margin-bottom: 20px;
+    text-wrap: balance;
+  }
+  .section-instruments-light .instruments-title-huge::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin: 20px auto 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #a97832, #e2bd78);
+  }
+  .section-instruments-light .section-desc {
+    max-width: 46ch;
+    margin: 0 auto;
+    color: #4a5565;
+    font-size: clamp(.95rem, 2vw, 1.06rem);
+    line-height: 1.85;
+    text-wrap: pretty;
+  }
+  .section-instruments-light .link-arrow {
+    justify-content: center;
+    margin-top: 22px;
+    padding: 10px 16px;
+    color: #865b20;
+    border: 1px solid #b98c4940;
+    border-radius: 999px;
+    background: #e9d6b51c;
+  }
+}
+@media (max-width: 480px) {
+  .section-instruments-light { padding: 48px 0; }
+  .section-instruments-light .instruments-left-col { padding-inline: 8px; }
+  .section-instruments-light .instruments-title-huge { font-size: clamp(1.5rem, 7.2vw, 2rem); }
+  .section-instruments-light .section-desc { max-width: 34ch; }
+}
+
+/* Download badges inspired by familiar app-store buttons. */
+#platforms .platform-download-badges { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+#platforms .platform-download-badge {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 13px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 7px 16px;
+  border: 1px solid #e9e9eb;
+  border-radius: 11px;
+  background: #090b10;
+  color: #fff;
+  text-decoration: none;
+  transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
+}
+#platforms .platform-download-icon { display: flex; align-items: center; justify-content: center; flex: 0 0 36px; color: #fff; }
+#platforms .platform-download-icon svg { width: 29px; height: 31px; }
+#platforms .platform-download-copy { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+#platforms .platform-download-kicker { color: #f3f3f5; font-family: Arial, sans-serif; font-size: .75rem; font-weight: 400; line-height: 1.2; }
+#platforms .platform-download-name { color: #fff; font-size: 1.3rem; font-weight: 600; line-height: 1.12; letter-spacing: -.035em; white-space: nowrap; }
+#platforms .platform-download-badge:hover { border-color: #e6c182; background: #191b20; transform: translateY(-2px); }
+#platforms .platform-download-badge:focus-visible { outline: 2px solid #e6c182; outline-offset: 4px; }
+@media (min-width: 641px) and (max-width: 1100px) {
+  #platforms .platform-download-badges { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #platforms .platform-download-badge { padding: 7px 12px; gap: 10px; }
+  #platforms .platform-download-name { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #platforms .platform-download-badge { transition: none; transform: none; }
+}
+
+/* Compact, easy-to-scan account summaries on mobile. */
+@media (max-width: 768px) {
+  .section-accounts-light { padding: 40px 0; }
+  .section-accounts-light .accounts-split-layout { gap: 24px; }
+  .section-accounts-light .accounts-split-layout > div:first-child { text-align: center; max-width: 440px; margin-inline: auto; }
+  .section-accounts-light .section-tag { margin-bottom: 10px; color: #96651f; }
+  .section-accounts-light .instruments-title-huge { font-size: clamp(1.65rem, 6vw, 2rem); line-height: 1.12; margin-bottom: 12px; }
+  .section-accounts-light .section-desc { font-size: .88rem; line-height: 1.65; margin-bottom: 0; }
+  .section-accounts-light .link-arrow { margin-top: 12px; color: #865b20; }
+  .section-accounts-light .accounts-3cards-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .section-accounts-light .account-white-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 12px;
+    padding: 16px;
+    border-radius: 14px;
+    position: relative;
+    box-shadow: 0 4px 14px #17203406;
+  }
+  .section-accounts-light .account-white-card.featured { background: linear-gradient(120deg, #fffaf0, #fff); border-color: #c7a15f; box-shadow: 0 4px 16px #b18b3212; }
+  .section-accounts-light .account-card-top-icon { display: none; }
+  .section-accounts-light .account-card-title { font-size: .82rem; letter-spacing: .02em; line-height: 1.4; }
+  .section-accounts-light .account-card-rate-row { margin: 0; font-size: .7rem; white-space: nowrap; }
+  .section-accounts-light .account-card-rate-row strong { font-size: 1.25rem; }
+  .section-accounts-light .account-card-checklist { grid-column: 1 / -1; margin: 0; gap: 5px; padding-top: 10px; border-top: 1px solid #1420330c; }
+  .section-accounts-light .account-card-check { font-size: .78rem; line-height: 1.45; gap: 7px; }
+  .section-accounts-light .account-card-check svg { width: 13px; height: 13px; }
+  .section-accounts-light .account-card-btn { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; min-height: 40px; padding: 8px 12px; font-size: .78rem; margin: 0; }
+  .section-accounts-light .account-white-card:hover { transform: none; }
+}
+
+/* Why choose us: quiet, structured benefit cards. */
+#trust { padding: 64px 0; background: #0b0f15; }
+#trust .trust-split-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 48px; align-items: center; }
+#trust .trust-split-layout > div:first-child { max-width: 380px; }
+#trust .section-tag { color: #d9b46f; margin-bottom: 14px; font-size: .68rem; letter-spacing: .17em; }
+#trust .section-title { font-size: clamp(1.8rem, 2.6vw, 2.6rem); line-height: 1.15; margin-bottom: 18px; }
+#trust .section-desc { font-size: .92rem; line-height: 1.8; color: #a6afbd; margin-bottom: 0; }
+#trust .link-arrow { margin-top: 22px; padding-bottom: 6px; border-bottom: 1px solid #d9b46f50; }
+#trust .trust-6grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#trust .trust-item-box {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 7px 12px;
+  padding: 20px;
+  background: #111720;
+  border: 1px solid #ffffff0e;
+  border-radius: 12px;
+  min-width: 0;
+}
+#trust .trust-item-icon { grid-row: 1 / 3; width: 30px; height: 30px; padding: 5px; box-sizing: border-box; background: #d9b46f0c; border: 1px solid #d9b46f20; border-radius: 8px; color: #d9b46f; }
+#trust .trust-item-title { font-size: .88rem; line-height: 1.4; font-weight: 700; }
+#trust .trust-item-desc { font-size: .79rem; line-height: 1.65; color: #9ba8ba; }
+@media (max-width: 1100px) {
+  #trust .trust-split-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  #trust .trust-split-layout > div:first-child { max-width: 580px; margin-inline: auto; text-align: center; }
+}
+@media (max-width: 580px) {
+  #trust { padding: 40px 0; }
+  #trust .trust-split-layout { gap: 24px; }
+  #trust .section-title { font-size: clamp(1.5rem, 6.6vw, 1.9rem); margin-bottom: 14px; }
+  #trust .section-desc { font-size: .86rem; line-height: 1.7; max-width: 37ch; margin-inline: auto; }
+  #trust .link-arrow { margin-top: 15px; font-size: .8rem; }
+  #trust .trust-6grid { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  #trust .trust-item-box { padding: 15px; gap: 5px 11px; }
+  #trust .trust-item-title { font-size: .84rem; }
+  #trust .trust-item-desc { font-size: .77rem; line-height: 1.6; }
+}
+
+/* Supplied multi-device platform image, shown in full without a second overlay. */
+#platforms .platform-device-stage-image { padding: 0; width: 100%; }
+#platforms .platform-centered-screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  filter: none;
+  -webkit-mask-image: radial-gradient(ellipse 76% 78% at center, #000 56%, transparent 100%);
+  mask-image: radial-gradient(ellipse 76% 78% at center, #000 56%, transparent 100%);
+}
+
+/* Refined platform placement and tactile download badges. */
+@media (min-width: 1101px) {
+  #platforms .platform-device-stage-image { transform: translateX(-16px); }
+}
+#platforms .platforms-mt5-suite-card {
+  padding: 22px;
+  border-radius: 20px;
+  background: linear-gradient(150deg, #18202b 0%, #10151e 55%, #0d1219 100%);
+  border: 1px solid #c8a26140;
+  box-shadow: 0 14px 36px #0003, inset 0 1px 0 #ffffff08;
+}
+#platforms .mt5-suite-header { gap: 12px; margin-bottom: 12px; }
+#platforms .mt5-suite-desc { font-size: .8rem; line-height: 1.65; margin-bottom: 16px; }
+#platforms .mt5-suite-icon-box { box-shadow: none; }
+#platforms .platform-download-badges { gap: 9px; }
+#platforms .platform-download-badge {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 56px;
+  padding: 8px 15px;
+  border-color: #ffffff50;
+  background: #0a0e14;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background-color .25s ease;
+}
+#platforms .platform-download-icon { transition: transform .25s ease; }
+#platforms .platform-download-copy { gap: 3px; }
+#platforms .platform-download-kicker { font-size: .69rem; color: #bac3d0; }
+#platforms .platform-download-name { font-size: 1.25rem; }
+#platforms .platform-download-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, #ffe1a318 50%, transparent 80%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #platforms .platform-download-badge:hover { transform: translateY(-2px); border-color: #e5bd77; background: #171b23; box-shadow: 0 6px 18px #0004, 0 0 12px #dab67510; }
+  #platforms .platform-download-badge:hover::after { animation: platform-badge-sweep .7s ease-out; }
+  #platforms .platform-download-badge:hover .platform-download-icon { transform: scale(1.09); }
+  #platforms .platforms-mt5-suite-card:hover { border-color: #c8a26180; box-shadow: 0 18px 42px #0004, 0 0 22px #c8a2610c; }
+}
+@keyframes platform-badge-sweep { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+@media (max-width: 640px) {
+  #platforms .platforms-mt5-suite-card { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #platforms .platform-download-icon { transition: none; }
+  #platforms .platform-download-badge::after { display: none; }
+}
+
+.copy-trading-mobile-visual { display: none; }
+/* Mobile copy trading: one integrated story, rather than two stacked panels. */
+@media (max-width: 640px) {
+  #copy-trading { background: #0e1219; padding: 36px 0; }
+  #copy-trading .copy-trading-bg-layers,
+  #copy-trading .copy-trading-phones-col { display: none; }
+  #copy-trading .copy-trading-stage-layout { gap: 0; }
+  #copy-trading .copy-trading-right-content {
+    padding: 0 4px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    text-align: center;
+    overflow: visible;
+  }
+  #copy-trading .copy-trading-right-content::before,
+  #copy-trading .copy-trading-right-content::after { display: none; }
+  #copy-trading .copy-trading-tag-pill { padding: 6px 11px; margin-bottom: 16px; }
+  #copy-trading .copy-trading-tag-text { font-size: .62rem; letter-spacing: .13em; }
+  #copy-trading .copy-trading-headline { font-size: clamp(1.8rem, 7.6vw, 2.65rem); line-height: 1.08; margin-bottom: 4px; }
+  #copy-trading .copy-trading-mobile-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12px auto 18px;
+    max-width: 320px;
+    padding: 12px;
+    background: radial-gradient(ellipse at center, #cfa65d25, transparent 70%);
+  }
+  #copy-trading .copy-trading-mobile-visual img { display: block; width: auto; max-width: 100%; height: 230px; object-fit: contain; filter: drop-shadow(0 12px 20px #0005); }
+  #copy-trading .copy-trading-subhead { font-size: .91rem; line-height: 1.5; margin: 0 auto 8px; max-width: 31ch; }
+  #copy-trading .copy-trading-desc { font-size: .8rem; line-height: 1.7; max-width: 38ch; margin: 0 auto 20px; }
+  #copy-trading .copy-trading-btn-row { gap: 8px; margin-bottom: 22px; }
+  #copy-trading .btn-copy-explore { min-height: 44px; font-size: .85rem; padding: 11px 16px; }
+  #copy-trading .btn-copy-provider { padding: 7px 12px; min-height: 36px; border-color: transparent; background: transparent; font-size: .78rem; }
+  #copy-trading .copy-trading-steps-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; padding-top: 18px; }
+  #copy-trading .copy-step-item { text-align: center; }
+  #copy-trading .copy-step-header { flex-wrap: wrap; justify-content: center; gap: 5px; margin-bottom: 7px; }
+  #copy-trading .copy-step-title { font-size: .72rem; }
+  #copy-trading .copy-step-num { font-size: .7rem; }
+  #copy-trading .copy-step-gt { display: none; }
+  #copy-trading .copy-step-desc { font-size: .68rem; line-height: 1.5; }
+  #copy-trading .copy-trading-disclaimer { font-size: .64rem; line-height: 1.6; max-width: 46ch; margin: 16px auto 0; }
+}
+
+/* Spline scene with a platform-image fallback while loading. */
+#platforms .platform-spline-stage { position: relative; height: 500px; overflow: hidden; border-radius: 20px; transform: none; }
+#platforms .platform-spline-stage .platform-centered-screen { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+#platforms .platform-spline-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .35s ease; }
+#platforms .platform-spline-stage[data-state="ready"] .platform-spline-canvas { opacity: 1; }
+#platforms .platform-spline-stage[data-state="ready"] .platform-centered-screen { visibility: hidden; }
+@media (max-width: 640px) { #platforms .platform-spline-stage { height: 340px; } }
+@media (prefers-reduced-motion: reduce) { #platforms .platform-spline-canvas { transition: none; } }
+
+/* Balanced platform showcase around the interactive 3D scene. */
+#platforms { background: radial-gradient(ellipse at 52% 50%, #19312940, transparent 47%), #0b1016; }
+#platforms .platforms-aspect-container { padding-top: 56px; }
+#platforms .platforms-3col-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr) minmax(0, 1.1fr); gap: 28px; }
+#platforms .section-tag { font-size: .65rem; letter-spacing: .16em; }
+#platforms .section-title { font-size: clamp(2rem, 3.5vw, 3.3rem); line-height: 1.06; margin-bottom: 22px; }
+#platforms .section-desc { font-size: .88rem; line-height: 1.8; color: #a8b5c6; }
+#platforms .platforms-center-mockup { min-height: 0; position: relative; }
+#platforms .platform-product-label { margin-bottom: 10px; color: #b6c2ce; letter-spacing: .13em; }
+#platforms .platform-spline-stage { height: 420px; border-radius: 0; }
+#platforms .platform-preview-caption { margin-top: 8px; font-size: .71rem; color: #a1b0bf; }
+#platforms .platforms-feature-list { max-width: none; }
+#platforms .platforms-mt5-suite-card { padding: 24px; border-color: #d2b06d40; background: linear-gradient(145deg, #19212b, #0e141d); box-shadow: 0 20px 50px #0003; }
+#platforms .mt5-suite-header { margin-bottom: 14px; }
+#platforms .mt5-suite-desc { max-width: 34ch; }
+#platforms .platform-download-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+#platforms .platform-download-badge { padding: 10px; gap: 8px; min-height: 62px; border-color: #ffffff25; border-radius: 10px; }
+#platforms .platform-download-icon { flex-basis: 25px; }
+#platforms .platform-download-icon svg { width: 24px; height: 27px; }
+#platforms .platform-download-kicker { font-size: .59rem; }
+#platforms .platform-download-name { font-size: 1.04rem; }
+#platforms .platforms-bottom-badges { margin-top: 32px; padding-top: 24px; border-top: 1px solid #ffffff12; }
+#platforms .platform-badge-item { background: #ffffff02; box-shadow: none; border-color: #ffffff10; border-radius: 10px; }
+@media (max-width: 1200px) and (min-width: 1101px) {
+  #platforms .platforms-3col-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.1fr) minmax(0, 1.05fr); gap: 18px; }
+  #platforms .platforms-mt5-suite-card { padding: 16px; }
+  #platforms .platform-download-name { font-size: .88rem; }
+  #platforms .platform-download-icon { flex-basis: 20px; }
+  #platforms .platform-download-icon svg { width: 20px; }
+}
+@media (max-width: 1100px) {
+  #platforms .platforms-3col-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  #platforms .platform-download-badges { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #platforms .platforms-feature-list { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  #platforms .platforms-aspect-container { padding-top: 40px; }
+  #platforms .platforms-3col-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  #platforms .platforms-header-col { align-items: center; text-align: center; }
+  #platforms .section-desc { font-size: .85rem; margin-inline: auto; max-width: 36ch; }
+  #platforms .section-title { font-size: 2.2rem; margin-bottom: 16px; }
+  #platforms .platform-spline-stage { height: 320px; }
+  #platforms .platforms-feature-list { grid-column: auto; }
+  #platforms .platforms-mt5-suite-card { padding: 18px; }
+  #platforms .platform-download-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #platforms .platform-download-name { font-size: .98rem; }
+}
+@media (max-width: 350px) {
+  #platforms .platforms-mt5-suite-card { padding: 14px; }
+  #platforms .platform-download-badge { gap: 6px; padding: 9px 7px; }
+  #platforms .platform-download-name { font-size: .82rem; }
+  #platforms .platform-download-kicker { font-size: .53rem; }
+}
+
+/* Contain the whole exported scene instead of cropping its design viewport. */
+#platforms .platform-spline-stage { width: 100%; height: auto; aspect-ratio: 16 / 10; overflow: hidden; }
+#platforms .platform-spline-canvas { width: 100% !important; height: 100% !important; }
+#platforms .platforms-center-mockup { width: 100%; }
+#platforms .platform-spline-canvas { display: none; }
+#platforms .platform-spline-frame { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; max-width: none; border: 0; transform-origin: top left; opacity: 0; background: transparent; }
+#platforms .platform-spline-stage[data-state="ready"] .platform-spline-frame { opacity: 1; }
+#platforms .platform-spline-frame { width: 2400px; height: 1500px; }
+
+/* Center the model inside the wider exported scene viewport. */
+#platforms .platform-spline-frame { left: -64%; top: -35%; }
+
+
+/* Soft off-white platform showcase, echoing the Spline scene palette. */
+#platforms.section-platforms-dark { background: #edf0e9; border-color: #15291a14; }
+#platforms .section-title { color: #17221d; }
+#platforms .section-title .text-gradient-gold { background: linear-gradient(110deg, #98702f, #bb8b3c); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+#platforms .section-tag { color: #896327; }
+#platforms .section-desc { color: #536158; }
+#platforms .platform-product-label { color: #536459; }
+#platforms .platform-preview-caption { color: #647267; }
+#platforms .platforms-cta-wrap .btn-gold { box-shadow: 0 7px 18px #96702720; }
+#platforms .platforms-bottom-badges { border-top-color: #243a281a; }
+#platforms .platform-badge-item { background: #ffffff80; border-color: #243a281a; }
+#platforms .platform-badge-title { color: #1c2a21; }
+#platforms .platform-badge-sub { color: #606e64; }
+#platforms .platform-badge-icon-box { background: #b68a3d0d; border-color: #a57d3740; }
+#platforms .platform-badge-icon { color: #926a2b; }
+
+/* Independent black feature strip below the light platform showcase. */
+.section-platform-benefits { background: #080b10; padding: 28px 0; border-block: 1px solid #d5b4771c; }
+.section-platform-benefits .platforms-bottom-badges { margin: 0; padding: 0; border: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.section-platform-benefits .platform-badge-item { background: #10161f; border: 1px solid #ffffff12; box-shadow: none; min-width: 0; padding: 16px; }
+.section-platform-benefits .platform-badge-title { color: #f7f8fa; white-space: normal; }
+.section-platform-benefits .platform-badge-sub { color: #99a7ba; white-space: normal; }
+.section-platform-benefits .platform-badge-icon { color: #dfb96c; }
+@media (max-width: 1100px) { .section-platform-benefits .platforms-bottom-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 580px) {
+  .section-platform-benefits { padding: 22px 0; }
+  .section-platform-benefits .platforms-bottom-badges { gap: 10px; }
+  .section-platform-benefits .platform-badge-item { flex-direction: column; text-align: center; padding: 14px 10px; gap: 10px; }
+  .section-platform-benefits .platform-badge-title { font-size: .78rem; }
+  .section-platform-benefits .platform-badge-sub { font-size: .69rem; line-height: 1.5; }
+}
+
+/* Larger square presentation for the central trading animation. */
+#platforms .platform-spline-stage { aspect-ratio: 1 / 1; }
+#platforms .platform-spline-frame { left: -91%; top: -15.625%; }
+/* Slightly larger model, compensated to stay centered. */
+#platforms .platform-spline-frame { left: -104.5%; top: -21.875%; }
+
+
+
+/* Preserve the original section spacing with the enlarged animation. */
+#platforms .platform-spline-frame { left: -128%; top: 50%; }
+
+
+/* Remove horizontal gutters around the central animation. */
+#platforms .platforms-3col-layout { column-gap: 0; }

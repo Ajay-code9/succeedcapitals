@@ -2899,3 +2899,7 @@
   #open-account .open-account-actions-row > a { font-size: .85rem; padding-inline: 10px; }
   #open-account .open-account-trust-footer { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: .73rem; }
 }
+/* Opaque card surfaces keep the same depth without costly backdrop blur. */
+.hero-docked-props-bar, .platforms-mt5-suite-card, .platform-badge-item,
+.copy-trading-right-content { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+.copy-trading-ambient-spotlight { filter:none; background:radial-gradient(circle, #e5b86914, transparent 70%); }

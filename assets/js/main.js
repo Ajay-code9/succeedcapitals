@@ -4,8 +4,10 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initMotionVisibility();
   initStickyHeader();
   initMobileNav();
+  initDesktopDropdowns();
   initModals();
   initSmoothScroll();
 });
@@ -27,6 +29,7 @@ function initStickyHeader() {
   window.addEventListener('orientationchange', () => setTimeout(syncHeaderHeight, 150));
 
   window.addEventListener('scroll', () => {
+    if ((window.scrollY > 20) === header.classList.contains('scrolled')) return;
     if (window.scrollY > 20) {
       header.classList.add('scrolled');
     } else {
@@ -242,4 +245,51 @@ function initSmoothScroll() {
       }
     });
   });
+}
+
+
+/* Accessible desktop click/keyboard controls supplement hover navigation. */
+function initDesktopDropdowns() {
+  const nav = document.querySelector('.nav-menu');
+  if (!nav) return;
+  const items = [...nav.querySelectorAll('.nav-item')];
+  const closeAll = () => items.forEach(item => {
+    item.classList.remove('open');
+    item.querySelector('button.nav-link')?.setAttribute('aria-expanded', 'false');
+  });
+  items.forEach(item => {
+    const button = item.querySelector('button.nav-link');
+    if (!button) return;
+    button.addEventListener('click', () => {
+      if (innerWidth <= 860) {
+        items.forEach(other => other.querySelector('button.nav-link')?.setAttribute('aria-expanded', String(other.classList.contains('open'))));
+        return;
+      }
+      const opening = !item.classList.contains('open');
+      closeAll();
+      item.classList.toggle('open', opening);
+      button.setAttribute('aria-expanded', String(opening));
+    });
+  });
+  nav.querySelector('.mega-menu-close')?.addEventListener('click', () => {
+    closeAll();
+    const active = document.activeElement;
+    if (active instanceof HTMLElement) active.blur();
+    nav.querySelector('.nav-markets')?.classList.add('menu-dismissed');
+  });
+  nav.querySelector('.nav-markets')?.addEventListener('mouseleave', e => e.currentTarget.classList.remove('menu-dismissed'));
+  nav.querySelector('.nav-markets > button')?.addEventListener('click', () => nav.querySelector('.nav-markets').classList.remove('menu-dismissed'));
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) closeAll(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); nav.querySelector('.nav-markets')?.classList.add('menu-dismissed'); if(document.activeElement instanceof HTMLElement) document.activeElement.blur(); } });
+}
+
+/* Offscreen decorative animations should not compete with scrolling. */
+function initMotionVisibility() {
+  const sections = document.querySelectorAll('body > section, main > section');
+  if (!sections.length) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.target.classList.toggle('motion-idle', !entry.isIntersecting));
+  }, { rootMargin: '80px' });
+  sections.forEach(section => observer.observe(section));
+  window.addEventListener('pagehide', event => { if (!event.persisted) observer.disconnect(); });
 }

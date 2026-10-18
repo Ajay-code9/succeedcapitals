@@ -111,7 +111,7 @@
           <span class="text-gradient-gold">ENGINEERED FOR SPEED &amp; PRECISION</span>
         </h1>
         <p class="platforms-hero-desc">
-          Access institutional liquidity and sub-15ms execution across Desktop, Cloud WebTrader, Native Mobile, and direct FIX API. Engineered for discretionary scalpers, quant funds, and multi-asset portfolio managers.
+          Access institutional liquidity and sub-15ms execution across Desktop (MT5), Cloud WebTrader, and Native Mobile (iOS &amp; Android). Engineered for discretionary scalpers, algorithmic traders, and multi-asset portfolio managers.
         </p>
 
         <div class="hero-home-actions">
@@ -122,8 +122,8 @@
           <a href="#web" class="btn btn-outline btn-lg">
             Launch Cloud WebTrader &nearr;
           </a>
-          <a href="#api" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.15);">
-            Explore FIX 4.4 API &rarr;
+          <a href="#mobile" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.15);">
+            Mobile App (iOS/Android) &rarr;
           </a>
         </div>
       </div>
@@ -147,11 +147,6 @@
         <a href="#mobile" class="platform-nav-pill">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
           Mobile (iOS / Android)
-        </a>
-
-        <a href="#api" class="platform-nav-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-          FIX API &amp; Quant
         </a>
 
         <a href="#comparison" class="platform-nav-pill">
@@ -1350,256 +1345,11 @@
     </div>
   </section>
 
-  <!-- ==================== 4. API & QUANT SECTION ==================== -->
-  <section class="section-platform-alt" id="api">
-    <div class="container-wide">
-      <div class="platform-showcase-panel">
-        <div class="platform-panel-top-tag"><span class="tag-dot"></span> 04 &bull; INSTITUTIONAL API &bull; FIX 4.4 &amp; PYTHON</div>
-        <div class="platform-2col-grid">
-        <!-- Left: Institutional Developer IDE Workstation -->
-        <div>
-          <div class="api-ide-window">
-            <!-- IDE Title Bar -->
-            <div class="api-ide-titlebar">
-              <div class="terminal-dots">
-                <span class="terminal-dot red"></span>
-                <span class="terminal-dot yellow"></span>
-                <span class="terminal-dot green"></span>
-              </div>
-              <div style="font-size: 0.72rem; color: #94A3B8; font-family: monospace;">
-                spike-sdk &gt; src &gt; quant &gt; <strong style="color: #FFFFFF;">hft_execution.py</strong>
-              </div>
-              <div style="display: flex; align-items: center; gap: 8px; font-size: 0.7rem;">
-                <span style="color: #34D399; font-weight: 700;">&bull; NY4 Sub-2ms</span>
-                <span style="color: rgba(255,255,255,0.2);">|</span>
-                <span style="color: var(--gold-primary); font-family: monospace;">git: main*</span>
-              </div>
-            </div>
-
-            <!-- IDE File Tabs -->
-            <div class="api-file-tabs">
-              <button class="api-file-tab active" data-lang="python">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#60A5FA" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                quant_hft_engine.py
-              </button>
-              <button class="api-file-tab" data-lang="nodejs">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                stream_quotes.ts
-              </button>
-              <button class="api-file-tab" data-lang="csharp">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-                SpikeClient.cs
-              </button>
-              <button class="api-file-tab" data-lang="fix">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line></svg>
-                fix44_gateway.cfg
-              </button>
-              <button class="api-file-tab" data-lang="curl">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F472B6" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
-                rest_order.sh
-              </button>
-            </div>
-
-            <!-- Top Code Action Bar -->
-            <div class="api-editor-top-actions">
-              <span style="font-family: monospace; font-size: 0.7rem; color: #8A99AD;">
-                ENDPOINT: <span style="color: #38BDF8;">https://api.spikebrokerage.com/v2/orders</span>
-              </span>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <button class="btn-copy-code" id="btnCopyApiCode">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                  Copy
-                </button>
-                <button class="btn-sandbox-run" id="btnRunApiSandbox">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                  Run Sandbox
-                </button>
-              </div>
-            </div>
-
-            <!-- Editor Layout with Line Numbers -->
-            <div class="api-code-editor-layout">
-              <div class="api-line-numbers">
-                01<br>02<br>03<br>04<br>05<br>06<br>07<br>08<br>09<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19
-              </div>
-
-              <!-- Python Snippet -->
-              <pre class="code-block" id="codePython" style="display: block;"><code><span class="code-keyword">import</span> spike_quant_api <span class="code-keyword">as</span> sqa
-
-<span class="code-comment"># Direct Equinix NY4 low-latency cluster connection</span>
-client = sqa.<span class="code-fn">Client</span>(
-    api_key=<span class="code-str">"spk_live_948201bfa82e"</span>,
-    secret_key=<span class="code-str">"sec_ny4_982180491823"</span>,
-    cluster=<span class="code-str">"EQUINIX_NY4_CROSS_CONNECT"</span>
-)
-
-<span class="code-comment"># Stream real-time 10-level Level II Orderbook</span>
-orderbook = client.market.<span class="code-fn">get_depth</span>(symbol=<span class="code-str">"EURUSD"</span>, levels=<span class="code-num">10</span>)
-print(<span class="code-str">f"Top of Book: Bid={orderbook.bids[0].price} | Ask={orderbook.asks[0].price}"</span>)
-
-<span class="code-comment"># Route institutional limit order with sub-2ms fill</span>
-response = client.orders.<span class="code-fn">create</span>(
-    symbol=<span class="code-str">"EURUSD"</span>, side=<span class="code-str">"BUY"</span>, order_type=<span class="code-str">"LIMIT"</span>,
-    lots=<span class="code-num">2.50</span>, price=<span class="code-num">1.08450</span>, time_in_force=<span class="code-str">"IOC"</span>
-)
-print(<span class="code-str">f"Execution: #{response.order_id} filled @ {response.fill_price} in {response.latency_ms}ms"</span>)</code></pre>
-
-              <!-- Node.js / TypeScript Snippet -->
-              <pre class="code-block" id="codeNodejs" style="display: none;"><code><span class="code-keyword">import</span> { SpikeClient } <span class="code-keyword">from</span> <span class="code-str">'@spike/quant-sdk'</span>;
-
-<span class="code-keyword">const</span> client = <span class="code-keyword">new</span> <span class="code-fn">SpikeClient</span>({
-  apiKey: <span class="code-str">'spk_live_948201bfa82e'</span>,
-  apiSecret: <span class="code-str">'sec_ny4_982180491823'</span>,
-  cluster: <span class="code-str">'EQUINIX_NY4'</span>
-});
-
-<span class="code-comment">// Stream tick-by-tick quotes via WebSockets</span>
-client.<span class="code-fn">subscribeQuotes</span>([<span class="code-str">'EURUSD'</span>, <span class="code-str">'XAUUSD'</span>], (tick) =&gt; {
-  console.<span class="code-fn">log</span>(<span class="code-str">`[${tick.timestamp}] ${tick.symbol}: ${tick.bid} / ${tick.ask}`</span>);
-});
-
-<span class="code-comment">// Rapid Execution limit order</span>
-<span class="code-keyword">const</span> order = <span class="code-keyword">await</span> client.orders.<span class="code-fn">submit</span>({
-  symbol: <span class="code-str">'EURUSD'</span>, side: <span class="code-str">'BUY'</span>, volume: <span class="code-num">2.5</span>, type: <span class="code-str">'LIMIT'</span>, price: <span class="code-num">1.08450</span>
-});
-console.<span class="code-fn">log</span>(<span class="code-str">`Order ${order.id} matched: ${order.status} (${order.latencyMs}ms)`</span>);</code></pre>
-
-              <!-- C# Snippet -->
-              <pre class="code-block" id="codeCsharp" style="display: none;"><code><span class="code-keyword">using</span> Spike.Quant.Api;
-
-<span class="code-keyword">var</span> client = <span class="code-keyword">new</span> <span class="code-fn">SpikeGatewayClient</span>(
-    apiKey: <span class="code-str">"spk_live_948201bfa82e"</span>,
-    environment: GatewayEnvironment.EquinixNY4
-);
-
-<span class="code-comment">// High-performance asynchronous execution</span>
-<span class="code-keyword">var</span> response = <span class="code-keyword">await</span> client.Orders.<span class="code-fn">SendLimitOrderAsync</span>(
-    symbol: <span class="code-str">"EURUSD"</span>,
-    orderSide: OrderSide.Buy,
-    lots: <span class="code-num">2.50m</span>,
-    limitPrice: <span class="code-num">1.08450m</span>
-);
-Console.<span class="code-fn">WriteLine</span>(<span class="code-str">$"Executed #{response.OrderId} in {response.LatencyMs}ms"</span>);</code></pre>
-
-              <!-- FIX 4.4 Snippet -->
-              <pre class="code-block" id="codeFix" style="display: none;"><code><span class="code-comment">// Standard FIX Protocol 4.4 - Direct Equinix NY4 Cross-Connect</span>
-8=FIX.4.4|9=152|35=D|49=SPIKE_CLIENT_01|56=SPIKE_MATCH_NY4|34=104|52=20261016-14:32:00.124|
-11=ORD_849201|21=1|55=EUR/USD|54=1|38=250000|40=2|44=1.08450|59=3|10=218|
-
-<span class="code-comment">// Inbound Execution Report (35=8 - FILLED)</span>
-8=FIX.4.4|9=168|35=8|49=SPIKE_MATCH_NY4|56=SPIKE_CLIENT_01|34=201|52=20261016-14:32:00.126|
-37=EXEC_9420|11=ORD_849201|17=EXEC_NY4_01|39=2|150=2|55=EUR/USD|54=1|38=250000|32=250000|31=1.08450|10=042|</code></pre>
-
-              <!-- cURL Snippet -->
-              <pre class="code-block" id="codeCurl" style="display: none;"><code>curl -X POST https://api.spikebrokerage.com/v2/orders \
-  -H <span class="code-str">"Authorization: Bearer spk_live_948201bfa82e"</span> \
-  -H <span class="code-str">"Content-Type: application/json"</span> \
-  -d <span class="code-str">'{
-    "symbol": "EURUSD",
-    "side": "BUY",
-    "type": "LIMIT",
-    "lots": 2.50,
-    "price": 1.08450,
-    "time_in_force": "IOC"
-  }'</span></code></pre>
-            </div>
-
-            <!-- Embedded Interactive Sandbox Console Output Drawer -->
-            <div class="api-console-drawer">
-              <div class="api-console-header">
-                <div style="display: flex; align-items: center; gap: 6px;">
-                  <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10B981; box-shadow: 0 0 6px #10B981;"></span>
-                  <strong style="color: #CBD5E1;">TERMINAL &bull; LIVE EXECUTION FEED (EQUINIX NY4 GATEWAY)</strong>
-                </div>
-                <div style="display: flex; align-items: center; gap: 8px;">
-                  <span style="color: #34D399; font-weight: 700;">STREAM ACTIVE</span>
-                  <span style="color: rgba(255,255,255,0.2);">|</span>
-                  <span style="cursor: pointer; color: #8A99AD;" id="btnClearApiLogs">Clear</span>
-                </div>
-              </div>
-              <div class="api-console-logs" id="apiConsoleLogs">
-                <div class="api-log-entry">
-                  <span class="api-log-time">[14:32:00.102]</span>
-                  <span class="api-log-tag-net">[NET]</span>
-                  <span>Connected to Equinix NY4 Gateway Engine (TCP 9800, TLS 1.3)</span>
-                </div>
-                <div class="api-log-entry">
-                  <span class="api-log-time">[14:32:00.105]</span>
-                  <span class="api-log-tag-auth">[AUTH]</span>
-                  <span>Session authenticated as SPIKE_HFT_FUND_09 (Tier-1 VIP)</span>
-                </div>
-                <div class="api-log-entry">
-                  <span class="api-log-time">[14:32:00.108]</span>
-                  <span class="api-log-tag-order">[BOOK]</span>
-                  <span>Top of Book: Bid 1.08451 (18.5L) | Ask 1.08452 (15.0L) | Spread 0.1 pip</span>
-                </div>
-                <div class="api-log-entry">
-                  <span class="api-log-time">[14:32:00.115]</span>
-                  <span class="api-log-tag-match">[MATCH]</span>
-                  <span style="color: #34D399;">Order #948201 LIMIT BUY 2.50 Lots EURUSD FILLED @ 1.08450 (Latency: 1.42ms)</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Narrative & Protocols -->
-        <div>
-          <span class="section-tag">HIGH-FREQUENCY &amp; QUANT INFRASTRUCTURE</span>
-          <h2 class="section-title">
-            INSTITUTIONAL API &amp;<br>
-            <span class="text-gradient-gold">DIRECT QUANT SUITE</span>
-          </h2>
-          <p class="section-desc" style="max-width: 620px;">
-            Connect your custom algorithms, proprietary trading engines, and machine learning models directly into SPIKE's Equinix NY4 and LD4 matching engines. Sub-2ms co-located latency with zero intermediary bottlenecks.
-          </p>
-
-          <!-- 4 Protocol Breakdown Cards -->
-          <div class="protocols-grid">
-            <div class="protocol-card">
-              <svg class="protocol-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-              <div class="protocol-card-title">FIX Protocol 4.4</div>
-              <div class="protocol-card-desc">Industry-standard protocol for direct order routing and streaming interbank quotes.</div>
-            </div>
-
-            <div class="protocol-card">
-              <svg class="protocol-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>
-              <div class="protocol-card-title">Streaming WebSockets</div>
-              <div class="protocol-card-desc">Sub-5ms Level II market depth and instantaneous trade execution callbacks.</div>
-            </div>
-
-            <div class="protocol-card">
-              <svg class="protocol-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-              <div class="protocol-card-title">RESTful Trading API</div>
-              <div class="protocol-card-desc">Standard HTTP JSON endpoints for account state, ledger, and 10+ years historical tick data.</div>
-            </div>
-
-            <div class="protocol-card">
-              <svg class="protocol-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-              <div class="protocol-card-title">Python &amp; C# SDKs</div>
-              <div class="protocol-card-desc">Production-ready wrappers for Pandas, NumPy, Backtrader, and automated ML pipelines.</div>
-            </div>
-          </div>
-
-          <div class="platform-action-row" style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px;">
-            <a href="#" class="btn btn-gold btn-lg" onclick="event.preventDefault(); SpikeToast.info('FIX Protocol Access', 'Institutional API credentials inquiry received. Our Prime Solutions desk will contact you.');">
-              Request FIX Session Access &rarr;
-            </a>
-            <a href="#downloads" class="btn btn-outline btn-lg">
-              Download Python SDK
-            </a>
-          </div>
-        </div>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 5. PLATFORM COMPARISON MATRIX ==================== -->
+  <!-- ==================== 4. PLATFORM COMPARISON MATRIX ==================== -->
   <section class="section-comparison-matrix" id="comparison">
     <div class="container-wide">
       <div class="platform-showcase-panel">
-        <div class="platform-panel-top-tag"><span class="tag-dot"></span> 05 &bull; COMPARISON MATRIX</div>
+        <div class="platform-panel-top-tag"><span class="tag-dot"></span> 04 &bull; COMPARISON MATRIX</div>
         <div style="text-align: center; max-width: 760px; margin: 0 auto 30px;">
         <span class="section-tag">TECHNICAL COMPARISON</span>
         <h2 class="section-title">
@@ -1616,11 +1366,10 @@ Console.<span class="code-fn">WriteLine</span>(<span class="code-str">$"Executed
         <table class="matrix-table">
           <thead>
             <tr>
-              <th style="width: 28%;">Feature / Capability</th>
-              <th style="width: 18%;" class="highlight-col">Spike Desktop (MT5)</th>
-              <th style="width: 18%;">Cloud WebTrader</th>
-              <th style="width: 18%;">Mobile App (iOS/Android)</th>
-              <th style="width: 18%;">Institutional FIX / API</th>
+              <th style="width: 34%;">Feature / Capability</th>
+              <th style="width: 22%;" class="highlight-col">Spike Desktop (MT5)</th>
+              <th style="width: 22%;">Cloud WebTrader</th>
+              <th style="width: 22%;">Mobile App (iOS/Android)</th>
             </tr>
           </thead>
           <tbody>
@@ -1629,84 +1378,72 @@ Console.<span class="code-fn">WriteLine</span>(<span class="code-str">$"Executed
               <td style="color: #34D399; font-weight: 700;">&lt; 12 ms (NY4 Co-Located)</td>
               <td>&lt; 25 ms (WebSockets)</td>
               <td>&lt; 35 ms (Mobile 5G)</td>
-              <td style="color: #34D399; font-weight: 800;">&lt; 2 ms (Direct Cross-Connect)</td>
             </tr>
             <tr>
               <td class="matrix-feature-name">Technical Indicators</td>
               <td><span class="matrix-gold-badge">38 Built-in + 2000 Custom</span></td>
               <td>100+ TradingView Tools</td>
               <td>30 Mobile Indicators</td>
-              <td>Raw Feed (Calculate Any)</td>
             </tr>
             <tr>
               <td class="matrix-feature-name">Supported Timeframes</td>
               <td>21 Timeframes (M1 to Monthly)</td>
               <td>12 Timeframes + Custom</td>
               <td>9 Standard Timeframes</td>
-              <td>Tick-by-Tick Millisecond</td>
             </tr>
             <tr>
               <td class="matrix-feature-name">Level II Depth of Market (DOM)</td>
               <td><span class="matrix-check">&#10003;</span> Full Ladder</td>
               <td><span class="matrix-check">&#10003;</span> Interactive DOM</td>
               <td><span class="matrix-check">&#10003;</span> Compact DOM</td>
-              <td><span class="matrix-check">&#10003;</span> Full L2/L3 Order Book</td>
             </tr>
             <tr>
               <td class="matrix-feature-name">Automated / Algorithmic Trading</td>
               <td><span class="matrix-gold-badge">MQL5 EAs &amp; Python</span></td>
               <td>Webhooks &amp; TradingView Alerts</td>
               <td><span class="matrix-dash">&mdash;</span> (Alerts Only)</td>
-              <td><span class="matrix-gold-badge">FIX 4.4, Python, C#, REST</span></td>
             </tr>
             <tr>
               <td class="matrix-feature-name">Pending Order Types</td>
               <td>6 Types + Trailing Stops</td>
               <td>Market, Limit, Stop, SL/TP</td>
               <td>Market, Limit, Stop, SL/TP</td>
-              <td>All Standard FIX Order Flags</td>
             </tr>
             <tr>
               <td class="matrix-feature-name">Strategy Backtesting Engine</td>
               <td>Multi-Threaded Cloud Farm</td>
               <td>Cloud Bar Simulator</td>
               <td><span class="matrix-dash">&mdash;</span></td>
-              <td>Unlimited Custom Quant Models</td>
             </tr>
             <tr>
               <td class="matrix-feature-name">Simultaneous Chart Windows</td>
               <td>Up to 100 Multi-Monitor</td>
               <td>Up to 8 Split Charts</td>
               <td>Single with Fast Flip</td>
-              <td>Multi-Feed Headless Engine</td>
             </tr>
             <tr>
               <td class="matrix-feature-name">Cloud Workspace Sync</td>
               <td>Export / Cloud Template</td>
               <td><span class="matrix-check">&#10003;</span> 100% Cloud Synced</td>
               <td>Synced Watchlists</td>
-              <td>Server-Side Config</td>
             </tr>
             <tr>
               <td class="matrix-feature-name">Software Installation</td>
               <td>Required (.exe / .dmg / .sh)</td>
               <td style="color: #34D399; font-weight: 700;">Zero (Any Browser)</td>
               <td>App Store / Google Play</td>
-              <td>Zero (Code Integration)</td>
             </tr>
             <tr>
               <td class="matrix-feature-name">Operating Systems</td>
               <td>Windows 11/10, macOS, Linux</td>
               <td>Chrome, Safari, Edge, Firefox</td>
               <td>iOS 15+, Android 8+</td>
-              <td>Any OS (Platform Agnostic)</td>
             </tr>
             <tr>
               <td class="matrix-feature-name">Minimum Deposit</td>
               <td>$50 USD</td>
               <td>$50 USD</td>
               <td>$50 USD</td>
-              <td>$500 USD (Sandbox: $0)</td>
             </tr>
           </tbody>
         </table>
@@ -1715,11 +1452,11 @@ Console.<span class="code-fn">WriteLine</span>(<span class="code-str">$"Executed
     </div>
   </section>
 
-  <!-- ==================== 6. DOWNLOAD CENTER ==================== -->
+  <!-- ==================== 5. DOWNLOAD CENTER ==================== -->
   <section class="section-downloads-hub" id="downloads">
     <div class="container-wide">
       <div class="platform-showcase-panel">
-        <div class="platform-panel-top-tag"><span class="tag-dot"></span> 06 &bull; OFFICIAL INSTALLERS &bull; DOWNLOAD CENTER</div>
+        <div class="platform-panel-top-tag"><span class="tag-dot"></span> 05 &bull; OFFICIAL INSTALLERS &bull; DOWNLOAD CENTER</div>
         <div style="text-align: center; max-width: 760px; margin: 0 auto 30px;">
         <span class="section-tag">CROSS-PLATFORM INSTALLERS</span>
         <h2 class="section-title">
@@ -2089,7 +1826,6 @@ Console.<span class="code-fn">WriteLine</span>(<span class="code-str">$"Executed
             <li><a href="platforms.html#desktop" class="footer-link">Desktop Platform (MT5)</a></li>
             <li><a href="platforms.html#web" class="footer-link">Cloud WebTrader</a></li>
             <li><a href="platforms.html#mobile" class="footer-link">Mobile App (iOS/Android)</a></li>
-            <li><a href="platforms.html#api" class="footer-link">Institutional FIX API</a></li>
             <li><a href="platforms.html#comparison" class="footer-link">Platform Comparison</a></li>
             <li><a href="platforms.html#downloads" class="footer-link">Download Center</a></li>
           </ul>

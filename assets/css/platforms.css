@@ -37,7 +37,7 @@ nav::-webkit-scrollbar {
 }
 
 /* Target Scroll Margin & Focus Glow */
-#desktop, #web, #mobile, #api, #comparison, #downloads, #faq, #features {
+#desktop, #web, #mobile, #comparison, #downloads, #faq {
   scroll-margin-top: 124px;
   position: relative;
 }

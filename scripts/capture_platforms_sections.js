@@ -72,7 +72,7 @@ async function run() {
   await send('Page.navigate', { url: 'http://localhost:3000/platforms.html' });
   await sleep(1200);
 
-  const sectionIds = ['desktop', 'web', 'mobile', 'api', 'comparison', 'downloads'];
+  const sectionIds = ['desktop', 'web', 'mobile', 'comparison', 'downloads'];
 
   for (const sId of sectionIds) {
     await send('Runtime.evaluate', {

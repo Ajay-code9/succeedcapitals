@@ -4,47 +4,47 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. INSTRUMENTS DATA REPOSITORY
+  // 1. INSTRUMENTS DATA REPOSITORY (INSTITUTIONAL CONTRACT SPECIFICATIONS)
   const instruments = [
     // Forex
-    { symbol: 'EUR/USD', name: 'Euro / US Dollar', category: 'forex', flag: '🇪🇺', bid: 1.0794, ask: 1.0795, rawSpread: 0.1, stdSpread: 0.8, leverage: '1:500', contractSize: '100,000 EUR', hours: '24/5', status: 'open', decimals: 4, pipValue: 10 },
-    { symbol: 'GBP/USD', name: 'British Pound / US Dollar', category: 'forex', flag: '🇬🇧', bid: 1.2541, ask: 1.2543, rawSpread: 0.2, stdSpread: 0.9, leverage: '1:500', contractSize: '100,000 GBP', hours: '24/5', status: 'open', decimals: 4, pipValue: 10 },
-    { symbol: 'USD/JPY', name: 'US Dollar / Japanese Yen', category: 'forex', flag: '🇯🇵', bid: 154.62, ask: 154.64, rawSpread: 0.2, stdSpread: 1.0, leverage: '1:500', contractSize: '100,000 USD', hours: '24/5', status: 'open', decimals: 2, pipValue: 6.47 },
-    { symbol: 'AUD/USD', name: 'Australian Dollar / US Dollar', category: 'forex', flag: '🇦🇺', bid: 0.6521, ask: 0.6523, rawSpread: 0.2, stdSpread: 0.9, leverage: '1:500', contractSize: '100,000 AUD', hours: '24/5', status: 'open', decimals: 4, pipValue: 10 },
-    { symbol: 'USD/CAD', name: 'US Dollar / Canadian Dollar', category: 'forex', flag: '🇨🇦', bid: 1.3685, ask: 1.3688, rawSpread: 0.3, stdSpread: 1.1, leverage: '1:500', contractSize: '100,000 USD', hours: '24/5', status: 'open', decimals: 4, pipValue: 7.31 },
-    { symbol: 'USD/CHF', name: 'US Dollar / Swiss Franc', category: 'forex', flag: '🇨🇭', bid: 0.9124, ask: 0.9127, rawSpread: 0.3, stdSpread: 1.2, leverage: '1:500', contractSize: '100,000 USD', hours: '24/5', status: 'open', decimals: 4, pipValue: 10.96 },
-    { symbol: 'EUR/GBP', name: 'Euro / British Pound', category: 'forex', flag: '🇪🇺', bid: 0.8607, ask: 0.8610, rawSpread: 0.3, stdSpread: 1.0, leverage: '1:500', contractSize: '100,000 EUR', hours: '24/5', status: 'open', decimals: 4, pipValue: 12.54 },
+    { symbol: 'EUR/USD', name: 'Euro / US Dollar', category: 'forex', flag: '🇪🇺', assetClass: 'Major Forex', contractSize: '100,000 EUR', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:400' },
+    { symbol: 'GBP/USD', name: 'British Pound / US Dollar', category: 'forex', flag: '🇬🇧', assetClass: 'Major Forex', contractSize: '100,000 GBP', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:400' },
+    { symbol: 'USD/JPY', name: 'US Dollar / Japanese Yen', category: 'forex', flag: '🇯🇵', assetClass: 'Major Forex', contractSize: '100,000 USD', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:400' },
+    { symbol: 'AUD/USD', name: 'Australian Dollar / US Dollar', category: 'forex', flag: '🇦🇺', assetClass: 'Major Forex', contractSize: '100,000 AUD', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:400' },
+    { symbol: 'USD/CAD', name: 'US Dollar / Canadian Dollar', category: 'forex', flag: '🇨🇦', assetClass: 'Major Forex', contractSize: '100,000 USD', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:400' },
+    { symbol: 'USD/CHF', name: 'US Dollar / Swiss Franc', category: 'forex', flag: '🇨🇭', assetClass: 'Major Forex', contractSize: '100,000 USD', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:400' },
+    { symbol: 'EUR/GBP', name: 'Euro / British Pound', category: 'forex', flag: '🇪🇺', assetClass: 'Minor Cross', contractSize: '100,000 EUR', minTrade: '0.01 Lots', hours: '24/5 Non-Stop', leverage: '1:400' },
 
     // Metals
-    { symbol: 'XAU/USD', name: 'Spot Gold / USD', category: 'metals', flag: '🪙', bid: 2366.82, ask: 2366.94, rawSpread: 0.12, stdSpread: 0.32, leverage: '1:200', contractSize: '100 oz', hours: '23/5', status: 'open', decimals: 2, pipValue: 10 },
-    { symbol: 'XAG/USD', name: 'Spot Silver / USD', category: 'metals', flag: '🥈', bid: 31.42, ask: 31.44, rawSpread: 0.015, stdSpread: 0.035, leverage: '1:100', contractSize: '5,000 oz', hours: '23/5', status: 'open', decimals: 2, pipValue: 50 },
-    { symbol: 'XPT/USD', name: 'Platinum / USD', category: 'metals', flag: '⚪', bid: 984.50, ask: 985.60, rawSpread: 1.10, stdSpread: 2.50, leverage: '1:50', contractSize: '50 oz', hours: '23/5', status: 'open', decimals: 2, pipValue: 5 },
-    { symbol: 'XPD/USD', name: 'Palladium / USD', category: 'metals', flag: '🔘', bid: 1024.10, ask: 1026.20, rawSpread: 2.10, stdSpread: 4.80, leverage: '1:50', contractSize: '50 oz', hours: '23/5', status: 'open', decimals: 2, pipValue: 5 },
+    { symbol: 'XAU/USD', name: 'Spot Gold / USD', category: 'metals', flag: '🪙', assetClass: 'Precious Metal', contractSize: '100 Troy Oz', minTrade: '0.01 Lots', hours: '23 hrs / 5 days', leverage: '1:200' },
+    { symbol: 'XAG/USD', name: 'Spot Silver / USD', category: 'metals', flag: '🥈', assetClass: 'Precious Metal', contractSize: '5,000 Troy Oz', minTrade: '0.01 Lots', hours: '23 hrs / 5 days', leverage: '1:100' },
+    { symbol: 'XPT/USD', name: 'Platinum / USD', category: 'metals', flag: '⚪', assetClass: 'Precious Metal', contractSize: '50 Troy Oz', minTrade: '0.01 Lots', hours: '23 hrs / 5 days', leverage: '1:50' },
+    { symbol: 'XPD/USD', name: 'Palladium / USD', category: 'metals', flag: '🔘', assetClass: 'Precious Metal', contractSize: '50 Troy Oz', minTrade: '0.01 Lots', hours: '23 hrs / 5 days', leverage: '1:50' },
 
     // Indices
-    { symbol: 'US30', name: 'Wall Street 30 (Dow)', category: 'indices', flag: '🇺🇸', bid: 38452.6, ask: 38454.2, rawSpread: 1.6, stdSpread: 2.8, leverage: '1:200', contractSize: '1 Index', hours: '24/5', status: 'open', decimals: 1, pipValue: 1 },
-    { symbol: 'NAS100', name: 'US Tech 100 (Nasdaq)', category: 'indices', flag: '🇺🇸', bid: 18210.4, ask: 18211.5, rawSpread: 1.1, stdSpread: 2.0, leverage: '1:200', contractSize: '1 Index', hours: '24/5', status: 'open', decimals: 1, pipValue: 1 },
-    { symbol: 'SPX500', name: 'US 500 (S&P 500)', category: 'indices', flag: '🇺🇸', bid: 5124.8, ask: 5125.2, rawSpread: 0.4, stdSpread: 0.8, leverage: '1:200', contractSize: '1 Index', hours: '24/5', status: 'open', decimals: 1, pipValue: 1 },
-    { symbol: 'GER40', name: 'Germany 40 (DAX)', category: 'indices', flag: '🇩🇪', bid: 18412.0, ask: 18413.2, rawSpread: 1.2, stdSpread: 2.2, leverage: '1:200', contractSize: '1 Index', hours: 'Mon-Fri', status: 'open', decimals: 1, pipValue: 1.08 },
-    { symbol: 'UK100', name: 'UK 100 (FTSE)', category: 'indices', flag: '🇬🇧', bid: 8245.5, ask: 8246.8, rawSpread: 1.3, stdSpread: 2.4, leverage: '1:200', contractSize: '1 Index', hours: 'Mon-Fri', status: 'open', decimals: 1, pipValue: 1.25 },
+    { symbol: 'US30', name: 'Wall Street 30 (Dow)', category: 'indices', flag: '🇺🇸', assetClass: 'US Equity Index', contractSize: '$1 per Index Pt', minTrade: '0.10 Contracts', hours: '24 hrs / 5 days', leverage: '1:200' },
+    { symbol: 'NAS100', name: 'US Tech 100 (Nasdaq)', category: 'indices', flag: '🇺🇸', assetClass: 'US Tech Index', contractSize: '$1 per Index Pt', minTrade: '0.10 Contracts', hours: '24 hrs / 5 days', leverage: '1:200' },
+    { symbol: 'SPX500', name: 'US 500 (S&P 500)', category: 'indices', flag: '🇺🇸', assetClass: 'US Large Cap', contractSize: '$1 per Index Pt', minTrade: '0.10 Contracts', hours: '24 hrs / 5 days', leverage: '1:200' },
+    { symbol: 'GER40', name: 'Germany 40 (DAX)', category: 'indices', flag: '🇩🇪', assetClass: 'EU Equity Index', contractSize: '€1 per Index Pt', minTrade: '0.10 Contracts', hours: 'Mon-Fri (Eurex)', leverage: '1:200' },
+    { symbol: 'UK100', name: 'UK 100 (FTSE)', category: 'indices', flag: '🇬🇧', assetClass: 'UK Blue Chip', contractSize: '£1 per Index Pt', minTrade: '0.10 Contracts', hours: 'Mon-Fri (LSE)', leverage: '1:200' },
 
     // Commodities
-    { symbol: 'UKOIL', name: 'Brent Crude Oil', category: 'commodities', flag: '🛢️', bid: 73.21, ask: 73.24, rawSpread: 0.03, stdSpread: 0.06, leverage: '1:100', contractSize: '1,000 Barrels', hours: '23/5', status: 'open', decimals: 2, pipValue: 10 },
-    { symbol: 'USOIL', name: 'WTI Light Sweet Crude', category: 'commodities', flag: '🛢️', bid: 69.84, ask: 69.87, rawSpread: 0.03, stdSpread: 0.06, leverage: '1:100', contractSize: '1,000 Barrels', hours: '23/5', status: 'open', decimals: 2, pipValue: 10 },
-    { symbol: 'NGAS', name: 'Natural Gas', category: 'commodities', flag: '🔥', bid: 2.415, ask: 2.422, rawSpread: 0.007, stdSpread: 0.015, leverage: '1:50', contractSize: '10,000 MMBtu', hours: '23/5', status: 'open', decimals: 3, pipValue: 10 },
-    { symbol: 'COPPER', name: 'High Grade Copper', category: 'commodities', flag: '🧱', bid: 4.382, ask: 4.388, rawSpread: 0.006, stdSpread: 0.012, leverage: '1:50', contractSize: '25,000 lbs', hours: '23/5', status: 'open', decimals: 3, pipValue: 25 },
+    { symbol: 'UKOIL', name: 'Brent Crude Oil', category: 'commodities', flag: '🛢️', assetClass: 'Spot Energy', contractSize: '1,000 Barrels', minTrade: '0.01 Lots', hours: '23 hrs / 5 days', leverage: '1:100' },
+    { symbol: 'USOIL', name: 'WTI Light Sweet Crude', category: 'commodities', flag: '🛢️', assetClass: 'Spot Energy', contractSize: '1,000 Barrels', minTrade: '0.01 Lots', hours: '23 hrs / 5 days', leverage: '1:100' },
+    { symbol: 'NGAS', name: 'Natural Gas', category: 'commodities', flag: '🔥', assetClass: 'Spot Energy', contractSize: '10,000 MMBtu', minTrade: '0.01 Lots', hours: '23 hrs / 5 days', leverage: '1:50' },
+    { symbol: 'COPPER', name: 'High Grade Copper', category: 'commodities', flag: '🧱', assetClass: 'Industrial Metal', contractSize: '25,000 lbs', minTrade: '0.01 Lots', hours: '23 hrs / 5 days', leverage: '1:50' },
 
     // Shares
-    { symbol: 'NVDA', name: 'NVIDIA Corporation', category: 'shares', flag: '🟢', bid: 124.50, ask: 124.55, rawSpread: 0.05, stdSpread: 0.15, leverage: '1:20', contractSize: '1 Share', hours: '09:30-16:00 EST', status: 'open', decimals: 2, pipValue: 1 },
-    { symbol: 'AAPL', name: 'Apple Inc.', category: 'shares', flag: '🍎', bid: 187.32, ask: 187.36, rawSpread: 0.04, stdSpread: 0.12, leverage: '1:20', contractSize: '1 Share', hours: '09:30-16:00 EST', status: 'open', decimals: 2, pipValue: 1 },
-    { symbol: 'MSFT', name: 'Microsoft Corporation', category: 'shares', flag: '💻', bid: 442.15, ask: 442.24, rawSpread: 0.09, stdSpread: 0.25, leverage: '1:20', contractSize: '1 Share', hours: '09:30-16:00 EST', status: 'open', decimals: 2, pipValue: 1 },
-    { symbol: 'TSLA', name: 'Tesla Inc.', category: 'shares', flag: '⚡', bid: 218.40, ask: 218.52, rawSpread: 0.12, stdSpread: 0.35, leverage: '1:20', contractSize: '1 Share', hours: '09:30-16:00 EST', status: 'open', decimals: 2, pipValue: 1 },
+    { symbol: 'NVDA', name: 'NVIDIA Corporation', category: 'shares', flag: '🟢', assetClass: 'NASDAQ (Tech)', contractSize: '1 Share CFD', minTrade: '1.0 Share', hours: 'US Market (NY)', leverage: '1:20' },
+    { symbol: 'AAPL', name: 'Apple Inc.', category: 'shares', flag: '🍎', assetClass: 'NASDAQ (Tech)', contractSize: '1 Share CFD', minTrade: '1.0 Share', hours: 'US Market (NY)', leverage: '1:20' },
+    { symbol: 'MSFT', name: 'Microsoft Corporation', category: 'shares', flag: '💻', assetClass: 'NASDAQ (Tech)', contractSize: '1 Share CFD', minTrade: '1.0 Share', hours: 'US Market (NY)', leverage: '1:20' },
+    { symbol: 'TSLA', name: 'Tesla Inc.', category: 'shares', flag: '⚡', assetClass: 'NASDAQ (Auto/Tech)', contractSize: '1 Share CFD', minTrade: '1.0 Share', hours: 'US Market (NY)', leverage: '1:20' },
 
     // Cryptocurrencies
-    { symbol: 'BTC/USD', name: 'Bitcoin / US Dollar', category: 'crypto', flag: '₿', bid: 67421.5, ask: 67428.0, rawSpread: 6.5, stdSpread: 22.0, leverage: '1:50', contractSize: '1 Coin', hours: '24/7/365', status: 'open', decimals: 1, pipValue: 1 },
-    { symbol: 'ETH/USD', name: 'Ethereum / US Dollar', category: 'crypto', flag: 'Ξ', bid: 3584.2, ask: 3585.4, rawSpread: 1.2, stdSpread: 3.5, leverage: '1:50', contractSize: '1 Coin', hours: '24/7/365', status: 'open', decimals: 1, pipValue: 1 },
-    { symbol: 'SOL/USD', name: 'Solana / US Dollar', category: 'crypto', flag: '🟣', bid: 168.45, ask: 168.65, rawSpread: 0.20, stdSpread: 0.65, leverage: '1:33', contractSize: '1 Coin', hours: '24/7/365', status: 'open', decimals: 2, pipValue: 1 },
-    { symbol: 'XRP/USD', name: 'Ripple / US Dollar', category: 'crypto', flag: '✕', bid: 0.5420, ask: 0.5424, rawSpread: 0.0004, stdSpread: 0.0012, leverage: '1:20', contractSize: '1 Coin', hours: '24/7/365', status: 'open', decimals: 4, pipValue: 1 }
+    { symbol: 'BTC/USD', name: 'Bitcoin / US Dollar', category: 'crypto', flag: '₿', assetClass: 'Bitcoin Layer 1', contractSize: '1 Bitcoin', minTrade: '0.01 Coins', hours: '24/7/365 Non-Stop', leverage: '1:50' },
+    { symbol: 'ETH/USD', name: 'Ethereum / US Dollar', category: 'crypto', flag: 'Ξ', assetClass: 'Ethereum Smart Contracts', contractSize: '1 Ether', minTrade: '0.01 Coins', hours: '24/7/365 Non-Stop', leverage: '1:50' },
+    { symbol: 'SOL/USD', name: 'Solana / US Dollar', category: 'crypto', flag: '🟣', assetClass: 'Solana High-Speed L1', contractSize: '1 Solana', minTrade: '0.10 Coins', hours: '24/7/365 Non-Stop', leverage: '1:33' },
+    { symbol: 'XRP/USD', name: 'Ripple / US Dollar', category: 'crypto', flag: '✕', assetClass: 'XRP Ledger L1', contractSize: '100 XRP', minTrade: '1.0 Lots', hours: '24/7/365 Non-Stop', leverage: '1:20' }
   ];
 
   // 2. LIVE SPECS TERMINAL
@@ -62,12 +62,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const matchCat = (activeCategory === 'all' || item.category === activeCategory);
       const matchSearch = item.symbol.toLowerCase().includes(searchQuery) ||
                           item.name.toLowerCase().includes(searchQuery) ||
-                          item.category.toLowerCase().includes(searchQuery);
+                          item.category.toLowerCase().includes(searchQuery) ||
+                          item.assetClass.toLowerCase().includes(searchQuery);
       return matchCat && matchSearch;
     });
 
     if (filtered.length === 0) {
-      tableBody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 36px; color: #94A3B8;">No instruments matching "${searchQuery}".</td></tr>`;
+      tableBody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 36px; color: #94A3B8;">No instruments matching "${searchQuery}".</td></tr>`;
       return;
     }
 
@@ -82,26 +83,11 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           </div>
         </td>
-        <td class="cell-bid" style="font-family: var(--font-mono); font-weight: 700; color: #00C087;">
-          ${item.bid.toLocaleString('en-US', { minimumFractionDigits: item.decimals })}
-        </td>
-        <td class="cell-ask" style="font-family: var(--font-mono); font-weight: 700; color: #CBD5E1;">
-          ${item.ask.toLocaleString('en-US', { minimumFractionDigits: item.decimals })}
-        </td>
-        <td>
-          <span class="spread-badge-raw">${item.rawSpread.toFixed(item.decimals > 2 ? 2 : 1)}</span>
-        </td>
-        <td>
-          <span class="spread-badge-std">${item.stdSpread.toFixed(item.decimals > 2 ? 2 : 1)}</span>
-        </td>
-        <td style="font-family: var(--font-mono); font-size: 0.85rem; color: #CBD5E1;">
-          ${item.leverage}
-        </td>
-        <td>
-          <span class="status-indicator-live ${item.status}">
-            ${item.status === 'open' ? 'Live Open' : 'Closed'}
-          </span>
-        </td>
+        <td style="color: #94A3B8; font-size: 0.88rem;">${item.assetClass}</td>
+        <td style="color: #CBD5E1; font-size: 0.88rem;">${item.contractSize}</td>
+        <td style="color: #CBD5E1; font-size: 0.88rem;">${item.minTrade}</td>
+        <td style="color: #94A3B8; font-size: 0.85rem;">${item.hours}</td>
+        <td><span class="spec-spread-mono">${item.leverage}</span></td>
         <td>
           <button class="btn btn-gold btn-sm" onclick="document.getElementById('accountModal').classList.add('active');">
             Trade &rarr;

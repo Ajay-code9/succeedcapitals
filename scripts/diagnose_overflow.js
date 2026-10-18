@@ -63,17 +63,23 @@ async function run() {
     'about:blank'
   ]);
 
-  await sleep(1500);
-
   let version;
-  try {
-    version = await fetchJson(`http://127.0.0.1:${PORT}/json/version`);
-    console.log('Connected to Chrome version:', version['Browser']);
-  } catch (e) {
-    console.error('Failed to connect to Chrome:', e.message);
+  for (let attempt = 0; attempt < 10; attempt++) {
+    await sleep(500);
+    try {
+      version = await fetchJson(`http://127.0.0.1:${PORT}/json/version`);
+      if (version) break;
+    } catch (e) {
+      // wait and retry
+    }
+  }
+
+  if (!version) {
+    console.error('Failed to connect to Chrome after retries.');
     chromeProc.kill();
     return;
   }
+  console.log('Connected to Chrome version:', version['Browser']);
 
   const targets = await fetchJson(`http://127.0.0.1:${PORT}/json`);
   const pageTarget = targets.find(t => t.type === 'page') || targets[0];

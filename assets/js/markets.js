@@ -75,13 +75,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 3. INSTRUMENTS SPECS TABLE (Overview Section)
   const instruments = [
-    { symbol: 'EUR/USD', market: 'Forex', category: 'forex', flag: '🇪🇺', bid: 1.0794, ask: 1.0795, spread: 0.1, hours: '24/5', isUp: true, decimals: 4 },
-    { symbol: 'GBP/USD', market: 'Forex', category: 'forex', flag: '🇬🇧', bid: 1.2541, ask: 1.2543, spread: 0.2, hours: '24/5', isUp: false, decimals: 4 },
-    { symbol: 'XAU/USD', market: 'Metals', category: 'metals', flag: '🪙', bid: 2366.82, ask: 2366.94, spread: 0.12, hours: '23/5', isUp: true, decimals: 2 },
-    { symbol: 'US30', market: 'Indices', category: 'indices', flag: '🇺🇸', bid: 38452.6, ask: 38454.2, spread: 1.6, hours: '24/5', isUp: true, decimals: 1 },
-    { symbol: 'UKOIL', market: 'Commodities', category: 'commodities', flag: '🛢️', bid: 73.21, ask: 73.24, spread: 0.03, hours: '23/5', isUp: false, decimals: 2 },
-    { symbol: 'NVDA', market: 'Shares', category: 'shares', flag: '🟢', bid: 124.50, ask: 124.55, spread: 0.05, hours: 'US Hours', isUp: true, decimals: 2 },
-    { symbol: 'BTC/USD', market: 'Cryptocurrencies', category: 'crypto', flag: '₿', bid: 67421.5, ask: 67428.0, spread: 6.5, hours: '24/7/365', isUp: true, decimals: 1 }
+    { symbol: 'EUR/USD', market: 'Forex', category: 'forex', flag: '🇪🇺', contract: '100,000 EUR', minLot: '0.01 Micro', hours: '24 Hours / 5 Days', leverage: '1:400' },
+    { symbol: 'GBP/USD', market: 'Forex', category: 'forex', flag: '🇬🇧', contract: '100,000 GBP', minLot: '0.01 Micro', hours: '24 Hours / 5 Days', leverage: '1:400' },
+    { symbol: 'XAU/USD', market: 'Metals', category: 'metals', flag: '🪙', contract: '100 Troy Oz', minLot: '0.01 Lots', hours: '23 Hours / 5 Days', leverage: '1:200' },
+    { symbol: 'US30', market: 'Indices', category: 'indices', flag: '🇺🇸', contract: '1 Index Unit', minLot: '0.10 Contracts', hours: '24 Hours / 5 Days', leverage: '1:200' },
+    { symbol: 'UKOIL', market: 'Commodities', category: 'commodities', flag: '🛢️', contract: '1,000 Barrels', minLot: '0.01 Lots', hours: '23 Hours / 5 Days', leverage: '1:100' },
+    { symbol: 'NVDA', market: 'Shares', category: 'shares', flag: '🟢', contract: '1 Share CFD', minLot: '1.0 Share', hours: 'US Market (NY)', leverage: '1:20' },
+    { symbol: 'BTC/USD', market: 'Cryptocurrencies', category: 'crypto', flag: '₿', contract: '1 Bitcoin', minLot: '0.01 Coins', hours: '24/7/365 Non-Stop', leverage: '1:50' }
   ];
 
   const tableBody = document.getElementById('specsTableBody');
@@ -114,10 +114,10 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </td>
         <td>${item.market}</td>
-        <td class="${item.isUp ? 'spec-price-green' : 'spec-price-red'} cell-bid">${item.bid.toLocaleString('en-US', { minimumFractionDigits: item.decimals })}</td>
-        <td class="${item.isUp ? 'spec-price-green' : 'spec-price-red'} cell-ask">${item.ask.toLocaleString('en-US', { minimumFractionDigits: item.decimals })}</td>
-        <td class="spec-spread-mono">${item.spread.toFixed(item.decimals > 2 ? 2 : 1)}</td>
+        <td>${item.contract}</td>
+        <td>${item.minLot}</td>
         <td>${item.hours}</td>
+        <td style="font-weight: 600; color: var(--gold-primary);">${item.leverage}</td>
         <td>
           <button class="btn btn-gold btn-sm" onclick="document.getElementById('accountModal').classList.add('active');">
             Trade &rarr;

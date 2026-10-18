@@ -55,7 +55,7 @@
             <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </div>
           <div class="dropdown-menu">
-            <a href="account-types.html" class="dropdown-link">Account Types (Standard, Pro, VIP)</a>
+            <a href="account-types.html" class="dropdown-link">Account Types (Standard, Raw+, Elite)</a>
             <a href="compare-accounts.html" class="dropdown-link active" style="color: var(--gold-primary);">Compare Accounts</a>
             <a href="how-to-open.html" class="dropdown-link">How to Open Account</a>
           </div>
@@ -152,7 +152,7 @@
           <div class="market-prop-card">
             <div class="prop-card-header">
               <span class="prop-icon-check">✓</span>
-              <span class="prop-card-title">Flexible 1:500 Leverage</span>
+              <span class="prop-card-title">Flexible 1:400 Leverage</span>
             </div>
             <p class="prop-card-desc">Trade with dynamic margin control and complete negative balance protection.</p>
           </div>
@@ -192,20 +192,20 @@
           <div class="cost-calc-cards">
             <div class="cost-tier-card cost-card-standard">
               <div class="cost-tier-name">Standard</div>
-              <div id="cost-std-val" class="cost-tier-price">$120</div>
-              <div class="cost-tier-sub">$12.00 / lot all-in</div>
+              <div id="cost-std-val" class="cost-tier-price">$180</div>
+              <div class="cost-tier-sub">$18.00 / lot all-in</div>
             </div>
 
             <div class="cost-tier-card cost-card-pro">
-              <div class="cost-tier-name">Pro ECN</div>
-              <div id="cost-pro-val" class="cost-tier-price">$80</div>
-              <div class="cost-tier-sub">$8.00 / lot total</div>
+              <div class="cost-tier-name">Raw+</div>
+              <div id="cost-pro-val" class="cost-tier-price">$120</div>
+              <div class="cost-tier-sub">$12.00 / lot total</div>
             </div>
 
             <div class="cost-tier-card cost-card-vip">
-              <div class="cost-tier-name">VIP Inst.</div>
-              <div id="cost-vip-val" class="cost-tier-price">$45</div>
-              <div class="cost-tier-sub">$4.50 / lot total</div>
+              <div class="cost-tier-name">Elite</div>
+              <div id="cost-vip-val" class="cost-tier-price">$130</div>
+              <div class="cost-tier-sub">$13.00 / lot total</div>
             </div>
           </div>
         </div>
@@ -213,9 +213,9 @@
         <div class="quiz-result-banner cost-calc-result-banner">
           <div class="result-text-block">
             <span class="result-badge">YOUR SAVINGS</span>
-            <span class="result-explanation">By choosing <strong>Pro ECN</strong>, you save approximately <strong id="cost-savings-val">$40</strong> every month compared to standard retail spread accounts.</span>
+            <span class="result-explanation">By choosing <strong>Raw+ (Most Popular)</strong>, you save approximately <strong id="cost-savings-val">$60</strong> every month compared to standard retail spread accounts.</span>
           </div>
-          <a href="#" class="btn btn-gold btn-sm" data-open-modal="account">Open Pro ECN Account &rarr;</a>
+          <a href="#" class="btn btn-gold btn-sm" data-open-modal="account">Open Raw+ Account &rarr;</a>
         </div>
       </div>
     </div>
@@ -259,8 +259,8 @@
             <tr>
               <th style="width: 34%;">Feature / Parameter</th>
               <th style="width: 22%;">Standard</th>
-              <th class="th-pro" style="width: 22%;">Pro ECN (Raw)</th>
-              <th style="width: 22%;">VIP Institutional</th>
+              <th class="th-pro" style="width: 22%;">Raw+ (Most Popular)</th>
+              <th style="width: 22%;">Elite</th>
             </tr>
           </thead>
           <tbody>
@@ -270,15 +270,21 @@
             </tr>
             <tr data-category="general">
               <td>Minimum Initial Deposit</td>
-              <td>$100</td>
-              <td class="td-pro">$1,000</td>
-              <td>$10,000</td>
+              <td>$25</td>
+              <td class="td-pro">$100</td>
+              <td>$500</td>
+            </tr>
+            <tr data-category="general">
+              <td>Maximum Leverage</td>
+              <td>Up to 1:400</td>
+              <td class="td-pro">Up to 1:200</td>
+              <td>Up to 1:100</td>
             </tr>
             <tr data-category="general">
               <td>Supported Base Currencies</td>
               <td>USD, EUR, GBP, USDT</td>
-              <td class="td-pro">USD, EUR, GBP, USDT, JPY</td>
-              <td>Any Major Currency + USDT</td>
+              <td class="td-pro">USD, EUR, GBP, USDT</td>
+              <td>USD, EUR, GBP, USDT</td>
             </tr>
             <tr data-category="general">
               <td>Free $50,000 Demo Account</td>
@@ -300,9 +306,15 @@
             </tr>
             <tr data-category="general">
               <td>Maximum Single Order Volume</td>
-              <td>50 Lots</td>
+              <td>100 Lots</td>
               <td class="td-pro">100 Lots</td>
-              <td>500 Lots (Iceberg support)</td>
+              <td>100 Lots</td>
+            </tr>
+            <tr data-category="general">
+              <td>Max Open Positions</td>
+              <td>100 Positions</td>
+              <td class="td-pro">100 Positions</td>
+              <td>100 Positions</td>
             </tr>
 
             <!-- Category 2: Pricing & Spreads -->
@@ -311,15 +323,15 @@
             </tr>
             <tr data-category="pricing">
               <td>Typical EUR/USD Spread</td>
-              <td>1.0 - 1.2 Pips</td>
-              <td class="td-pro"><span class="table-badge-gold">0.0 - 0.1 Pips</span></td>
-              <td><span class="table-badge-gold">0.0 Pips Raw</span></td>
+              <td>1.8 Pips</td>
+              <td class="td-pro"><span class="table-badge-gold">1.2 Pips</span></td>
+              <td><span class="table-badge-gold">0.3 Pips Raw</span></td>
             </tr>
             <tr data-category="pricing">
               <td>Typical Gold (XAU/USD) Spread</td>
-              <td>2.0 - 2.5 Pips</td>
-              <td class="td-pro"><span class="table-badge-gold">0.8 - 1.2 Pips</span></td>
-              <td><span class="table-badge-gold">0.5 Pips Raw</span></td>
+              <td>2.5 Pips</td>
+              <td class="td-pro"><span class="table-badge-gold">1.5 Pips</span></td>
+              <td><span class="table-badge-gold">0.6 Pips Raw</span></td>
             </tr>
             <tr data-category="pricing">
               <td>Typical US30 Index Spread</td>
@@ -330,8 +342,8 @@
             <tr data-category="pricing">
               <td>Commission per 1.0 Lot (Round Turn)</td>
               <td>$0.00 (Zero Commission)</td>
-              <td class="td-pro">$7.00 ($3.50 per side)</td>
-              <td>From $3.00 (Up to 40% rebate)</td>
+              <td class="td-pro">$0.00 (Zero Commission)</td>
+              <td>$10.00 USD / Lot</td>
             </tr>
             <tr data-category="pricing">
               <td>Deposit &amp; Withdrawal Fees</td>
@@ -354,13 +366,13 @@
               <td>Execution Architecture</td>
               <td>STP Market Execution</td>
               <td class="td-pro">Pure ECN / No Dealing Desk</td>
-              <td>Ultra-Low Latency FIX 4.4 DMA</td>
+              <td>Direct LD4 Cross-Connect</td>
             </tr>
             <tr data-category="execution">
               <td>Equinix Data Center Cross-Connect</td>
-              <td>NY4 / LD4 Shared</td>
-              <td class="td-pro">Equinix NY4 Priority Queue</td>
-              <td>Equinix NY4 Sub-2ms Dedicated</td>
+              <td>LD4 Shared</td>
+              <td class="td-pro">Equinix LD4 Priority Queue</td>
+              <td>Equinix LD4 Sub-2ms Dedicated</td>
             </tr>
             <tr data-category="execution">
               <td>Average Execution Latency</td>
@@ -457,7 +469,7 @@
               <td><span class="table-check">&#10003;</span> Included</td>
             </tr>
             <tr data-category="tech">
-              <td>Dedicated Equinix NY4 VPS</td>
+              <td>Dedicated Equinix LD4 VPS</td>
               <td>Discount Voucher</td>
               <td class="td-pro">50% Off VPS</td>
               <td><span class="table-check">&#10003;</span> 100% Free Dedicated VPS</td>
@@ -487,8 +499,8 @@
             </tr>
             <tr data-category="perks">
               <td>Instant Crypto/Wire Withdrawal Priority</td>
-              <td>Standard (< 24h)</td>
-              <td class="td-pro">Priority Queue (< 2h)</td>
+              <td>Standard (&lt; 24h)</td>
+              <td class="td-pro">Priority Queue (&lt; 2h)</td>
               <td><span class="table-check">&#10003;</span> Immediate &amp; No Limits</td>
             </tr>
           </tbody>
@@ -516,7 +528,7 @@
       <div class="faq-accordion-wrap">
         <div class="faq-item active">
           <div class="faq-question">
-            <h4>Can I switch between Standard, Pro ECN, and VIP accounts anytime?</h4>
+            <h4>Can I switch between Standard, Raw+, and Elite accounts anytime?</h4>
             <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </div>
           <div class="faq-answer">
@@ -526,31 +538,31 @@
 
         <div class="faq-item">
           <div class="faq-question">
-            <h4>Why is Pro ECN cheaper overall than Standard despite having commissions?</h4>
+            <h4>Why is Raw+ our most popular account tier?</h4>
             <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </div>
           <div class="faq-answer">
-            <p>Standard accounts bundle the broker markup into the spread (starting at 1.0 pip = $10/lot on EUR/USD). Pro ECN passes raw interbank liquidity directly from Tier-1 banks (0.0 to 0.1 pips = ~$1) plus a fixed $3.50 commission per lot, saving up to $5.50 per lot traded.</p>
+            <p>Raw+ combines tight interbank spreads starting from 1.2 pips with zero commission, flexible 1:200 leverage, and sub-12ms LD4 execution from just $100. It delivers maximum cost efficiency without the need to calculate lot commissions.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <div class="faq-question">
-            <h4>Are execution speeds and servers identical across all three account tiers?</h4>
+            <h4>Are execution speeds and infrastructure identical across accounts?</h4>
             <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </div>
           <div class="faq-answer">
-            <p>All SPIKE accounts route through our Equinix NY4 cross-connected trade matching engine with sub-12ms average latency. Pro ECN and VIP tiers receive high-priority queue processing and direct FIX 4.4 bridge connectivity for zero requotes.</p>
+            <p>All SPIKE accounts route through our Equinix LD4 London cross-connected trade matching engine. Raw+ and Elite tiers receive high-priority queue processing and direct bridge connectivity for guaranteed zero requotes.</p>
           </div>
         </div>
 
         <div class="faq-item">
           <div class="faq-question">
-            <h4>Can I test Pro ECN spreads on a risk-free demo account?</h4>
+            <h4>Can I test spreads on a risk-free demo account?</h4>
             <svg class="faq-icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </div>
           <div class="faq-answer">
-            <p>Absolutely. You can open a free $50,000 Demo Account that replicates live Pro ECN raw spreads, institutional liquidity depth (Level II DOM), and sub-12ms fill rates across MT5 Desktop, WebTrader, and Mobile apps.</p>
+            <p>Absolutely. You can open a free $50,000 Demo Account that replicates live market spreads, institutional liquidity depth (Level II DOM), and fast fill rates across MT5 Desktop, WebTrader, and Mobile apps.</p>
           </div>
         </div>
       </div>
@@ -594,6 +606,15 @@
       <div class="footer-top">
         <div class="footer-brand">
           <img src="public/homepage-images/logo2.png" alt="SPIKE" height="30">
+          <p style="font-size: 0.78rem; line-height: 1.5; color: #94A3B8; margin-top: 4px;">
+            Institutional-grade multi-asset trading technology with raw spreads and ultra-low latency execution.
+          </p>
+          <div class="footer-contact-info" style="font-size: 0.75rem; line-height: 1.6; color: #64748B;">
+            <div><strong style="color: #CBD5E1;">Dubai Office:</strong> Level 12, Financial Tower, Business Bay, Dubai, UAE</div>
+            <div><strong style="color: #CBD5E1;">London Office:</strong> Suite 405, Innovation Financial Center, Downtown Plaza, London, UK</div>
+            <div style="margin-top: 4px;"><strong style="color: #CBD5E1;">Phone:</strong> <a href="tel:+447868811937" style="color: var(--gold-primary);">+44 7868 811937</a></div>
+            <div><strong style="color: #CBD5E1;">Email:</strong> <a href="mailto:support@spikebroker.com" style="color: var(--gold-primary);">support@spikebroker.com</a></div>
+          </div>
           <div class="footer-socials">
             <a href="#" class="social-icon-btn" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
             <a href="#" class="social-icon-btn" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
@@ -646,13 +667,23 @@
         </div>
       </div>
 
-      <div class="footer-bottom">
-        <p>&copy; 2026 SPIKE Financial Services Limited. All rights reserved.</p>
-        <div class="footer-bottom-links">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms &amp; Conditions</a>
-          <a href="#">Risk Disclosure</a>
-          <a href="#">Regulatory Licenses</a>
+      <div class="footer-bottom" style="flex-direction: column; align-items: flex-start; gap: 14px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 12px;">
+          <div>&copy; 2026 SPIKE (Spike Limited). All rights reserved.</div>
+          <div class="footer-legal-links">
+            <a href="#">Privacy Policy</a>
+            <span>|</span>
+            <a href="#">Terms &amp; Conditions</a>
+            <span>|</span>
+            <a href="#">Risk Disclosure</a>
+            <span>|</span>
+            <a href="#">AML &amp; KYC Policy</a>
+          </div>
+        </div>
+        <div class="footer-disclaimer" style="line-height: 1.6; font-size: 0.72rem; color: #64748B;">
+          <strong>Risk Warning:</strong> Trading leveraged financial instruments such as Forex, CFDs, and Commodities carries a high level of risk to your capital and may not be suitable for all investors. The high degree of leverage can work against you as well as for you. Before deciding to trade, you should carefully consider your investment objectives, level of experience, and risk appetite. You could sustain a loss of some or all of your deposited funds.
+          <br><br>
+          <strong>Regulatory &amp; Regional Restrictions:</strong> Spike is the trading name of Spike Limited, licensed under Investment and Legal Services LTD, Level 12, Financial Tower, Business Bay, Dubai, UAE (Reg. No. 2025-00585). Spike Limited strictly does not provide services to residents of the United States, Cuba, Iraq, Myanmar, North Korea, Sudan, and jurisdictions restricted by applicable domestic laws.
         </div>
       </div>
     </div>
@@ -684,9 +715,9 @@
         <div class="form-group">
           <label class="form-label">Account Type</label>
           <select class="form-input">
-            <option>Standard Account (From $100)</option>
-            <option selected>Pro ECN Account (From $1,000)</option>
-            <option>VIP Institutional (From $10,000)</option>
+            <option>Standard Account (From $25)</option>
+            <option selected>Raw+ Account (From $100) - Most Popular</option>
+            <option>Elite Account (From $500)</option>
             <option>Islamic Swap-Free Account</option>
           </select>
         </div>
@@ -727,6 +758,7 @@
 
   <script src="assets/js/toast.js"></script>
   <script src="assets/js/ticker.js"></script>
+  <script src="assets/js/symbol-icons.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/accounts.js"></script>
 </body>

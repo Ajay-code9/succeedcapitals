@@ -1,0 +1,130 @@
+/* ==========================================================================
+   SPIKE BROKERAGE - SYMBOL & ASSET ICONS SYSTEM
+   Retina vector SVGs for all Forex Pairs, Indices, Metals, Commodities,
+   Shares, and Cryptocurrencies.
+   ========================================================================== */
+
+.spike-sym-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+/* Single Asset Circular Icon (Metals, Commodities, Indices, Shares, Crypto) */
+.spike-sym-single {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.spike-sym-single svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Dual Overlapping Flags for Forex Pairs (e.g. EUR/USD, GBP/USD, USD/JPY) */
+.spike-sym-dual {
+  position: relative;
+  width: 36px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.spike-dual-base {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  border: 1.5px solid #0B0E14;
+}
+
+.spike-dual-quote {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  border: 1.5px solid #0B0E14;
+  opacity: 0.95;
+}
+
+.spike-dual-base svg,
+.spike-dual-quote svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hover micro-interaction */
+tr:hover .spike-sym-single,
+.spec-symbol-col:hover .spike-sym-single {
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 8px rgba(229, 184, 105, 0.3);
+}
+
+tr:hover .spike-dual-base,
+.spec-symbol-col:hover .spike-dual-base {
+  transform: translateX(-1px);
+}
+
+tr:hover .spike-dual-quote,
+.spec-symbol-col:hover .spike-dual-quote {
+  transform: translateX(1px);
+}
+
+/* Override existing spec-flag-icon to allow full SVG sizing without gray circle backgrounds */
+.spec-flag-icon {
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: inherit !important;
+  flex-shrink: 0 !important;
+  margin-right: 2px !important;
+}
+
+.spec-symbol-col {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.spec-symbol-col strong {
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  color: #FFFFFF;
+}
+
+/* Generic Fallback */
+.spike-sym-generic {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #1E293B;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #CBD5E1;
+  font-size: 0.68rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+}

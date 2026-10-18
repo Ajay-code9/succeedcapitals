@@ -6,10 +6,25 @@ console.log('=== SPIKE BROKERAGE WEBSITE VERIFICATION ===');
 
 const pages = [
   'index.html',
-  'platforms.html',
+  'account-types.html',
   'accounts.html',
+  'commodities.html',
+  'compare-accounts.html',
+  'crypto.html',
+  'education.html',
+  'forex.html',
+  'how-to-open.html',
+  'indices.html',
+  'market-analysis.html',
   'markets.html',
-  'education.html'
+  'metals.html',
+  'platforms.html',
+  'shares.html',
+  'spike-in-numbers.html',
+  'spreads.html',
+  'trading-glossary.html',
+  'video-tutorials.html',
+  'why-choose-spike.html'
 ];
 
 let totalErrors = 0;

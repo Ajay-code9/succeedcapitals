@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <tr data-symbol="${item.symbol}">
         <td>
           <div class="spec-symbol-col">
-            <span class="spec-flag-icon">${item.flag}</span>
+            ${typeof SymbolIcons !== 'undefined' ? SymbolIcons.get(item.symbol) : `<span class="spec-flag-icon">${item.flag}</span>`}
             <strong style="color: #FFFFFF;">${item.symbol}</strong>
           </div>
         </td>

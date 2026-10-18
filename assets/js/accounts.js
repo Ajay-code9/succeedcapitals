@@ -19,47 +19,47 @@ document.addEventListener('DOMContentLoaded', () => {
     standard: {
       title: 'STANDARD ACCOUNT',
       sub: 'For discretionary & swing traders seeking simple all-in spreads',
-      dep: '$100',
-      spread: '1.0 Pip',
+      dep: '$25',
+      spread: '1.8 Pips',
       comm: '$0.00 / Lot',
       speed: '< 25ms STP',
-      lev: '1:500',
+      lev: '1:400',
       features: [
-        'Zero commission across 500+ instruments',
+        'Zero commission across 1,000+ instruments',
         'Micro-lot trading starting at 0.01 lots',
         'Negative Balance Protection guaranteed'
       ],
       cta: 'Open Standard Account →'
     },
     pro: {
-      title: 'PRO ECN (RAW)',
-      sub: 'Engineered for fast scalping, day trading & EA algorithms',
-      dep: '$1,000',
-      spread: '0.0 Pips',
-      comm: '$3.50 / Lot',
-      speed: '< 12ms NY4',
-      lev: '1:500',
+      title: 'RAW+ ACCOUNT (MOST POPULAR)',
+      sub: 'Engineered for fast scalping, day trading & zero-commission execution',
+      dep: '$100',
+      spread: '1.2 Pips',
+      comm: '$0.00 / Lot',
+      speed: '< 12ms LD4',
+      lev: '1:200',
       features: [
-        'Raw interbank spreads from 0.0 pips',
+        'Spreads starting from 1.2 pips with zero commission',
         'Level II Depth of Market (DOM) volume ladder',
         'Priority server queue with zero requotes'
       ],
-      cta: 'Open Pro ECN Account →'
+      cta: 'Open Raw+ Account →'
     },
     vip: {
-      title: 'VIP INSTITUTIONAL',
-      sub: 'Bespoke liquidity for quant funds, prop desks & family offices',
-      dep: '$10,000',
-      spread: '0.0 Pips',
-      comm: 'From $1.50',
-      speed: '< 2ms NY4',
-      lev: '1:500',
+      title: 'ELITE ACCOUNT',
+      sub: 'Institutional grade execution with raw interbank spreads',
+      dep: '$500',
+      spread: '0.3 Pips',
+      comm: '$10.00 / Lot',
+      speed: '< 2ms LD4',
+      lev: '1:100',
       features: [
-        'Tiered volume rebates up to 40% cashback',
-        'Direct FIX 4.4 protocol & Quant Python APIs',
-        'Free dedicated Equinix NY4 Cross-Connect VPS'
+        'True raw interbank spreads starting from 0.3 pips',
+        'Transparent institutional $10 USD / Lot commission',
+        'Priority trade routing & dedicated support'
       ],
-      cta: 'Open VIP Account →'
+      cta: 'Open Elite Account →'
     }
   };
 
@@ -97,10 +97,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const depositVip = document.getElementById('deposit-val-vip');
 
   const currencyRates = {
-    USD: { symbol: '$', std: '100', pro: '1,000', vip: '10,000' },
-    EUR: { symbol: '€', std: '100', pro: '1,000', vip: '10,000' },
-    GBP: { symbol: '£', std: '100', pro: '1,000', vip: '10,000' },
-    USDT: { symbol: '₮', std: '100', pro: '1,000', vip: '10,000' }
+    USD: { symbol: '$', std: '25', pro: '100', vip: '500' },
+    EUR: { symbol: '€', std: '25', pro: '100', vip: '500' },
+    GBP: { symbol: '£', std: '25', pro: '100', vip: '500' },
+    USDT: { symbol: '₮', std: '25', pro: '100', vip: '500' }
   };
 
   currencyBtns.forEach(btn => {
@@ -142,19 +142,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const deposit = depositSelect.value;
 
     if (deposit === 'vip' || style === 'algo_quant') {
-      resultBadge.textContent = 'RECOMMENDED: VIP INSTITUTIONAL';
+      resultBadge.textContent = 'RECOMMENDED: ELITE ACCOUNT';
       resultBadge.style.background = 'linear-gradient(135deg, #FDE68A 0%, #E5B869 100%)';
-      resultDesc.textContent = 'You qualify for our VIP Institutional tier with 0.0 pip raw spreads, customized volume rebates, dedicated FIX 4.4 API, and private quant specialist.';
-      if (resultCta) resultCta.textContent = 'Open VIP Account →';
+      resultDesc.textContent = 'You qualify for our Elite tier with 0.3 pip raw spreads, fixed $10 USD/Lot commission, direct LD4 cross-connect, and dedicated institutional assistance.';
+      if (resultCta) resultCta.textContent = 'Open Elite Account →';
     } else if (deposit === 'pro' || style === 'scalp' || style === 'daytrade') {
-      resultBadge.textContent = 'RECOMMENDED: PRO ECN (RAW)';
+      resultBadge.textContent = 'RECOMMENDED: RAW+ ACCOUNT (MOST POPULAR)';
       resultBadge.style.background = 'linear-gradient(135deg, #FDE68A 0%, #E5B869 100%)';
-      resultDesc.textContent = 'Ideal match! Pro ECN delivers true raw interbank spreads from 0.0 pips with sub-12ms NY4 execution and full Level II DOM orderbook depth.';
-      if (resultCta) resultCta.textContent = 'Open Pro ECN Account →';
+      resultDesc.textContent = 'Ideal match! Raw+ delivers competitive spreads from 1.2 pips with zero commission, sub-12ms LD4 execution, and full Level II DOM depth.';
+      if (resultCta) resultCta.textContent = 'Open Raw+ Account →';
     } else {
       resultBadge.textContent = 'RECOMMENDED: STANDARD ACCOUNT';
       resultBadge.style.background = '#38BDF8';
-      resultDesc.textContent = 'Standard Account is ideal for swing & discretionary trading with $0 commission, micro-lot flexibility, and simple all-in spreads.';
+      resultDesc.textContent = 'Standard Account is ideal for swing & discretionary trading with $25 minimum deposit, $0 commission, micro-lot flexibility, and 1:400 leverage.';
       if (resultCta) resultCta.textContent = 'Open Standard Account →';
     }
   }
@@ -215,12 +215,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const lots = parseFloat(calcLotsInput.value) || 10;
     if (calcLotsVal) calcLotsVal.textContent = lots;
 
-    // Standard: 1.2 pip avg = $12/lot spread, $0 commission = $12/lot
-    const stdCost = Math.round(lots * 12);
-    // Pro: 0.1 pip avg = $1/lot spread + $7 commission = $8/lot
-    const proCost = Math.round(lots * 8);
-    // VIP: 0.05 pip avg = $0.50/lot spread + $4 commission = $4.50/lot
-    const vipCost = Math.round(lots * 4.5);
+    // Standard: 1.8 pip avg = $18/lot spread, $0 commission = $18/lot
+    const stdCost = Math.round(lots * 18);
+    // Raw+: 1.2 pip avg = $12/lot spread, $0 commission = $12/lot
+    const proCost = Math.round(lots * 12);
+    // Elite: 0.3 pip avg = $3/lot spread + $10 commission = $13/lot
+    const vipCost = Math.round(lots * 13);
 
     const savings = stdCost - proCost;
 

@@ -46,6 +46,11 @@
     const profitEl = document.getElementById('calc-res-profit');
     const notionalEl = document.getElementById('calc-res-notional');
     const lotBadgeEl = document.getElementById('calc-lot-badge');
+    const pairBadgeEl = document.getElementById('calc-pair-badge');
+    if (pairBadgeEl) {
+      const icon = typeof SymbolIcons !== 'undefined' ? SymbolIcons.get(currentPair) : '';
+      pairBadgeEl.innerHTML = (icon ? '<span style="display:inline-flex; vertical-align:middle; margin-right:6px;">' + icon + '</span>' : '') + (INSTRUMENTS[currentPair] ? INSTRUMENTS[currentPair].name.split(' ')[0] : currentPair);
+    }
 
     if (lotBadgeEl) lotBadgeEl.textContent = `${currentLots.toFixed(2)} Lots`;
     if (marginEl) marginEl.textContent = `$${margin.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

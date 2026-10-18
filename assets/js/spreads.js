@@ -74,8 +74,8 @@ document.addEventListener('DOMContentLoaded', () => {
     tableBody.innerHTML = filtered.map(item => `
       <tr data-symbol="${item.symbol}">
         <td>
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <span style="font-size: 1.2rem;">${item.flag}</span>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            ${typeof SymbolIcons !== 'undefined' ? SymbolIcons.get(item.symbol) : `<span style="font-size: 1.2rem;">${item.flag}</span>`}
             <div>
               <strong style="color: #FFFFFF; font-size: 0.92rem; display: block;">${item.symbol}</strong>
               <span style="font-size: 0.74rem; color: #64748B;">${item.name}</span>

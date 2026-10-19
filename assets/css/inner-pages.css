@@ -75,3 +75,46 @@ body.premium-account .header:not(.scrolled),body.premium-account .header.scrolle
 .premium-account .crypto-page .ac-hero .ac-breadcrumb{margin-bottom:24px}
 .premium-account .crypto-page .ac-hero .ac-hero-foot{margin-top:22px}
 }
+/* Searchable glossary: distinct cards, a single disclosure control, readable definitions. */
+#glossary{background:#efece4}
+#glossary .rh-split{grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:64px}
+#glossary .rh-split>div:first-child{position:sticky;top:112px;align-self:start}
+#glossary .rh-search-label{font-size:.86rem;font-weight:650;color:#4f5966;margin-top:30px;margin-bottom:12px}
+#glossary #resource-search{font:inherit;font-size:.96rem;line-height:1.5;background:#fffdf8;color:#18202b;border:1px solid #b8a27b70;border-radius:11px;padding:16px 18px;box-shadow:0 3px 12px #13213104}
+#glossary #resource-search:focus{outline:2px solid #b58943;outline-offset:3px}
+#glossary #resource-count{font-size:.8rem;color:#707986;margin-top:15px}
+#resource-glossary{display:grid;gap:12px;counter-reset:glossary-term}
+#resource-glossary details{counter-increment:glossary-term;border:1px solid #2633431c;border-radius:13px;background:#fffdf8;margin:0;padding:0;box-shadow:0 4px 14px #18263703;overflow:hidden}
+#resource-glossary details[hidden]{display:none}
+#resource-glossary summary{list-style:none;display:grid;grid-template-columns:32px minmax(0,1fr) 28px;align-items:center;gap:15px;padding:21px 22px;margin:0;font-size:1rem;font-weight:700;line-height:1.6;color:#17202a;cursor:pointer}
+#resource-glossary summary::-webkit-details-marker{display:none}
+#resource-glossary summary::marker{content:''}
+#resource-glossary summary::before{content:counter(glossary-term,decimal-leading-zero);display:grid;place-items:center;width:32px;height:32px;background:#ede4d2;color:#936c2e;font-size:.68rem;font-weight:750;border-radius:8px;letter-spacing:.03em}
+#resource-glossary summary>span{min-width:0;overflow-wrap:anywhere}
+#resource-glossary .res-glossary-summary-icon{display:block;width:28px;height:28px;padding:6px;background:#f1ede3;border-radius:50%;color:#8d6a31;transition:transform .18s}
+#resource-glossary summary::after{content:none!important}
+#resource-glossary summary:hover{background:#f8f3e9}
+#resource-glossary summary:focus-visible{outline:2px solid #b58943;outline-offset:-4px;border-radius:12px}
+#resource-glossary details[open]{border-color:#b7904c80;background:#fffcf5;box-shadow:0 6px 20px #96713009}
+#resource-glossary details[open] summary{color:#926a28}
+#resource-glossary details[open] .res-glossary-summary-icon{transform:rotate(180deg);background:#eaddbf}
+#resource-glossary .res-glossary-content{padding:0 24px 25px 69px;color:#536070;font-size:.96rem;line-height:1.9}
+@media(max-width:900px){#glossary .rh-split{grid-template-columns:minmax(0,1fr);gap:30px}#glossary .rh-split>div:first-child{position:static}#glossary #resource-search{max-width:580px}}
+@media(max-width:540px){#resource-glossary{gap:10px}#resource-glossary summary{grid-template-columns:27px minmax(0,1fr) 24px;gap:11px;padding:18px 15px;font-size:.94rem;line-height:1.65}#resource-glossary summary::before{width:27px;height:29px;font-size:.61rem}#resource-glossary .res-glossary-summary-icon{width:24px;height:24px;padding:5px}#resource-glossary .res-glossary-content{padding:0 18px 22px;font-size:.94rem;line-height:1.85}}
+@media(prefers-reduced-motion:reduce){#resource-glossary .res-glossary-summary-icon{transition:none}}
+/* Compact resource entry cards with a clear topic preview. */
+.premium-account .resource-hub .rh-overview{max-width:none;gap:24px;margin-top:36px}
+.premium-account .resource-hub .rh-overview>a.rh-overview-card{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:24px 28px;border-radius:16px;border:1px solid #b7996038;background:#fffaf0}
+.premium-account .resource-hub .rh-overview>a.rh-overview-card:first-child{background:#0e131c;border-color:#d6b37240;color:#f9f5ea}
+.rh-overview-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.rh-overview-index{font-size:.7rem;letter-spacing:.13em;color:#a27e3c;font-weight:750}
+.rh-overview-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#e9ddc3;color:#947039;flex-shrink:0}
+.rh-overview-icon svg{width:18px;height:18px}
+.rh-overview-card:first-child .rh-overview-index{color:#e5b869}.rh-overview-card:first-child .rh-overview-icon{background:#e5b86912;color:#e5b869}
+.premium-account .resource-hub .rh-overview-card h3{font-size:clamp(1.35rem,1.8vw,1.65rem);line-height:1.35;letter-spacing:-.03em;margin:0 0 16px;color:#121c28}
+.premium-account .resource-hub .rh-overview-card:first-child h3{color:#fff8e8}
+.rh-overview-action{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;font-size:.87rem;line-height:1.75;font-weight:500;color:#647080}
+.rh-overview-card:first-child .rh-overview-action{color:#c0cad7}
+.rh-overview-action>span{color:#ac803a;flex-shrink:0;font-size:1.15rem}
+.premium-account .resource-hub .rh-overview>a.rh-overview-card:hover{border-color:#a67e3c}
+@media(max-width:700px){.premium-account .resource-hub .rh-overview{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:30px}.premium-account .resource-hub .rh-overview>a.rh-overview-card{padding:22px}.premium-account .resource-hub .rh-overview-card h3{font-size:1.4rem;margin-bottom:12px}.rh-overview-action{font-size:.84rem}}

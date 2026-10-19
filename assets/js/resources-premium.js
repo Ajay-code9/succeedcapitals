@@ -14,7 +14,7 @@
     const query = search.value.trim().toLocaleLowerCase();
     let visible = 0;
     items.forEach(item => { item.hidden = !item.textContent.toLocaleLowerCase().includes(query); if (!item.hidden) visible++; });
-    document.querySelector('#resource-count').textContent = visible ? `${visible} terms available` : 'No matching terms. Try another word.';
+    document.querySelector('#resource-count').textContent = visible ? `${visible} ${visible === 1 ? 'term' : 'terms'} available` : 'No matching terms. Try another word.';
   };
   search?.addEventListener('input', update);
   if (search) update();

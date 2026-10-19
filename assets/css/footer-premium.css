@@ -23,3 +23,5 @@ footer.footer.spike-footer{background:#0b1018;color:#b0bbca;padding:54px 0 24px;
 .sf-disclosures{padding:30px 32px}.sf-disclosures p{font-size:.8rem;line-height:1.95;margin-bottom:22px}.sf-disclosures p:last-child{margin-bottom:0}
 @media(max-width:1000px) and (min-width:701px){.spike-footer .sf-company.sf-entity-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
 @media(max-width:700px){.spike-footer .sf-company.sf-entity-details{gap:26px}.sf-info-group h3{font-size:.72rem;margin-bottom:12px}.sf-info-group .sf-entity-name{max-width:none}.sf-info-link{font-size:.9rem}.sf-info-group address{font-size:.87rem}.sf-disclosures{padding:23px 20px}.sf-disclosures p{font-size:.79rem;line-height:1.95;margin-bottom:22px}}
+
+.sf-info-link.sf-phone-link{margin-top:18px}

@@ -25,8 +25,8 @@ footer.footer.spike-footer{background:#0b1018;color:#b0bbca;padding:54px 0 24px;
 @media(max-width:700px){.spike-footer .sf-company.sf-entity-details{gap:26px}.sf-info-group h3{font-size:.72rem;margin-bottom:12px}.sf-info-group .sf-entity-name{max-width:none}.sf-info-link{font-size:.9rem}.sf-info-group address{font-size:.87rem}.sf-disclosures{padding:23px 20px}.sf-disclosures p{font-size:.79rem;line-height:1.95;margin-bottom:22px}}
 
 .sf-info-link.sf-phone-link{margin-top:18px}
-/* Quiet SPIKE emblem fills the navigation's natural empty space without adding height. */
+/* Full SPIKE wordmark fills the navigation's open space without adding height. */
 .spike-footer .sf-navigation{position:relative;isolation:isolate}
-.spike-footer .sf-navigation::after{content:'';position:absolute;z-index:-1;pointer-events:none;right:14%;bottom:-14px;width:clamp(300px,30vw,440px);height:clamp(300px,30vw,440px);transform:rotate(-16deg);transform-origin:center;background:url('../../public/homepage-images/fav-icon.png') center/contain no-repeat;opacity:.34;mix-blend-mode:screen;mask-image:radial-gradient(ellipse at center,#000 50%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 50%,transparent 75%)}
-@media(max-width:1000px){.spike-footer .sf-navigation::after{right:10%;bottom:-8px;width:280px;height:280px;opacity:.25}}
-@media(max-width:700px){.spike-footer .sf-navigation::after{right:0;bottom:0;width:220px;height:260px;opacity:.22}}
+.spike-footer .sf-navigation::after{content:'';position:absolute;z-index:-1;pointer-events:none;right:5%;bottom:28px;width:86%;max-width:800px;aspect-ratio:512/202;height:auto;transform:none;transform-origin:center;background:url('../../public/homepage-images/logo2.webp') center/contain no-repeat;opacity:.32;mix-blend-mode:screen}
+@media(max-width:1000px){.spike-footer .sf-navigation::after{right:5%;bottom:6px;width:65%;max-width:510px;opacity:.48}}
+@media(max-width:700px){.spike-footer .sf-navigation::after{right:0;bottom:24px;width:58%;max-width:280px;transform:none;opacity:.40}}

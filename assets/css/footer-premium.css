@@ -30,3 +30,6 @@ footer.footer.spike-footer{background:#0b1018;color:#b0bbca;padding:54px 0 24px;
 .spike-footer .sf-navigation::after{content:'';position:absolute;z-index:-1;pointer-events:none;right:5%;bottom:28px;width:86%;max-width:800px;aspect-ratio:512/202;height:auto;transform:none;transform-origin:center;background:url('../../public/homepage-images/logo2.webp') center/contain no-repeat;opacity:.32;mix-blend-mode:screen}
 @media(max-width:1000px){.spike-footer .sf-navigation::after{right:5%;bottom:6px;width:65%;max-width:510px;opacity:.48}}
 @media(max-width:700px){.spike-footer .sf-navigation::after{right:0;bottom:24px;width:58%;max-width:280px;transform:none;opacity:.40}}
+
+.sf-legal .sf-legal-pending{font-size:.73rem;line-height:1.7;color:#9cabbc;cursor:default}
+@media(max-width:700px){.sf-legal .sf-legal-pending{font-size:.75rem}}

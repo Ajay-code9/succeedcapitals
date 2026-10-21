@@ -1,9 +1,0 @@
-# MT5 mobile feature artwork
-
-Generated with the built-in image_gen tool. Transparent alpha preserved in both WebP variants. UI is an illustrative SPIKE concept, not a captured MT5 application screen.
-
-Files: mt5-mobile-phones-640.webp and mt5-mobile-phones-1000.webp.
-
-## Final prompt
-
-Use case: product-mockup. Create a premium photorealistic website product visual of TWO modern smartphones for a financial trading platform feature section. Reference composition: a taller rear phone standing almost upright on the left, a front phone slightly lower on the right, overlapping at a tasteful three-quarter angle, complete devices fully visible with generous margins. Hardware satin graphite and polished champagne gold edges, no blue. Screens crisp light warm-white trading app mockups: rear phone shows a clean gold candlestick chart and position rows; front phone shows a professional forex quotes list with recognisable short tickers EURUSD GBPUSD USDJPY XAUUSD, small green/red price changes and restrained black typography. Screen header SPIKE. Visually credible smartphone UI, not a real platform screenshot, no invented performance or promotional claims. Bright soft studio product lighting, authentic glass reflections, subtle shadow below devices. Isolated on genuinely transparent background, no floor, no pedestal, no room, no border, no surrounding text or buttons, no watermark. Elegant realistic materials, restrained reflections. Landscape framing approximately 4:3 with devices occupying the centre, no cropped edges. This will appear beside editable MetaTrader 5 features in a black and gold SPIKE branded panel. Do not reproduce the supplied competitor's text, logos or blue palette.

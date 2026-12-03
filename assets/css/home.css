@@ -3047,8 +3047,7 @@
 .hero-light-globe {
   position: relative;
   width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: clamp(580px, 78vh, 740px);
   background-color: #f6fbf8;
   background-image:
     radial-gradient(ellipse 68% 54% at 50% 38%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.14) 58%, transparent 100%),
@@ -3058,7 +3057,7 @@
   background-repeat: no-repeat;
   display: flex;
   align-items: center;
-  padding: calc(var(--header-nav-height, 76px) + 8px) 0 clamp(88px, 12vh, 140px);
+  padding: calc(var(--header-total-height, 84px) + 40px) 0 clamp(100px, 12vh, 145px);
   overflow: hidden;
   box-sizing: border-box;
   border-bottom: 1px solid rgba(15, 141, 50, 0.14);
@@ -3097,8 +3096,8 @@
 }
 
 .hero-carousel-wrap {
-  width: min(740px, 92vw);
-  max-width: 740px;
+  width: min(700px, 48vw);
+  max-width: 700px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3107,6 +3106,8 @@
 .hero-slides-viewport {
   width: 100%;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
 }
 
 .hero-slides-track {
@@ -3348,6 +3349,39 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-slides-track {
     transition: none;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero-light-globe {
+    min-height: 100svh;
+    padding: calc(var(--header-total-height, 84px) + 24px) 0 clamp(140px, 16vh, 200px);
+  }
+  .hero-carousel-wrap {
+    width: min(760px, 48vw);
+    max-width: 760px;
+  }
+  .hero-light-title {
+    font-size: clamp(3.8rem, 4.8vw, 4.9rem);
+  }
+  .hero-light-desc {
+    font-size: 1.38rem;
+    max-width: 780px;
+  }
+  .btn-hero-green,
+  .btn-hero-outline {
+    padding: 19px 40px;
+    font-size: 1.12rem;
+  }
+  .hero-light-props {
+    font-size: 1.08rem;
+    gap: 26px;
+  }
+  .hero-art-bull {
+    width: clamp(475px, 32.5vw, 605px);
+  }
+  .hero-art-earth {
+    width: clamp(445px, 31.5vw, 575px);
   }
 }
 

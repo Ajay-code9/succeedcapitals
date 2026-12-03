@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 /* ==========================================================================
    SUCCEEDCAPITAL BROKERAGE - CORE DESIGN SYSTEM & STYLESHEET
    Accurately matching exact brand typography, gold accents, dark & light themes
@@ -4176,6 +4178,33 @@ ul, ol {
     background-color: #f0fdf4 !important;
     color: #0f8d32 !important;
     transform: scale(0.98);
+  }
+}
+
+/* ==========================================================================
+   GLOBAL PLUS JAKARTA SANS TYPOGRAPHY & SMOOTH PERFORMANCE
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+h1, h2, h3, h4, h5, h6,
+p, a, span, li, td, th, label,
+button, input, select, textarea {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+main > section:not(:first-child),
+footer.footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 

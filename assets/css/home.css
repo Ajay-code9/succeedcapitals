@@ -3872,40 +3872,32 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 15px;
-  padding: 18px 20px;
-  border-radius: 16px;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 10px;
   background: #ffffff;
-  border: 1px solid rgba(15, 141, 50, 0.14);
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
 #platform-benefits.section-platform-benefits .platform-badge-item::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 16px;
-  right: 16px;
-  height: 2px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #d4a64a 0%, #0f8d32 100%);
-  opacity: 0.85;
+  display: none;
 }
 
 #platform-benefits.section-platform-benefits .platform-badge-item:hover {
-  transform: translateY(-3px);
-  border-color: rgba(15, 141, 50, 0.35);
-  box-shadow: 0 16px 32px rgba(15, 141, 50, 0.12), 0 0 0 1px rgba(182, 143, 58, 0.16);
+  border-color: #cbd5e1;
+  background: #f8fafc;
 }
 
 #platform-benefits.section-platform-benefits .platform-badge-icon-box {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #129837 0%, #0a6b24 100%);
-  border: 1px solid rgba(247, 223, 130, 0.42);
-  box-shadow: 0 8px 18px rgba(15, 141, 50, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  box-shadow: none;
+  color: #0f172a;
   display: flex;
   align-items: center;
   justify-content: center;

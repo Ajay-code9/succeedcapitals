@@ -42,10 +42,24 @@ const server = http.createServer((req, res) => {
 
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const etag = `W/"${stats.size}-${Math.floor(stats.mtimeMs)}"`;
+    const isMutableAsset = ext === '.html' || ext === '.css' || ext === '.js';
+    const cacheControl = isMutableAsset ? 'no-cache' : 'public, max-age=3600';
+
+    if (req.headers['if-none-match'] === etag) {
+      res.writeHead(304, {
+        'ETag': etag,
+        'Cache-Control': cacheControl,
+        'Access-Control-Allow-Origin': '*'
+      });
+      res.end();
+      return;
+    }
 
     res.writeHead(200, {
       'Content-Type': contentType,
-      'Cache-Control': 'no-cache',
+      'ETag': etag,
+      'Cache-Control': cacheControl,
       'Access-Control-Allow-Origin': '*'
     });
 

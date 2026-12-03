@@ -63,6 +63,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initModals();
   initSmoothScroll();
   initEnquiryForms();
+  initLinkPrefetch();
+  initHeroSlider();
   if (window.location.hash) alignToHash(window.location.hash, false);
 });
 
@@ -111,6 +113,7 @@ function initMobileNav() {
     toggleBtn.classList.remove('active');
     if (backdrop) backdrop.classList.remove('active');
     document.body.style.overflow = '';
+    document.documentElement.classList.remove('nav-open');
   }
 
   function openMenu() {
@@ -119,16 +122,43 @@ function initMobileNav() {
     if (header) {
       document.documentElement.style.setProperty('--header-total-height', header.offsetHeight + 'px');
     }
-    const marketsItem = navMenu.querySelector('.nav-item.nav-markets');
-    if (marketsItem) {
-      marketsItem.classList.add('open');
-      marketsItem.querySelector('button.nav-link')?.setAttribute('aria-expanded', 'true');
-    }
     navMenu.classList.add('open');
     toggleBtn.classList.add('active');
     if (backdrop) backdrop.classList.add('active');
     document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('nav-open');
   }
+
+  // Inject clean drawer header for mobile if not present
+  if (!navMenu.querySelector('.nav-drawer-header')) {
+    const drawerHeader = document.createElement('div');
+    drawerHeader.className = 'nav-drawer-header';
+    drawerHeader.innerHTML = `
+      <span class="nav-drawer-title">Menu</span>
+      <button type="button" class="nav-drawer-close" aria-label="Close menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    `;
+    navMenu.insertBefore(drawerHeader, navMenu.firstChild);
+    drawerHeader.querySelector('.nav-drawer-close')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeMenu();
+    });
+  }
+
+  // Highlight active page link in mobile/desktop nav
+  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  navMenu.querySelectorAll('.nav-link, .dropdown-link').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href && href === currentPath) {
+      link.classList.add('is-current');
+      const parentItem = link.closest('.nav-item');
+      if (parentItem) parentItem.classList.add('active');
+    }
+  });
 
   toggleBtn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -189,6 +219,7 @@ function initMobileNav() {
     actionsDiv.className = 'nav-menu-mobile-actions';
     actionsDiv.innerHTML = `
       <a href="https://portal.succeedcapitalfx.com/register" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-block">Open Live Account</a>
+      <a href="https://portal.succeedcapitalfx.com/login" target="_blank" rel="noopener noreferrer" class="btn btn-drawer-secondary btn-block">Client Login</a>
       <div class="mobile-menu-meta">
         <span>Raw Spreads from 0.0 Pips</span>
         <span>&bull;</span>
@@ -230,7 +261,7 @@ function ensureGlobalModals() {
         <div class="modal-card">
           <button class="modal-close-btn" aria-label="Close">&times;</button>
           <span class="section-tag">GLOBAL INSTRUMENTS &amp; PAGES</span>
-          <h3 style="font-size: 1.3rem; font-weight: 800; color: #FFFFFF; margin-bottom: 16px;">SEARCH MARKETS</h3>
+          <h3 style="font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: 16px;">SEARCH MARKETS</h3>
           <input type="text" class="modal-input" id="globalModalSearchInput" placeholder="Search EUR/USD, XAU/USD, BTC, Stocks, Platforms...">
           <div id="globalModalSearchResults" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto;"></div>
         </div>
@@ -273,11 +304,11 @@ function initSearchFilter(searchModal) {
     if (!matches.length) {
       list.textContent = '';
       const empty = document.createElement('div');
-      empty.style.cssText = 'padding: 10px 14px; color: #9aa3b2; font-size: 0.9rem;';
+      empty.style.cssText = 'padding: 10px 14px; color: #475569; font-size: 0.9rem;';
       empty.append('No matching instruments or pages. ');
       const browse = document.createElement('a');
       browse.href = 'markets.html';
-      browse.style.color = '#d4b06a';
+      browse.style.color = '#0f8d32';
       browse.textContent = 'Browse all markets →';
       empty.append(browse);
       list.append(empty);
@@ -285,9 +316,9 @@ function initSearchFilter(searchModal) {
     }
 
     list.innerHTML = matches.map(item => `
-      <a href="${item.href}" class="instrument-card-info" style="display: flex; justify-content: space-between; align-items: center; border-radius: 6px; padding: 10px 14px; background: rgba(255,255,255,0.03);">
+      <a href="${item.href}" class="instrument-card-info" style="display: flex; justify-content: space-between; align-items: center; border-radius: 8px; padding: 10px 14px; background: #f4faf6; border: 1px solid #dbe7de; color: #0f172a;">
         <span>${item.label}</span>
-        <span style="color: var(--color-bullish, #22c55e); font-family: var(--font-mono); font-size: 0.8rem;">${item.meta} &rarr;</span>
+        <span style="color: #0f8d32; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700;">${item.meta} &rarr;</span>
       </a>
     `).join('');
   };
@@ -512,4 +543,114 @@ function initEnquiryForms() {
       card.appendChild(confirmBox);
     });
   });
+}
+
+/* Prefetch same-origin HTML pages on pointer hover/focus/touch for instant transitions */
+function initLinkPrefetch() {
+  if (navigator.connection?.saveData) return;
+  const prefetched = new Set([window.location.pathname]);
+
+  const prefetchUrl = (anchor) => {
+    if (!anchor || anchor.target === '_blank') return;
+    let url;
+    try { url = new URL(anchor.href, window.location.href); } catch { return; }
+    if (url.origin !== window.location.origin) return;
+    if (!url.pathname.endsWith('.html') && url.pathname !== '/') return;
+    if (prefetched.has(url.pathname)) return;
+    prefetched.add(url.pathname);
+    const link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.as = 'document';
+    link.href = url.pathname;
+    document.head.appendChild(link);
+  };
+
+  document.addEventListener('pointerenter', e => {
+    const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+    if (a) prefetchUrl(a);
+  }, true);
+
+  document.addEventListener('touchstart', e => {
+    const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+    if (a) prefetchUrl(a);
+  }, { passive: true });
+}
+
+/* Homepage Hero Center Content Carousel (seamless right-to-left infinite loop) */
+function initHeroSlider() {
+  const wrap = document.querySelector('#hero .hero-carousel-wrap');
+  if (!wrap) return;
+  const track = wrap.querySelector('.hero-slides-track');
+  const slides = [...wrap.querySelectorAll('.hero-slide')];
+  if (!track || slides.length < 2) return;
+
+  const clone = slides[0].cloneNode(true);
+  clone.classList.remove('is-active');
+  clone.setAttribute('aria-hidden', 'true');
+  track.appendChild(clone);
+
+  let index = 0;
+  let timer = null;
+  let resetting = false;
+  const count = slides.length;
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+  const setActiveState = (activeIdx) => {
+    slides.forEach((s, i) => {
+      s.classList.toggle('is-active', i === activeIdx);
+      s.setAttribute('aria-hidden', String(i !== activeIdx));
+    });
+  };
+
+  const snapToZero = () => {
+    if (!resetting) return;
+    resetting = false;
+    track.style.transition = 'none';
+    track.style.transform = 'translate3d(0%, 0, 0)';
+    void track.offsetWidth;
+    track.style.transition = '';
+  };
+
+  track.addEventListener('transitionend', (e) => {
+    if (e.target === track && resetting) snapToZero();
+  });
+
+  const goForward = () => {
+    if (resetting) snapToZero();
+    const nextPos = index + 1;
+    if (nextPos === count) {
+      index = 0;
+      resetting = true;
+      setActiveState(0);
+      track.style.transform = `translate3d(-${count * 100}%, 0, 0)`;
+      setTimeout(snapToZero, 520);
+      return;
+    }
+    index = nextPos;
+    setActiveState(index);
+    track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
+  };
+
+  const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+  const start = () => {
+    if (reduceMotion || timer) return;
+    timer = setInterval(goForward, 2000);
+  };
+
+  let touchStartX = null;
+  wrap.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; stop(); }, { passive: true });
+  wrap.addEventListener('touchend', e => {
+    if (touchStartX === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    touchStartX = null;
+    if (dx < -40) goForward();
+    start();
+  }, { passive: true });
+
+  wrap.addEventListener('focusin', stop);
+  wrap.addEventListener('focusout', start);
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  window.addEventListener('pagehide', stop, { once: true });
+
+  start();
 }

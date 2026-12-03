@@ -4184,10 +4184,6 @@ ul, ol {
 /* ==========================================================================
    GLOBAL PLUS JAKARTA SANS TYPOGRAPHY & SMOOTH PERFORMANCE
    ========================================================================== */
-html {
-  scroll-behavior: smooth;
-}
-
 html,
 body,
 h1, h2, h3, h4, h5, h6,
@@ -4196,15 +4192,10 @@ button, input, select, textarea {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
-main > section:not(:first-child),
-footer.footer {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 500px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+/* Remove expensive backdrop-filter on fixed header to keep scrolling 60fps */
+.header,
+.header.scrolled {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 

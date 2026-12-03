@@ -2,7 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3008;
 const ROOT_DIR = path.resolve(__dirname, '..');
 
 const MIME_TYPES = {
@@ -54,7 +54,7 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`SPIKE Website Server running at:`);
+  console.log(`SucceedCapital Website Server running at:`);
   console.log(`- Local:   http://localhost:${PORT}`);
   console.log(`- Network: http://127.0.0.1:${PORT}`);
 });

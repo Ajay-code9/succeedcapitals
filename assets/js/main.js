@@ -1,7 +1,29 @@
 /**
- * SPIKE BROKERAGE - MAIN SCRIPTS
+ * SUCCEEDCAPITAL BROKERAGE - MAIN SCRIPTS
  * Global interactive handlers, real-time ticker animation, modal dialogs, and navigation
  */
+
+// Keep page navigation at the start of each destination, including browser
+// back/forward restores. Same-page anchors still work as normal.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('pageshow', () => {
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+});
+
+// Cross-page links with a fragment were landing halfway down the destination.
+// Preserve same-page anchors, but open a newly selected page at its top.
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href]');
+  if (!link) return;
+
+  const destination = new URL(link.href, window.location.href);
+  if (destination.origin !== window.location.origin ||
+      destination.pathname === window.location.pathname ||
+      !destination.hash) return;
+
+  destination.hash = '';
+  link.href = `${destination.pathname}${destination.search}`;
+}, true);
 
 document.addEventListener('DOMContentLoaded', () => {
   initMotionVisibility();
@@ -64,6 +86,11 @@ function initMobileNav() {
     const header = document.querySelector('.header');
     if (header) {
       document.documentElement.style.setProperty('--header-total-height', header.offsetHeight + 'px');
+    }
+    const marketsItem = navMenu.querySelector('.nav-item.nav-markets');
+    if (marketsItem) {
+      marketsItem.classList.add('open');
+      marketsItem.querySelector('button.nav-link')?.setAttribute('aria-expanded', 'true');
     }
     navMenu.classList.add('open');
     toggleBtn.classList.add('active');
@@ -129,7 +156,7 @@ function initMobileNav() {
     const actionsDiv = document.createElement('div');
     actionsDiv.className = 'nav-menu-mobile-actions';
     actionsDiv.innerHTML = `
-      <a href="#" class="btn btn-gold btn-block" data-open-modal="account">Open Live Account</a>
+      <a href="https://portal.succeedcapitalfx.com/register" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-block">Open Live Account</a>
       <div class="mobile-menu-meta">
         <span>Raw Spreads from 0.0 Pips</span>
         <span>&bull;</span>
@@ -164,11 +191,89 @@ function initMobileNav() {
 }
 
 /* Modal Controllers (Search, Login, Open Account) */
+function ensureGlobalModals() {
+  if (!document.getElementById('searchModal')) {
+    const searchMarkup = `
+      <div class="modal-backdrop" id="searchModal">
+        <div class="modal-card">
+          <button class="modal-close-btn" aria-label="Close">&times;</button>
+          <span class="section-tag">GLOBAL INSTRUMENTS &amp; PAGES</span>
+          <h3 style="font-size: 1.3rem; font-weight: 800; color: #FFFFFF; margin-bottom: 16px;">SEARCH MARKETS</h3>
+          <input type="text" class="modal-input" id="globalModalSearchInput" placeholder="Search EUR/USD, XAU/USD, BTC, Stocks, Platforms...">
+          <div id="globalModalSearchResults" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto;"></div>
+        </div>
+      </div>`;
+    document.body.insertAdjacentHTML('beforeend', searchMarkup);
+  }
+}
+
+function initSearchFilter(searchModal) {
+  if (!searchModal) return;
+  const input = searchModal.querySelector('input[type="text"], input:not([type])');
+  let list = searchModal.querySelector('#globalModalSearchResults');
+  if (!list && input) {
+    list = input.nextElementSibling;
+  }
+  if (!input || !list) return;
+
+  const catalog = [
+    { label: 'EUR/USD • Forex Majors', meta: 'Forex', href: 'forex.html' },
+    { label: 'GBP/USD • Forex Majors', meta: 'Forex', href: 'forex.html' },
+    { label: 'XAU/USD • Spot Gold', meta: 'Metals', href: 'metals.html' },
+    { label: 'XAG/USD • Spot Silver', meta: 'Metals', href: 'metals.html' },
+    { label: 'BTC/USD • Bitcoin CFD', meta: 'Crypto', href: 'crypto.html' },
+    { label: 'ETH/USD • Ethereum CFD', meta: 'Crypto', href: 'crypto.html' },
+    { label: 'US500 / NAS100 • Indices', meta: 'Indices', href: 'indices.html' },
+    { label: 'AAPL / NVDA / TSLA • Stocks', meta: 'Shares', href: 'shares.html' },
+    { label: 'WTI / Brent Crude • Energy', meta: 'Commodities', href: 'commodities.html' },
+    { label: 'Account Types & Tiers', meta: 'Accounts', href: 'account-types.html' },
+    { label: 'MetaTrader 5 & WebTrader', meta: 'Platforms', href: 'platforms.html' },
+    { label: 'Spreads & Specifications', meta: 'Pricing', href: 'spreads.html' },
+    { label: 'Position Size Calculator & Resources', meta: 'Tools', href: 'resources.html' }
+  ];
+
+  const render = (query = '') => {
+    const q = query.trim().toLowerCase();
+    const matches = catalog.filter(item =>
+      !q || item.label.toLowerCase().includes(q) || item.meta.toLowerCase().includes(q)
+    ).slice(0, 6);
+
+    if (!matches.length) {
+      list.textContent = '';
+      const empty = document.createElement('div');
+      empty.style.cssText = 'padding: 10px 14px; color: #9aa3b2; font-size: 0.9rem;';
+      empty.append('No matching instruments or pages. ');
+      const browse = document.createElement('a');
+      browse.href = 'markets.html';
+      browse.style.color = '#d4b06a';
+      browse.textContent = 'Browse all markets →';
+      empty.append(browse);
+      list.append(empty);
+      return;
+    }
+
+    list.innerHTML = matches.map(item => `
+      <a href="${item.href}" class="instrument-card-info" style="display: flex; justify-content: space-between; align-items: center; border-radius: 6px; padding: 10px 14px; background: rgba(255,255,255,0.03);">
+        <span>${item.label}</span>
+        <span style="color: var(--color-bullish, #22c55e); font-family: var(--font-mono); font-size: 0.8rem;">${item.meta} &rarr;</span>
+      </a>
+    `).join('');
+  };
+
+  if (!list.children.length || list.id === 'globalModalSearchResults') {
+    render('');
+  }
+  input.addEventListener('input', () => render(input.value));
+}
+
 function initModals() {
+  ensureGlobalModals();
+
   // Modal targets
   const loginModal = document.getElementById('loginModal');
   const accountModal = document.getElementById('accountModal');
   const searchModal = document.getElementById('searchModal');
+  initSearchFilter(searchModal);
 
   function closeMobileNavIfOpen() {
     const navMenu = document.querySelector('.nav-menu');
@@ -201,6 +306,8 @@ function initModals() {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       openModal(searchModal);
+      const input = searchModal?.querySelector('input');
+      if (input) setTimeout(() => input.focus(), 50);
     });
   });
 

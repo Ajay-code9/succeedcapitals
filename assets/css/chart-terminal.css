@@ -1,9 +1,9 @@
 /* ==========================================================================
-   SPIKE BROKERAGE - INSTITUTIONAL TRADINGVIEW WORKSTATION TERMINAL
+   SUCCEEDCAPITAL BROKERAGE - INSTITUTIONAL TRADINGVIEW WORKSTATION TERMINAL
    Proper rectangular aspect ratio, interactive drag-to-resize, and quick presets
    ========================================================================== */
 
-.spike-chart-workstation {
+.sc-chart-workstation {
   position: relative;
   width: 100%;
   height: 620px;
@@ -11,8 +11,8 @@
   max-height: 1200px;
   background: #0E131C;
   border-radius: 14px;
-  border: 1px solid rgba(229, 184, 105, 0.3);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(229, 184, 105, 0.1);
+  border: 1px solid rgba(15, 141, 50, 0.3);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(15, 141, 50, 0.1);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -20,13 +20,13 @@
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.spike-chart-workstation:hover {
-  border-color: rgba(229, 184, 105, 0.45);
-  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75), 0 0 30px rgba(229, 184, 105, 0.15);
+.sc-chart-workstation:hover {
+  border-color: rgba(15, 141, 50, 0.45);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.75), 0 0 30px rgba(15, 141, 50, 0.15);
 }
 
 /* Workstation Top Control Bar */
-.spike-chart-topbar {
+.sc-chart-topbar {
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -40,14 +40,14 @@
   flex-wrap: wrap;
 }
 
-.spike-chart-topbar-left {
+.sc-chart-topbar-left {
   display: flex;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
 }
 
-.spike-chart-sym-badge {
+.sc-chart-sym-badge {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -56,7 +56,7 @@
   letter-spacing: 0.03em;
 }
 
-.spike-chart-sym-icon {
+.sc-chart-sym-icon {
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -65,7 +65,7 @@
   animation: tickerPulse 1.8s infinite;
 }
 
-.spike-chart-status-pill {
+.sc-chart-status-pill {
   font-size: 0.7rem;
   color: #00C087;
   background: rgba(0, 192, 135, 0.1);
@@ -76,13 +76,13 @@
   letter-spacing: 0.05em;
 }
 
-.spike-chart-topbar-right {
+.sc-chart-topbar-right {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.spike-chart-preset-label {
+.sc-chart-preset-label {
   font-size: 0.7rem;
   color: #64748B;
   text-transform: uppercase;
@@ -90,7 +90,7 @@
   margin-right: 4px;
 }
 
-.spike-chart-size-btn {
+.sc-chart-size-btn {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: #94A3B8;
@@ -103,21 +103,21 @@
   transition: all 0.2s ease;
 }
 
-.spike-chart-size-btn:hover {
-  background: rgba(229, 184, 105, 0.12);
-  border-color: rgba(229, 184, 105, 0.35);
-  color: #E5B869;
+.sc-chart-size-btn:hover {
+  background: rgba(15, 141, 50, 0.12);
+  border-color: rgba(15, 141, 50, 0.35);
+  color: #0f8d32;
 }
 
-.spike-chart-size-btn.active {
-  background: rgba(229, 184, 105, 0.2);
-  border-color: #E5B869;
-  color: #E5B869;
-  box-shadow: 0 0 10px rgba(229, 184, 105, 0.2);
+.sc-chart-size-btn.active {
+  background: rgba(15, 141, 50, 0.2);
+  border-color: #0f8d32;
+  color: #0f8d32;
+  box-shadow: 0 0 10px rgba(15, 141, 50, 0.2);
 }
 
 /* Canvas Area: Hosts Native Institutional Candlestick Chart */
-.spike-chart-canvas-wrap {
+.sc-chart-canvas-wrap {
   flex: 1;
   width: 100%;
   position: relative;
@@ -126,7 +126,7 @@
   background: #090D15;
 }
 
-.spike-dummy-chart {
+.sc-dummy-chart {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -139,7 +139,7 @@
 }
 
 /* Chart Sub-Toolbar */
-.spike-chart-toolbar {
+.sc-chart-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -177,9 +177,9 @@
 }
 
 .chart-tf-btn.active {
-  color: #E5B869;
-  background: rgba(229, 184, 105, 0.15);
-  border-color: rgba(229, 184, 105, 0.35);
+  color: #0f8d32;
+  background: rgba(15, 141, 50, 0.15);
+  border-color: rgba(15, 141, 50, 0.35);
   font-weight: 700;
 }
 
@@ -236,7 +236,7 @@
 }
 
 /* Chart Body (SVG + Axis) */
-.spike-chart-body {
+.sc-chart-body {
   flex: 1;
   position: relative;
   width: 100%;
@@ -246,7 +246,7 @@
   background: radial-gradient(circle at 75% 25%, rgba(0, 192, 135, 0.03) 0%, transparent 60%);
 }
 
-.spike-chart-svg {
+.sc-chart-svg {
   width: calc(100% - 80px);
   height: calc(100% - 26px);
   display: block;
@@ -308,7 +308,7 @@
 }
 
 /* User-Requested Visual Purpose Disclaimer Badge */
-.spike-chart-visual-badge {
+.sc-chart-visual-badge {
   position: absolute;
   bottom: 34px;
   left: 14px;
@@ -317,7 +317,7 @@
   gap: 7px;
   padding: 4px 10px;
   background: rgba(7, 11, 18, 0.9);
-  border: 1px solid rgba(229, 184, 105, 0.3);
+  border: 1px solid rgba(15, 141, 50, 0.3);
   border-radius: 5px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.66rem;
@@ -338,7 +338,7 @@
 }
 
 /* Interactive Drag-to-Resize Handle at the Bottom */
-.spike-chart-drag-handle {
+.sc-chart-drag-handle {
   flex-shrink: 0;
   height: 32px;
   background: #090D14;
@@ -355,24 +355,24 @@
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-.spike-chart-drag-handle:hover,
-.spike-chart-drag-handle.active {
+.sc-chart-drag-handle:hover,
+.sc-chart-drag-handle.active {
   background: #141A24;
-  border-top-color: rgba(229, 184, 105, 0.4);
+  border-top-color: rgba(15, 141, 50, 0.4);
 }
 
-.spike-chart-drag-line {
+.sc-chart-drag-line {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1) 40%, rgba(229, 184, 105, 0.25) 100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1) 40%, rgba(15, 141, 50, 0.25) 100%);
   max-width: 120px;
 }
 
-.spike-chart-drag-line.right {
-  background: linear-gradient(90deg, rgba(229, 184, 105, 0.25) 0%, rgba(255, 255, 255, 0.1) 60%, transparent);
+.sc-chart-drag-line.right {
+  background: linear-gradient(90deg, rgba(15, 141, 50, 0.25) 0%, rgba(255, 255, 255, 0.1) 60%, transparent);
 }
 
-.spike-chart-drag-grip {
+.sc-chart-drag-grip {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -384,42 +384,42 @@
   transition: color 0.2s ease;
 }
 
-.spike-chart-drag-handle:hover .spike-chart-drag-grip,
-.spike-chart-drag-handle.active .spike-chart-drag-grip {
-  color: #E5B869;
+.sc-chart-drag-handle:hover .sc-chart-drag-grip,
+.sc-chart-drag-handle.active .sc-chart-drag-grip {
+  color: #0f8d32;
 }
 
-.spike-chart-drag-icon {
+.sc-chart-drag-icon {
   display: flex;
   flex-direction: column;
   gap: 2.5px;
   align-items: center;
 }
 
-.spike-chart-drag-bar {
+.sc-chart-drag-bar {
   height: 2px;
   border-radius: 1px;
   background: #64748B;
   transition: background 0.2s ease;
 }
 
-.spike-chart-drag-bar.bar-1 { width: 18px; }
-.spike-chart-drag-bar.bar-2 { width: 12px; }
-.spike-chart-drag-bar.bar-3 { width: 6px; }
+.sc-chart-drag-bar.bar-1 { width: 18px; }
+.sc-chart-drag-bar.bar-2 { width: 12px; }
+.sc-chart-drag-bar.bar-3 { width: 6px; }
 
-.spike-chart-drag-handle:hover .spike-chart-drag-bar,
-.spike-chart-drag-handle.active .spike-chart-drag-bar {
-  background: #E5B869;
-  box-shadow: 0 0 6px rgba(229, 184, 105, 0.4);
+.sc-chart-drag-handle:hover .sc-chart-drag-bar,
+.sc-chart-drag-handle.active .sc-chart-drag-bar {
+  background: #0f8d32;
+  box-shadow: 0 0 6px rgba(15, 141, 50, 0.4);
 }
 
-.spike-chart-height-pill {
-  color: #E5B869;
+.sc-chart-height-pill {
+  color: #0f8d32;
   font-weight: 700;
-  background: rgba(229, 184, 105, 0.1);
+  background: rgba(15, 141, 50, 0.1);
   padding: 1px 6px;
   border-radius: 3px;
-  border: 1px solid rgba(229, 184, 105, 0.25);
+  border: 1px solid rgba(15, 141, 50, 0.25);
   font-size: 0.68rem;
 }
 
@@ -436,17 +436,17 @@ body.is-chart-resizing iframe {
 
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
-  .spike-chart-workstation {
+  .sc-chart-workstation {
     height: 480px;
     min-height: 340px;
   }
-  .spike-chart-topbar {
+  .sc-chart-topbar {
     padding: 8px 12px;
   }
-  .spike-chart-preset-label {
+  .sc-chart-preset-label {
     display: none;
   }
-  .spike-chart-size-btn {
+  .sc-chart-size-btn {
     padding: 3px 7px;
     font-size: 0.68rem;
   }

@@ -1,4 +1,4 @@
-/* Shared SPIKE inner-page system. Intentionally excluded from the homepage. */
+/* Shared SucceedCapital inner-page system. Intentionally excluded from the homepage. */
 .premium-account .account-page{--inner-ink:#101720;--inner-copy:#505c69;--inner-gold:#a8792d;background:#f7f5f0;color:var(--inner-ink)}
 .premium-account .account-page .ac-container{max-width:1340px;width:calc(100% - 80px)}
 .premium-account .account-page .ac-hero,.premium-account .account-page .pr-hero{padding:64px 0 80px;background:#efece4}
@@ -27,8 +27,8 @@
 .premium-account .account-page .fx-overview .fx-lead{font-size:1.2rem;color:#26323f}
 .premium-account .account-page .fx-dark,.premium-account .account-page .ac-platforms,.premium-account .account-page .pt-dark{background:#0e131c;color:#f8f5ee}
 .premium-account .account-page :is(.fx-dark,.ac-platforms,.pt-dark) p,.premium-account .account-page :is(.fx-dark,.ac-platforms,.pt-dark) li{color:#b4bdca}
-.premium-account .account-page :is(.fx-dark,.ac-platforms,.pt-dark) .ac-text-link{color:#e5b869}
-.premium-account .account-page :is(.fx-dark,.ac-platforms,.pt-dark) .ac-eyebrow{color:#e5b869}
+.premium-account .account-page :is(.fx-dark,.ac-platforms,.pt-dark) .ac-text-link{color:#0f8d32}
+.premium-account .account-page :is(.fx-dark,.ac-platforms,.pt-dark) .ac-eyebrow{color:#0f8d32}
 .premium-account .account-page .ac-faq-section{padding:80px 0}
 .premium-account .account-page .ac-faq summary{font-size:1rem;padding:23px 0}
 .premium-account .account-page .ac-faq p{font-size:.96rem}
@@ -56,7 +56,7 @@
 .premium-account .account-page .pf-hero{text-align:left}.premium-account .account-page .pf-hero .ac-hero-actions{justify-content:flex-start}.premium-account .account-page .pf-hero p{margin-inline:0}
 .premium-account .account-page :is(.pr-dark,.rh-dark,.pr-deposit,.pt-ib){background:#0e131c;color:#f8f5ee}
 .premium-account .account-page :is(.pr-dark,.rh-dark,.pr-deposit,.pt-ib,.eq-comparison article:last-child,.cr-comparison article:last-child) :is(p,li){color:#b8c2cf}
-.premium-account .account-page :is(.pr-dark,.rh-dark,.pr-deposit,.pt-ib) :is(.ac-eyebrow,.ac-text-link){color:#e5b869}
+.premium-account .account-page :is(.pr-dark,.rh-dark,.pr-deposit,.pt-ib) :is(.ac-eyebrow,.ac-text-link){color:#0f8d32}
 .premium-account .account-page .pr-section{padding:88px 0}
 @media(max-width:600px){.premium-account .account-page .pr-section{padding:48px 0}}
 .premium-account .header{transition:none!important;background-color:#0e131c!important}.premium-account .account-page .pf-terminal{background:#0e131c;}
@@ -67,8 +67,8 @@ body.premium-account .header:not(.scrolled),body.premium-account .header.scrolle
 .premium-account .account-page .inner-hero-media figcaption{display:none}
 .premium-account .account-page .ac-hero-grid,.premium-account .account-page .pf-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:36px}
 @media(max-width:900px){.premium-account .account-page .ac-hero-grid,.premium-account .account-page .pf-hero{grid-template-columns:minmax(0,1fr);gap:24px}.premium-account .account-page .inner-hero-media{max-width:600px;margin-inline:auto}}
-.premium-account .account-page .pf-mt5-copy .ac-button.pf-mt5-secondary{color:#f4f1e9;border-color:#b5bfce60;background:#ffffff05}.premium-account .account-page .pf-mt5-copy .ac-button.pf-mt5-secondary:hover{color:#fff;background:#ffffff12;border-color:#e5b869}
-.premium-account .account-page .pf-web-copy .ac-button.pf-web-secondary{color:#f4f1e9;border-color:#b5bfce60;background:#ffffff05}.premium-account .account-page .pf-web-copy .ac-button.pf-web-secondary:hover{color:#fff;border-color:#e5b869;background:#ffffff12}
+.premium-account .account-page .pf-mt5-copy .ac-button.pf-mt5-secondary{color:#f4f1e9;border-color:#b5bfce60;background:#ffffff05}.premium-account .account-page .pf-mt5-copy .ac-button.pf-mt5-secondary:hover{color:#fff;background:#ffffff12;border-color:#0f8d32}
+.premium-account .account-page .pf-web-copy .ac-button.pf-web-secondary{color:#f4f1e9;border-color:#b5bfce60;background:#ffffff05}.premium-account .account-page .pf-web-copy .ac-button.pf-web-secondary:hover{color:#fff;border-color:#0f8d32;background:#ffffff12}
 /* Crypto-only short-screen spacing fix: preserve the original large typography. */
 @media(min-width:901px) and (max-height:850px){
 .premium-account .crypto-page .ac-hero{padding-top:24px;padding-bottom:32px;height:auto;max-height:none;overflow:visible}
@@ -110,7 +110,7 @@ body.premium-account .header:not(.scrolled),body.premium-account .header.scrolle
 .rh-overview-index{font-size:.7rem;letter-spacing:.13em;color:#a27e3c;font-weight:750}
 .rh-overview-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#e9ddc3;color:#947039;flex-shrink:0}
 .rh-overview-icon svg{width:18px;height:18px}
-.rh-overview-card:first-child .rh-overview-index{color:#e5b869}.rh-overview-card:first-child .rh-overview-icon{background:#e5b86912;color:#e5b869}
+.rh-overview-card:first-child .rh-overview-index{color:#0f8d32}.rh-overview-card:first-child .rh-overview-icon{background:#0f8d3212;color:#0f8d32}
 .premium-account .resource-hub .rh-overview-card h3{font-size:clamp(1.35rem,1.8vw,1.65rem);line-height:1.35;letter-spacing:-.03em;margin:0 0 16px;color:#121c28}
 .premium-account .resource-hub .rh-overview-card:first-child h3{color:#fff8e8}
 .rh-overview-action{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;font-size:.87rem;line-height:1.75;font-weight:500;color:#647080}

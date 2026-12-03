@@ -1,7 +1,7 @@
 {
-  "name": "spike",
+  "name": "succeedcapital",
   "version": "1.0.0",
-  "description": "SPIKE Brokerage Website",
+  "description": "SucceedCapital Brokerage Website",
   "scripts": {
     "start": "node scripts/server.js",
     "check": "node scripts/verify_site.js"

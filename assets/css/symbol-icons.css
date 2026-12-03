@@ -1,10 +1,10 @@
 /* ==========================================================================
-   SPIKE BROKERAGE - SYMBOL & ASSET ICONS SYSTEM
+   SUCCEEDCAPITAL BROKERAGE - SYMBOL & ASSET ICONS SYSTEM
    Retina vector SVGs for all Forex Pairs, Indices, Metals, Commodities,
    Shares, and Cryptocurrencies.
    ========================================================================== */
 
-.spike-sym-icon {
+.sc-sym-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -14,7 +14,7 @@
 }
 
 /* Single Asset Circular Icon (Metals, Commodities, Indices, Shares, Crypto) */
-.spike-sym-single {
+.sc-sym-single {
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -24,14 +24,14 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.spike-sym-single svg {
+.sc-sym-single svg {
   display: block;
   width: 100%;
   height: 100%;
 }
 
 /* Dual Overlapping Flags for Forex Pairs (e.g. EUR/USD, GBP/USD, USD/JPY) */
-.spike-sym-dual {
+.sc-sym-dual {
   position: relative;
   width: 36px;
   height: 22px;
@@ -39,7 +39,7 @@
   align-items: center;
 }
 
-.spike-dual-base {
+.sc-dual-base {
   position: absolute;
   left: 0;
   top: 0;
@@ -52,7 +52,7 @@
   border: 1.5px solid #0B0E14;
 }
 
-.spike-dual-quote {
+.sc-dual-quote {
   position: absolute;
   left: 14px;
   top: 0;
@@ -66,27 +66,27 @@
   opacity: 0.95;
 }
 
-.spike-dual-base svg,
-.spike-dual-quote svg {
+.sc-dual-base svg,
+.sc-dual-quote svg {
   display: block;
   width: 100%;
   height: 100%;
 }
 
 /* Hover micro-interaction */
-tr:hover .spike-sym-single,
-.spec-symbol-col:hover .spike-sym-single {
+tr:hover .sc-sym-single,
+.spec-symbol-col:hover .sc-sym-single {
   transform: scale(1.08);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 8px rgba(229, 184, 105, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 8px rgba(15, 141, 50, 0.3);
 }
 
-tr:hover .spike-dual-base,
-.spec-symbol-col:hover .spike-dual-base {
+tr:hover .sc-dual-base,
+.spec-symbol-col:hover .sc-dual-base {
   transform: translateX(-1px);
 }
 
-tr:hover .spike-dual-quote,
-.spec-symbol-col:hover .spike-dual-quote {
+tr:hover .sc-dual-quote,
+.spec-symbol-col:hover .sc-dual-quote {
   transform: translateX(1px);
 }
 
@@ -117,7 +117,7 @@ tr:hover .spike-dual-quote,
 }
 
 /* Generic Fallback */
-.spike-sym-generic {
+.sc-sym-generic {
   width: 22px;
   height: 22px;
   border-radius: 50%;

@@ -1,9 +1,9 @@
 /* ==========================================================================
-   SPIKE BROKERAGE - GLOBAL GLASSMORPHISM TOAST ENGINE
+   SUCCEEDCAPITAL BROKERAGE - GLOBAL GLASSMORPHISM TOAST ENGINE
    Replaces all browser alert() calls with sleek, institutional notifications
    ========================================================================== */
 
-#spike-toast-container {
+#sc-toast-container {
   position: fixed;
   bottom: 24px;
   right: 24px;
@@ -16,31 +16,31 @@
   pointer-events: none;
 }
 
-.spike-toast {
+.sc-toast {
   pointer-events: auto;
   position: relative;
   background: rgba(14, 19, 28, 0.95);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(229, 184, 105, 0.3);
+  border: 1px solid rgba(15, 141, 50, 0.3);
   border-radius: 12px;
   padding: 16px 20px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(229, 184, 105, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(15, 141, 50, 0.12);
   display: flex;
   align-items: flex-start;
   gap: 14px;
   color: #FFFFFF;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   overflow: hidden;
-  animation: spikeToastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: scToastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
-.spike-toast.spike-toast-hiding {
-  animation: spikeToastOut 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.sc-toast.sc-toast-hiding {
+  animation: scToastOut 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes spikeToastIn {
+@keyframes scToastIn {
   from {
     opacity: 0;
     transform: translateY(20px) scale(0.96);
@@ -51,7 +51,7 @@
   }
 }
 
-@keyframes spikeToastOut {
+@keyframes scToastOut {
   from {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -62,7 +62,7 @@
   }
 }
 
-.spike-toast-icon {
+.sc-toast-icon {
   flex-shrink: 0;
   width: 28px;
   height: 28px;
@@ -73,30 +73,30 @@
   margin-top: 1px;
 }
 
-.spike-toast-success .spike-toast-icon {
+.sc-toast-success .sc-toast-icon {
   background: rgba(0, 192, 135, 0.15);
   color: #00C087;
   border: 1px solid rgba(0, 192, 135, 0.35);
 }
 
-.spike-toast-info .spike-toast-icon {
-  background: rgba(229, 184, 105, 0.15);
-  color: #E5B869;
-  border: 1px solid rgba(229, 184, 105, 0.35);
+.sc-toast-info .sc-toast-icon {
+  background: rgba(15, 141, 50, 0.15);
+  color: #0f8d32;
+  border: 1px solid rgba(15, 141, 50, 0.35);
 }
 
-.spike-toast-error .spike-toast-icon {
+.sc-toast-error .sc-toast-icon {
   background: rgba(244, 63, 94, 0.15);
   color: #F43F5E;
   border: 1px solid rgba(244, 63, 94, 0.35);
 }
 
-.spike-toast-content {
+.sc-toast-content {
   flex: 1;
   min-width: 0;
 }
 
-.spike-toast-title {
+.sc-toast-title {
   font-size: 0.92rem;
   font-weight: 700;
   color: #FFFFFF;
@@ -104,13 +104,13 @@
   line-height: 1.35;
 }
 
-.spike-toast-message {
+.sc-toast-message {
   font-size: 0.82rem;
   color: #94A3B8;
   line-height: 1.5;
 }
 
-.spike-toast-close {
+.sc-toast-close {
   flex-shrink: 0;
   background: none;
   border: none;
@@ -123,31 +123,31 @@
   transition: color 0.2s ease;
 }
 
-.spike-toast-close:hover {
+.sc-toast-close:hover {
   color: #FFFFFF;
 }
 
-.spike-toast-progress {
+.sc-toast-progress {
   position: absolute;
   bottom: 0;
   left: 0;
   height: 3px;
-  background: linear-gradient(90deg, #E5B869, #FDE68A);
+  background: linear-gradient(90deg, #0f8d32, #FDE68A);
   width: 100%;
-  animation: spikeToastProgress linear forwards;
+  animation: scToastProgress linear forwards;
 }
 
-.spike-toast-success .spike-toast-progress {
-  background: linear-gradient(90deg, #00C087, #34D399);
+.sc-toast-success .sc-toast-progress {
+  background: linear-gradient(90deg, #00C087, #68f67e);
 }
 
-@keyframes spikeToastProgress {
+@keyframes scToastProgress {
   from { width: 100%; }
   to { width: 0%; }
 }
 
 @media (max-width: 480px) {
-  #spike-toast-container {
+  #sc-toast-container {
     bottom: 16px;
     right: 16px;
     left: 16px;

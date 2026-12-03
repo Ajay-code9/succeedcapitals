@@ -1,9 +1,9 @@
 /* ==========================================================================
-   SPIKE BROKERAGE - LIVE MARKET TICKER TAPE
+   SUCCEEDCAPITAL BROKERAGE - LIVE MARKET TICKER TAPE
    Ultra-sleek top bar with live prices, flashing pulse dots, and smooth marquee
    ========================================================================== */
 
-.spike-ticker-bar {
+.sc-ticker-bar {
   width: 100%;
   height: var(--ticker-height, 36px);
   background: #06080C;
@@ -18,7 +18,7 @@
   letter-spacing: 0.02em;
 }
 
-.spike-ticker-label {
+.sc-ticker-label {
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -26,14 +26,14 @@
   padding: 0 16px;
   background: #0E131C;
   height: 100%;
-  color: #E5B869;
+  color: #0f8d32;
   font-weight: 700;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   z-index: 2;
   box-shadow: 4px 0 12px rgba(0, 0, 0, 0.4);
 }
 
-.spike-ticker-pulse {
+.sc-ticker-pulse {
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -47,7 +47,7 @@
   50% { opacity: 0.4; transform: scale(0.85); }
 }
 
-.spike-ticker-track-wrap {
+.sc-ticker-track-wrap {
   flex: 1;
   overflow: hidden;
   position: relative;
@@ -56,7 +56,7 @@
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 24px, #000 calc(100% - 24px), transparent 100%);
 }
 
-.spike-ticker-track {
+.sc-ticker-track {
   display: flex;
   align-items: center;
   gap: 28px;
@@ -64,7 +64,7 @@
   animation: tickerScroll 42s linear infinite;
 }
 
-.spike-ticker-track:hover {
+.sc-ticker-track:hover {
   animation-play-state: paused;
 }
 
@@ -73,7 +73,7 @@
   100% { transform: translateX(-50%); }
 }
 
-.spike-ticker-item {
+.sc-ticker-item {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -83,54 +83,54 @@
   cursor: pointer;
 }
 
-.spike-ticker-item:hover {
+.sc-ticker-item:hover {
   color: #FFFFFF;
 }
 
-.spike-ticker-symbol {
+.sc-ticker-symbol {
   font-weight: 700;
   color: #FFFFFF;
 }
 
-.spike-ticker-price {
+.sc-ticker-price {
   color: #E2E8F0;
   transition: color 0.4s ease, background 0.4s ease;
   padding: 1px 4px;
   border-radius: 3px;
 }
 
-.spike-ticker-price.flash-up {
+.sc-ticker-price.flash-up {
   color: #00C087;
   background: rgba(0, 192, 135, 0.15);
 }
 
-.spike-ticker-price.flash-down {
+.sc-ticker-price.flash-down {
   color: #F43F5E;
   background: rgba(244, 63, 94, 0.15);
 }
 
-.spike-ticker-change {
+.sc-ticker-change {
   font-size: 0.7rem;
   font-weight: 600;
   padding: 1px 5px;
   border-radius: 3px;
 }
 
-.spike-ticker-change.up {
+.sc-ticker-change.up {
   color: #00C087;
   background: rgba(0, 192, 135, 0.12);
 }
 
-.spike-ticker-change.down {
+.sc-ticker-change.down {
   color: #F43F5E;
   background: rgba(244, 63, 94, 0.12);
 }
 
 @media (max-width: 640px) {
-  .spike-ticker-label span:not(.spike-ticker-pulse) {
+  .sc-ticker-label span:not(.sc-ticker-pulse) {
     display: none;
   }
-  .spike-ticker-label {
+  .sc-ticker-label {
     padding: 0 10px;
   }
 }

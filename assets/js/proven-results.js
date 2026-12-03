@@ -1,5 +1,5 @@
 /**
- * SPIKE BROKERAGE - PROVEN RESULTS SMOOTH COUNTER
+ * SUCCEEDCAPITAL BROKERAGE - PROVEN RESULTS SMOOTH COUNTER
  * Smooth requestAnimationFrame animation for destination numbers
  */
 
@@ -60,8 +60,8 @@
           });
         },
         {
-          threshold: 0.25,
-          rootMargin: '0px 0px -50px 0px'
+          threshold: 0.12,
+          rootMargin: '0px 0px -30px 0px'
         }
       );
 

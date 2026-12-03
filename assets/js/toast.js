@@ -1,5 +1,5 @@
 /**
- * SPIKE BROKERAGE - GLOBAL TOAST ENGINE
+ * SUCCEEDCAPITAL BROKERAGE - GLOBAL TOAST ENGINE
  * High-performance, zero-dependency notification engine
  */
 (function() {
@@ -7,10 +7,10 @@
 
   function initContainer() {
     if (!container) {
-      container = document.getElementById('spike-toast-container');
+      container = document.getElementById('sc-toast-container');
       if (!container) {
         container = document.createElement('div');
-        container.id = 'spike-toast-container';
+        container.id = 'sc-toast-container';
         document.body.appendChild(container);
       }
     }
@@ -23,39 +23,39 @@
     error: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>'
   };
 
-  window.SpikeToast = {
+  window.SCToast = {
     show: function(options) {
       const type = options.type || 'info';
-      const title = options.title || 'Spike Brokerage';
+      const title = options.title || 'SucceedCapital';
       const message = options.message || '';
       const duration = options.duration || 4500;
 
       const c = initContainer();
 
       const toast = document.createElement('div');
-      toast.className = `spike-toast spike-toast-${type}`;
+      toast.className = `sc-toast sc-toast-${type}`;
 
       toast.innerHTML = `
-        <div class="spike-toast-icon">${icons[type] || icons.info}</div>
-        <div class="spike-toast-content">
-          <div class="spike-toast-title">${title}</div>
-          ${message ? `<div class="spike-toast-message">${message}</div>` : ''}
+        <div class="sc-toast-icon">${icons[type] || icons.info}</div>
+        <div class="sc-toast-content">
+          <div class="sc-toast-title">${title}</div>
+          ${message ? `<div class="sc-toast-message">${message}</div>` : ''}
         </div>
-        <button class="spike-toast-close" aria-label="Close notification">
+        <button class="sc-toast-close" aria-label="Close notification">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
-        <div class="spike-toast-progress" style="animation-duration: ${duration}ms;"></div>
+        <div class="sc-toast-progress" style="animation-duration: ${duration}ms;"></div>
       `;
 
       function dismiss() {
-        if (toast.classList.contains('spike-toast-hiding')) return;
-        toast.classList.add('spike-toast-hiding');
+        if (toast.classList.contains('sc-toast-hiding')) return;
+        toast.classList.add('sc-toast-hiding');
         setTimeout(() => {
           if (toast.parentNode) toast.parentNode.removeChild(toast);
         }, 320);
       }
 
-      toast.querySelector('.spike-toast-close').addEventListener('click', dismiss);
+      toast.querySelector('.sc-toast-close').addEventListener('click', dismiss);
 
       const timeoutId = setTimeout(dismiss, duration);
       toast.addEventListener('mouseenter', () => clearTimeout(timeoutId));
@@ -77,14 +77,16 @@
     }
   };
 
-  // Safe global fallback: replace window.alert with SpikeToast.info
+  // Safe global fallback: replace window.alert with SCToast.info
   // so any stray or dynamic alert() automatically looks gorgeous
   const originalAlert = window.alert;
   window.alert = function(msg) {
-    if (window.SpikeToast) {
-      window.SpikeToast.info('Notification', msg);
+    if (window.SCToast) {
+      window.SCToast.info('Notification', msg);
     } else {
       originalAlert(msg);
     }
   };
 })();
+
+window.SucceedCapitalToast = window.SCToast;

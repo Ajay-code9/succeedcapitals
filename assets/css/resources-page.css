@@ -1,0 +1,106 @@
+/* Resources page: practical index, working calculator, source links and searchable glossary. */
+.resource-redesign{padding-top:var(--header-total-height,100px)}.resource-intro{padding:54px 0 62px;background:#f3faf5;border-bottom:1px solid #0f8d321a}.resource-intro-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.8fr);gap:clamp(44px,8vw,115px);align-items:center}.resource-intro .ac-breadcrumb{margin-bottom:32px}.resource-kicker{display:block;color:#0f8d32;font-size:.68rem;font-weight:800;letter-spacing:.15em}.resource-intro h1,.resource-heading h2,.resource-calculator h2,.resource-glossary-grid h2,.resource-support h2{margin:13px 0 18px;color:#111b24;font-size:clamp(2.1rem,4.2vw,3.5rem);line-height:1.1;letter-spacing:-.05em}.resource-intro-grid>div:first-child>p{max-width:54ch;margin:0 0 25px;color:#52606d;font-size:.97rem;line-height:1.85}.resource-main-link{display:inline-flex;align-items:center;gap:13px;padding:13px 17px;border-radius:6px;background:#0f8d32;color:#fff;font-size:.82rem;font-weight:750}.resource-main-link:hover{background:#08752a}.resource-contents{padding:9px 0;border-top:2px solid #0f8d32}.resource-contents>span{display:block;padding:11px 0;color:#64717d;font-size:.62rem;font-weight:800;letter-spacing:.12em}.resource-contents>a{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #17212b1c;color:#17212b;font-size:.83rem;font-weight:650}.resource-contents>a b{color:#0f8d32;font-family:var(--font-mono);font-size:.66rem}.resource-learning,.resource-research,.resource-glossary-section{padding:68px 0;background:#fff}.resource-heading{max-width:760px;margin-bottom:25px}.resource-heading h2,.resource-calculator h2,.resource-glossary-grid h2,.resource-support h2{font-size:clamp(1.9rem,3vw,2.7rem)}.resource-heading>p{color:#596674;font-size:.86rem;line-height:1.8}.resource-guide-list{border-top:2px solid #0f8d32}.resource-guide-list>a{display:grid;grid-template-columns:42px minmax(0,1fr) 20px;gap:17px;align-items:center;padding:17px 0;border-bottom:1px solid #17212b28}.resource-guide-list>a>span{color:#0f8d32;font-family:var(--font-mono);font-size:.7rem}.resource-guide-list h3{margin:0 0 5px;color:#17212b;font-size:.92rem}.resource-guide-list p{margin:0;color:#65717c;font-size:.8rem;line-height:1.75}.resource-guide-list b{color:#0f8d32}.resource-calculator{padding:68px 0;background:#101820;color:#f3f6f4}.resource-calculator-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(300px,.7fr);gap:clamp(44px,8vw,110px);align-items:start}.resource-calculator h2{color:#fff}.resource-calculator-grid>div>p{max-width:54ch;color:#bac5ca;font-size:.86rem;line-height:1.85}.resource-calculator form{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:22px;background:#fff;color:#17212b;border-top:3px solid #0f8d32}.resource-calculator label{font-size:.75rem;font-weight:700}.resource-calculator input{width:100%;min-width:0;padding:11px 12px;border:1px solid #cfd7d2;border-radius:4px;color:#17212b;background:#fff}.resource-calculator label:nth-of-type(1),.resource-calculator input:nth-of-type(1){grid-column:1/-1}.resource-calculator button{grid-column:1/-1;min-height:42px;background:#0f8d32;color:#fff;font-size:.82rem;font-weight:750;cursor:pointer}.resource-calculator output{color:#0b6c28;font-size:1.35rem;font-weight:800}.resource-calculator small{align-self:center;color:#65717c;font-size:.7rem;text-align:right}.resource-source-list{display:grid;grid-template-columns:1fr 1fr;gap:20px}.resource-source-list a{display:flex;flex-direction:column;gap:8px;padding:18px 0;border-top:2px solid #0f8d32;border-bottom:1px solid #17212b28}.resource-source-list span{color:#64717d;font-size:.62rem;font-weight:800;letter-spacing:.1em}.resource-source-list strong{color:#17212b;font-size:.89rem}.resource-source-list small{color:#65717c;font-size:.76rem}.resource-glossary-section{background:#f7f9f7}.resource-glossary-grid{display:grid;grid-template-columns:minmax(220px,.65fr) minmax(0,1.35fr);gap:60px}.resource-search-label{display:block;margin:20px 0 7px;color:#34414d;font-size:.76rem;font-weight:700}.resource-glossary-grid input{width:100%;max-width:360px;padding:12px;border:1px solid #cbd5cf;border-radius:4px;background:#fff;color:#17212b}.resource-glossary-grid #resource-count{margin-top:8px;color:#65717c;font-size:.72rem}.resource-glossary-grid details{border-top:1px solid #17212b28}.resource-glossary-grid details:last-child{border-bottom:1px solid #17212b28}.resource-glossary-grid summary{padding:15px 0;color:#17212b;font-size:.87rem;font-weight:750;cursor:pointer}.resource-glossary-grid details[open] summary{color:#0f7a2c}.resource-glossary-grid details p{padding:0 0 16px;color:#52606d;font-size:.82rem;line-height:1.8}.resource-support{padding:58px 0;background:#eff8f1}.resource-support-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:55px;align-items:center}.resource-support-grid>div:nth-child(2)>p{color:#52606d;font-size:.87rem;line-height:1.85}.resource-support-grid>div:nth-child(2)>a{color:#0b6c28;font-size:.84rem;font-weight:750}.resource-redesign :focus-visible{outline:2px solid #0f8d32;outline-offset:4px}@media(max-width:800px){.resource-intro-grid,.resource-calculator-grid,.resource-glossary-grid,.resource-support-grid{grid-template-columns:1fr;gap:28px}.resource-source-list{gap:16px}}@media(max-width:600px){.resource-intro{padding:30px 0 44px}.resource-intro h1{font-size:clamp(2.1rem,10vw,3.1rem)}.resource-learning,.resource-calculator,.resource-research,.resource-glossary-section{padding:48px 0}.resource-source-list{grid-template-columns:1fr}.resource-calculator form{padding:17px}}
+
+/* Give the contents card and its row labels comfortable inset spacing. */
+.resource-contents{padding:14px 20px}
+.resource-contents>span{padding:10px 0 14px}
+.resource-contents>a{padding:14px 0}
+@media(max-width:600px){.resource-contents{padding:12px 16px}.resource-contents>a{padding:13px 0}}
+
+body.sc-brand-theme .account-page .resource-calculator {
+  background: radial-gradient(ellipse at 85% 0%, rgba(30, 102, 63, 0.24), transparent 48%), #111b20;
+}
+body.sc-brand-theme .account-page .resource-calculator h2 {
+  color: #ffffff;
+}
+body.sc-brand-theme .account-page .resource-calculator p {
+  color: #d2dce4;
+  line-height: 1.78;
+}
+body.sc-brand-theme .account-page .resource-calculator .calc-note {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: #9fb0bc;
+}
+body.sc-brand-theme .account-page .resource-calculator form#learning-calculator {
+  border-radius: 12px;
+  padding: 24px;
+  gap: 14px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
+}
+body.sc-brand-theme .account-page .resource-calculator .calc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+body.sc-brand-theme .account-page .resource-calculator .calc-field-full {
+  grid-column: 1 / -1;
+}
+body.sc-brand-theme .account-page .resource-calculator .calc-field label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+body.sc-brand-theme .account-page .resource-calculator .calc-field input,
+body.sc-brand-theme .account-page .resource-calculator .calc-field select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: #0f172a;
+  background: #ffffff;
+}
+body.sc-brand-theme .account-page .resource-calculator button[type="submit"] {
+  border: 0;
+  border-radius: 8px;
+  min-height: 46px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+body.sc-brand-theme .account-page .resource-calculator button[type="submit"]:hover {
+  background: #0b7528;
+  transform: translateY(-1px);
+}
+body.sc-brand-theme .account-page .resource-calculator .calc-results-box {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #f3faf5;
+  border: 1px solid rgba(15, 141, 50, 0.22);
+  border-radius: 9px;
+}
+body.sc-brand-theme .account-page .resource-calculator .calc-result-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+body.sc-brand-theme .account-page .resource-calculator .calc-result-item > span {
+  font-size: 0.68rem;
+  font-weight: 750;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+body.sc-brand-theme .account-page .resource-calculator .calc-result-item output {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: #0f8d32;
+}
+body.sc-brand-theme .account-page .resource-calculator #learning-lots {
+  color: #0f172a;
+}
+@media (max-width: 520px) {
+  body.sc-brand-theme .account-page .resource-calculator form#learning-calculator {
+    grid-template-columns: 1fr;
+  }
+  body.sc-brand-theme .account-page .resource-calculator .calc-results-box {
+    grid-template-columns: 1fr;
+  }
+}
+

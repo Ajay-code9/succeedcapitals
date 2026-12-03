@@ -1,6 +1,6 @@
-# SPIKE website
+# SucceedCapital Website
 
-Static website for Spike Financial Services Limited. HTML pages share CSS and JavaScript under `assets/`; public images and SVG icons are stored under `public/`.
+Static website for SucceedCapital Financial Services Limited. HTML pages share CSS and JavaScript under `assets/`; public images and SVG icons are stored under `public/`.
 
 ## Run locally
 
@@ -10,7 +10,7 @@ Requires Node.js. No third-party runtime packages are required.
 npm start
 ```
 
-Open http://localhost:3000. Set `PORT` to use a different local port.
+Open http://localhost:3008. Set `PORT` to use a different local port.
 
 ## Verify the source
 

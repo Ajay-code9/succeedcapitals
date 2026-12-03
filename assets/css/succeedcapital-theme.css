@@ -1,0 +1,94 @@
+/* SucceedCapital homepage theme shared by all non-home pages. */
+body.sc-brand-theme {
+  --sc-ink: #101820;
+  --sc-copy: #475569;
+  --sc-green: #0f8d32;
+  --sc-green-bright: #68f67e;
+  --sc-gold: #b68f3a;
+  --sc-gold-soft: #f5e8c8;
+  background: #fff;
+  color: var(--sc-ink);
+}
+body.sc-brand-theme .header.header-light-home,
+body.sc-brand-theme .header.header-light-home:not(.scrolled),
+body.sc-brand-theme .header.header-light-home.scrolled {
+  background: rgba(255,255,255,.97) !important;
+  color: #101820 !important;
+  border-bottom: 1px solid #e4e7ec !important;
+  box-shadow: 0 1px 4px rgba(15,23,42,.05) !important;
+  backdrop-filter: blur(16px) !important;
+}
+body.sc-brand-theme .header.header-light-home .nav-link,
+body.sc-brand-theme .header.header-light-home .btn-login,
+body.sc-brand-theme .header.header-light-home .lang-selector { color: #17212b !important; }
+body.sc-brand-theme .header.header-light-home .nav-link:hover,
+body.sc-brand-theme .header.header-light-home .btn-login:hover { color: var(--sc-green) !important; }
+body.sc-brand-theme .header.header-light-home .nav-chevron { stroke: currentColor; }
+body.sc-brand-theme .header.header-light-home .btn-icon-search { color: #17212b; }
+body.sc-brand-theme .header.header-light-home .btn.btn-gold,
+body.sc-brand-theme .header.header-light-home .btn-hero-green,
+body.sc-brand-theme .account-page .ac-primary,
+body.sc-brand-theme .account-page .ac-button.ac-primary {
+  background: linear-gradient(135deg,#0f8d32,#08752a) !important;
+  border-color: #0f8d32 !important;
+  color: #fff !important;
+  box-shadow: 0 8px 22px rgba(15,141,50,.16);
+}
+body.sc-brand-theme .header.header-light-home .btn.btn-gold:hover,
+body.sc-brand-theme .account-page .ac-primary:hover,
+body.sc-brand-theme .account-page .ac-button.ac-primary:hover {
+  background: #08752a !important;
+  border-color: #08752a !important;
+}
+body.sc-brand-theme .account-page {
+  --inner-ink: #101820;
+  --inner-copy: #475569;
+  --inner-gold: #0f8d32;
+  background: #fff;
+  color: var(--sc-ink);
+}
+body.sc-brand-theme .account-page .ac-hero,
+body.sc-brand-theme .account-page .lp-hero {
+  background: linear-gradient(155deg,#fff 0%,#f4fbf6 65%,#ebf7ef 100%);
+  border-bottom-color: rgba(15,141,50,.12);
+}
+body.sc-brand-theme .account-page .ac-eyebrow,
+body.sc-brand-theme .account-page .lp-section-heading > span,
+body.sc-brand-theme .account-page .ac-text-link,
+body.sc-brand-theme .account-page .ac-hero em,
+body.sc-brand-theme .account-page h1 em,
+body.sc-brand-theme .account-page h2 em {
+  color: var(--sc-green) !important;
+}
+body.sc-brand-theme .account-page .ac-button:hover,
+body.sc-brand-theme .account-page .tier-featured {
+  border-color: rgba(15,141,50,.45);
+}
+body.sc-brand-theme .account-page .tier-featured {
+  background: #f8fcf8;
+  box-shadow: 0 12px 28px rgba(15,141,50,.08);
+}
+body.sc-brand-theme .account-page :is(.ac-close,.ac-prep-grid,.fx-pairs-section) {
+  background-color: #f3faf5;
+}
+body.sc-brand-theme .account-page :is(.ac-platforms,.fx-dark,.pf-terminal,.pr-dark,.rh-dark,.pr-deposit,.pt-ib) {
+  background-color: #0e131c;
+}
+body.sc-brand-theme .account-page .lp-entity > span,
+body.sc-brand-theme .account-page .lp-entity a,
+body.sc-brand-theme .account-page .lp-entity p a,
+body.sc-brand-theme .account-page .lp-updated,
+body.sc-brand-theme .account-page .lp-help-link,
+body.sc-brand-theme .account-page .lp-contact-card .ac-eyebrow {
+  color: #68f67e;
+}
+body.sc-brand-theme .account-page .lp-document a { color: #0f7a2c; }
+body.sc-brand-theme .account-page .lp-section-heading h2,
+body.sc-brand-theme .account-page .lp-document h3 { color: #101820; }
+body.sc-brand-theme .account-page :focus-visible {
+  outline-color: #0f8d32;
+}
+@media (max-width: 860px) {
+  body.sc-brand-theme .header.header-light-home .nav-menu { color: #182230; background: #ffffff; }
+  body.sc-brand-theme .header.header-light-home .nav-menu .nav-link { color: #182230 !important; }
+}

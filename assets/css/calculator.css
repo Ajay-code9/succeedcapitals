@@ -1,39 +1,39 @@
 /* ==========================================================================
-   SPIKE BROKERAGE - INTERACTIVE MARGIN & PIP CALCULATOR
+   SUCCEEDCAPITAL BROKERAGE - INTERACTIVE MARGIN & PIP CALCULATOR
    Precision financial calculator component
    ========================================================================== */
 
-.spike-calc-section {
+.sc-calc-section {
   padding: 85px 0;
   background: #080B10;
   position: relative;
 }
 
-.spike-calc-box {
+.sc-calc-box {
   background: #0E131C;
-  border: 1px solid rgba(229, 184, 105, 0.28);
+  border: 1px solid rgba(15, 141, 50, 0.28);
   border-radius: 16px;
   padding: 42px 48px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(229, 184, 105, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(15, 141, 50, 0.08);
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   gap: 48px;
   align-items: center;
 }
 
-.spike-calc-left {
+.sc-calc-left {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-.spike-calc-field {
+.sc-calc-field {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.spike-calc-label {
+.sc-calc-label {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -42,17 +42,17 @@
   color: #CBD5E1;
 }
 
-.spike-calc-value-badge {
+.sc-calc-value-badge {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.88rem;
-  color: #E5B869;
-  background: rgba(229, 184, 105, 0.12);
+  color: #0f8d32;
+  background: rgba(15, 141, 50, 0.12);
   padding: 2px 8px;
   border-radius: 4px;
-  border: 1px solid rgba(229, 184, 105, 0.25);
+  border: 1px solid rgba(15, 141, 50, 0.25);
 }
 
-.spike-calc-select {
+.sc-calc-select {
   width: 100%;
   padding: 12px 16px;
   background: #141A26;
@@ -67,17 +67,17 @@
   cursor: pointer;
 }
 
-.spike-calc-select:focus {
-  border-color: #E5B869;
+.sc-calc-select:focus {
+  border-color: #0f8d32;
 }
 
-.spike-calc-pills {
+.sc-calc-pills {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
 }
 
-.spike-calc-pill-btn {
+.sc-calc-pill-btn {
   padding: 10px 8px;
   background: #141A26;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -91,25 +91,25 @@
   text-align: center;
 }
 
-.spike-calc-pill-btn:hover {
+.sc-calc-pill-btn:hover {
   color: #FFFFFF;
-  border-color: rgba(229, 184, 105, 0.4);
+  border-color: rgba(15, 141, 50, 0.4);
 }
 
-.spike-calc-pill-btn.active {
-  background: linear-gradient(135deg, rgba(229, 184, 105, 0.22) 0%, rgba(201, 150, 50, 0.22) 100%);
-  border-color: #E5B869;
-  color: #E5B869;
-  box-shadow: 0 0 12px rgba(229, 184, 105, 0.2);
+.sc-calc-pill-btn.active {
+  background: linear-gradient(135deg, rgba(15, 141, 50, 0.22) 0%, rgba(170, 130, 51, 0.22) 100%);
+  border-color: #0f8d32;
+  color: #0f8d32;
+  box-shadow: 0 0 12px rgba(15, 141, 50, 0.2);
 }
 
-.spike-calc-slider-wrap {
+.sc-calc-slider-wrap {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.spike-calc-slider {
+.sc-calc-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
@@ -120,23 +120,23 @@
   cursor: pointer;
 }
 
-.spike-calc-slider::-webkit-slider-thumb {
+.sc-calc-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #E5B869;
-  box-shadow: 0 0 10px rgba(229, 184, 105, 0.6);
+  background: #0f8d32;
+  box-shadow: 0 0 10px rgba(15, 141, 50, 0.6);
   cursor: pointer;
   transition: transform 0.15s ease;
 }
 
-.spike-calc-slider::-webkit-slider-thumb:hover {
+.sc-calc-slider::-webkit-slider-thumb:hover {
   transform: scale(1.15);
 }
 
-.spike-calc-right {
+.sc-calc-right {
   background: linear-gradient(145deg, #131A26 0%, #0E131C 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
@@ -146,31 +146,31 @@
   gap: 20px;
 }
 
-.spike-calc-result-header {
+.sc-calc-result-header {
   font-size: 0.76rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #E5B869;
+  color: #0f8d32;
   font-weight: 700;
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
-.spike-calc-grid-results {
+.sc-calc-grid-results {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
 
-.spike-calc-res-item {
+.sc-calc-res-item {
   background: #090D14;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 8px;
   padding: 16px;
 }
 
-.spike-calc-res-title {
+.sc-calc-res-title {
   font-size: 0.74rem;
   color: #64748B;
   text-transform: uppercase;
@@ -178,7 +178,7 @@
   margin-bottom: 6px;
 }
 
-.spike-calc-res-val {
+.sc-calc-res-val {
   font-family: 'JetBrains Mono', monospace;
   font-size: 1.35rem;
   font-weight: 800;
@@ -186,15 +186,15 @@
   line-height: 1.2;
 }
 
-.spike-calc-res-val.highlight {
-  color: #E5B869;
+.sc-calc-res-val.highlight {
+  color: #0f8d32;
 }
 
-.spike-calc-res-val.green {
+.sc-calc-res-val.green {
   color: #00C087;
 }
 
-.spike-calc-cta-row {
+.sc-calc-cta-row {
   margin-top: 8px;
   display: flex;
   flex-direction: column;
@@ -202,7 +202,7 @@
 }
 
 @media (max-width: 900px) {
-  .spike-calc-box {
+  .sc-calc-box {
     grid-template-columns: 1fr;
     gap: 32px;
     padding: 32px 24px;
@@ -210,7 +210,7 @@
 }
 
 @media (max-width: 480px) {
-  .spike-calc-grid-results {
+  .sc-calc-grid-results {
     grid-template-columns: 1fr;
   }
 }

@@ -1,5 +1,5 @@
 /**
- * SPIKE BROKERAGE - OFFICIAL SYMBOL & ASSET ICONS ENGINE
+ * SUCCEEDCAPITAL BROKERAGE - OFFICIAL SYMBOL & ASSET ICONS ENGINE
  * High-definition vector SVGs for all Forex Pairs, Indices, Metals, Commodities, Shares, and Crypto.
  * Replaces OS emoji fallbacks with official, retina-sharp institutional badges.
  */
@@ -261,17 +261,17 @@
     }
 
     // Default neutral circle badge
-    return `<span class="spike-sym-icon spike-sym-generic"><span class="spike-sym-letter">${cleanSym.substring(0, 2)}</span></span>`;
+    return `<span class="sc-sym-icon sc-sym-generic"><span class="sc-sym-letter">${cleanSym.substring(0, 2)}</span></span>`;
   }
 
   function wrapSingle(svgContent, extraClass, title) {
-    return `<span class="spike-sym-icon spike-sym-single ${extraClass || ''}" title="${title || ''}">${svgContent}</span>`;
+    return `<span class="sc-sym-icon sc-sym-single ${extraClass || ''}" title="${title || ''}">${svgContent}</span>`;
   }
 
   function wrapDual(baseSvg, quoteSvg, base, quote) {
-    return `<span class="spike-sym-icon spike-sym-dual" title="${base}/${quote}">` +
-      `<span class="spike-dual-base">${baseSvg}</span>` +
-      `<span class="spike-dual-quote">${quoteSvg}</span>` +
+    return `<span class="sc-sym-icon sc-sym-dual" title="${base}/${quote}">` +
+      `<span class="sc-dual-base">${baseSvg}</span>` +
+      `<span class="sc-dual-quote">${quoteSvg}</span>` +
     `</span>`;
   }
 
@@ -281,7 +281,7 @@
       const strong = col.querySelector('strong');
       if (!strong) return;
       const symText = strong.textContent.trim();
-      if (col.querySelector('.spike-sym-icon')) return;
+      if (col.querySelector('.sc-sym-icon')) return;
 
       const flagSpan = col.querySelector('.spec-flag-icon');
       const iconHtml = getIcon(symText);
@@ -295,9 +295,9 @@
     });
 
     // 2. Enhance chart workstation topbar badges
-    document.querySelectorAll('.spike-chart-sym-badge').forEach(badge => {
+    document.querySelectorAll('.sc-chart-sym-badge').forEach(badge => {
       const textSpan = badge.querySelector('span:last-child');
-      const iconSpan = badge.querySelector('.spike-chart-sym-icon');
+      const iconSpan = badge.querySelector('.sc-chart-sym-icon');
       if (textSpan && iconSpan && !iconSpan.querySelector('svg')) {
         const text = textSpan.textContent;
         const match = text.match(/(?:FX|INDICES|METALS|COMMODITIES|SHARES|CRYPTO):\s*([A-Z0-9/]+)/i);

@@ -11,30 +11,7 @@
 
   main.querySelectorAll('section').forEach((section) => {
     const sectionName = typeof section.className === 'string' ? section.className.toLowerCase() : '';
-    if (/intro|hero|faq|questions/.test(sectionName)) return;
-
-    if (section.classList.contains('lp-section')) {
-      const heading = section.querySelector(':scope > .lp-section-heading');
-      if (!heading) return;
-      const answer = document.createElement('div');
-      answer.className = 'sc-qa-answer';
-      const answerTrack = document.createElement('div');
-      answerTrack.className = 'sc-qa-answer-track';
-      while (heading.nextSibling) answerTrack.append(heading.nextSibling);
-      answer.append(answerTrack);
-      const prompt = document.createElement('div');
-      prompt.className = 'sc-qa-prompt';
-      prompt.append(heading);
-      const layout = document.createElement('div');
-      layout.className = 'sc-qa-layout';
-      layout.style.setProperty('--sc-qa-center-offset', `${layout.clientWidth / 2}px`);
-      layout.append(prompt, answer);
-      section.append(layout);
-      section.classList.add('sc-qa-section', 'sc-qa-legal', 'sc-qa-prepared');
-      heading.classList.add('sc-qa-question');
-      revealTargets.push(section);
-      return;
-    }
+    if (/intro|hero|faq|questions/.test(sectionName) || section.classList.contains('lp-section') || section.classList.contains('sc-enquiry-section')) return;
 
     const candidates = [...section.querySelectorAll('div[class*="grid"], div[class*="layout"]')];
     const layout = candidates.find((candidate) => {

@@ -14,7 +14,7 @@ body.sc-brand-theme .account-page{overflow:clip}
 .account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro) :is(p){color:#53626b;line-height:1.8}
 .account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro) :is(.markets-kicker,.forex-kicker,.crypto-kicker,.metals-kicker,.shares-kicker,.indices-kicker,.commodities-kicker,.platform-guide-kicker,.resource-kicker,.account-options-kicker,.partners-kicker,.spreads-kicker,.promotions-kicker){color:#128139;letter-spacing:.17em}
 /* Page-specific image mapping */
-.markets-redesign{--page-art:url('../../public/inner-heroes/markets-hero.png')}.forex-redesign{--page-art:url('../../public/inner-heroes/forex-hero.png')}.crypto-redesign{--page-art:url('../../public/inner-heroes/crypto-hero.png')}.metals-redesign{--page-art:url('../../public/inner-heroes/metals-hero.png')}.shares-redesign{--page-art:url('../../public/inner-heroes/shares-hero.png')}.indices-redesign{--page-art:url('../../public/inner-heroes/indices-hero.png')}.commodities-redesign{--page-art:url('../../public/inner-heroes/commodities-hero.png')}.platform-guide-page{--page-art:url('../../public/inner-heroes/platforms-hero.png')}.resource-redesign{--page-art:url('../../public/inner-heroes/resources-hero.png')}.account-options-page{--page-art:url('../../public/inner-heroes/account-types-hero.png')}.partners-redesign{--page-art:url('../../public/inner-heroes/partners-hero.png')}.spreads-redesign{--page-art:url('../../public/inner-heroes/spreads-hero.png')}.promotions-redesign{--page-art:url('../../public/inner-heroes/promotions-hero.png')}
+.markets-redesign{--page-art:url('../../public/inner-heroes/markets-hero.webp')}.forex-redesign{--page-art:url('../../public/inner-heroes/forex-hero.webp')}.crypto-redesign{--page-art:url('../../public/inner-heroes/crypto-hero.webp')}.metals-redesign{--page-art:url('../../public/inner-heroes/metals-hero.webp')}.shares-redesign{--page-art:url('../../public/inner-heroes/shares-hero.webp')}.indices-redesign{--page-art:url('../../public/inner-heroes/indices-hero.webp')}.commodities-redesign{--page-art:url('../../public/inner-heroes/commodities-hero.webp')}.platform-guide-page{--page-art:url('../../public/inner-heroes/platforms-hero.webp')}.resource-redesign{--page-art:url('../../public/inner-heroes/resources-hero.webp')}.account-options-page{--page-art:url('../../public/inner-heroes/account-types-hero.webp')}.partners-redesign{--page-art:url('../../public/inner-heroes/partners-hero.webp')}.spreads-redesign{--page-art:url('../../public/inner-heroes/spreads-hero.webp')}.promotions-redesign{--page-art:url('../../public/inner-heroes/promotions-hero.webp')}
 /* Refined section rhythm and components */
 .account-page :is(.markets-directory,.forex-explainer,.forex-pairs,.crypto-contract,.crypto-examples,.metals-comparison,.shares-ownership,.indices-method,.commodities-contract,.platform-option,.resource-learning,.account-comparison,.partners-routes,.spreads-components,.promotions-terms){padding-block:clamp(58px,7vw,92px)}
 .account-page :is(.market-entry,.forex-pair-list article,.crypto-example-list article,.metals-table>div,.shares-company-list article,.indices-example-list article,.commodity-list article,.platform-option,.resource-guide-list article,.account-option-table>div,.partner-route-list article,.spreads-cost-list article,.promotion-condition-list article){transition:background-color .2s ease,border-color .2s ease}
@@ -30,17 +30,17 @@ body.sc-brand-theme .account-page{overflow:clip}
 .account-page :is(.markets-questions,.forex-questions,.crypto-questions,.metals-questions,.shares-questions,.indices-questions,.commodities-questions,.platform-questions,.resource-glossary-section,.account-options-faq,.partners-questions,.spreads-questions,.promotions-faq){background:#fff}
 .account-page :is(.markets-question-list,.forex-question-list,.crypto-question-list,.metals-question-list,.shares-question-list,.indices-question-list,.commodities-question-list,.platform-questions,.account-faq-layout,.partners-question-list,.spreads-question-list,.promotions-question-list) details{padding-inline:14px}
 /* Legal pages: confident paper-like document treatment */
-.legal-draft-page{background:#f6f8f6}.legal-draft-page .lp-hero{padding-block:66px!important;background:linear-gradient(125deg,#eef7ef,#fff 68%)!important}.legal-draft-page .lp-hero-grid>div:first-child{max-width:760px}.legal-draft-page .lp-hero h1{font-size:clamp(2.8rem,5vw,4.2rem);letter-spacing:-.06em}.legal-draft-page .legal-draft-flag{padding:24px!important;box-shadow:0 14px 40px #11251b12!important}.legal-draft-page .lp-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:56px;padding-block:56px}.legal-draft-page .lp-sidebar{position:sticky;top:112px;align-self:start;padding:20px;background:#fff;border:1px solid #e0e9e2;box-shadow:0 10px 30px #1024190b}.legal-draft-page .lp-document{padding:clamp(28px,5vw,62px);background:#fff;border:1px solid #e3e9e4;box-shadow:0 15px 48px #1024190a}.legal-draft-page .lp-document .lp-section-heading{padding-top:22px;border-top:1px solid #e3e9e4}.legal-draft-page .lp-document .lp-draft-note{margin-bottom:30px;border-left-width:4px}.legal-draft-page .lp-contact-card{background:#f3faf4!important;padding:24px!important}
+.legal-doc-page{background:#f6f8f6}.legal-doc-page .lp-hero{padding-block:66px!important;background:linear-gradient(125deg,#eef7ef,#fff 68%)!important}.legal-doc-page .lp-hero-grid>div:first-child{max-width:760px}.legal-doc-page .lp-hero h1{font-size:clamp(2.8rem,5vw,4.2rem);letter-spacing:-.06em}.legal-doc-page .legal-entity-card{padding:24px!important;box-shadow:0 14px 40px #11251b12!important}.legal-doc-page .lp-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:56px;padding-block:56px}.legal-doc-page .lp-sidebar{position:sticky;top:112px;align-self:start;padding:20px;background:#fff;border:1px solid #e0e9e2;box-shadow:0 10px 30px #1024190b}.legal-doc-page .lp-document{padding:clamp(28px,5vw,62px);background:#fff;border:1px solid #e3e9e4;box-shadow:0 15px 48px #1024190a}.legal-doc-page .lp-document .lp-section{padding:28px 0 18px}.legal-doc-page .lp-document .lp-section-heading{padding-top:0;border-top:0;margin-bottom:16px}.legal-doc-page .lp-document .lp-draft-note{margin-bottom:28px;border-left-width:4px}.legal-doc-page .lp-contact-card{background:#f3faf4!important;padding:24px!important}
 /* Footer gains separation and legibility without inventing company details. */
 .sc-brand-theme .sc-footer{border-top:4px solid #13843b}.sc-brand-theme .sc-footer .sf-company{padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.12)}.sc-brand-theme .sc-footer .sf-disclosures{max-width:1150px;margin-inline:auto;padding-block:22px;border-top:1px solid rgba(255,255,255,.14);font-size:.78rem;line-height:1.85}.sc-brand-theme .sc-footer .sf-info-group p{max-width:34ch;color:#b9c5c0;line-height:1.7}
-@media(max-width:850px){.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro){min-height:auto;padding:42px 0 50px}.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro):before{inset:0 0 0 36%;opacity:.5}.account-page :is(.markets-intro-copy,.forex-intro-grid>div:first-child,.crypto-intro-grid>div:first-child,.metals-intro-grid>div:first-child,.shares-intro-grid>div:first-child,.indices-intro-grid>div:first-child,.commodities-intro-grid>div:first-child,.platform-guide-grid>div:first-child,.resource-intro-grid>div:first-child,.account-options-grid>div:first-child,.partners-intro-grid>div:first-child,.spreads-intro-grid>div:first-child,.promotions-intro-grid>div:first-child){max-width:100%;padding:28px}.account-page :is(.markets-intro-grid,.forex-intro-grid,.crypto-intro-grid,.metals-intro-grid,.shares-intro-grid,.indices-intro-grid,.commodities-intro-grid,.platform-guide-grid,.resource-intro-grid,.account-options-grid,.partners-intro-grid,.spreads-intro-grid,.promotions-intro-grid){min-height:0}.legal-draft-page .lp-hero-grid{grid-template-columns:1fr!important;gap:22px}.legal-draft-page .lp-layout{grid-template-columns:1fr;gap:26px}.legal-draft-page .lp-sidebar{position:static}}
-@media(max-width:600px){.account-page :is(.ac-container){width:calc(100% - 36px)}.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro){padding:23px 0 34px}.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro):before{inset:0;opacity:.62;background-image:linear-gradient(90deg,rgba(242,248,243,.55),rgba(242,248,243,.18)),var(--page-art);background-position:center;background-size:cover}.account-page :is(.markets-intro-copy,.forex-intro-grid>div:first-child,.crypto-intro-grid>div:first-child,.metals-intro-grid>div:first-child,.shares-intro-grid>div:first-child,.indices-intro-grid>div:first-child,.commodities-intro-grid>div:first-child,.platform-guide-grid>div:first-child,.resource-intro-grid>div:first-child,.account-options-grid>div:first-child,.partners-intro-grid>div:first-child,.spreads-intro-grid>div:first-child,.promotions-intro-grid>div:first-child){padding:23px 20px;background:rgba(255,255,255,.91);box-shadow:0 12px 38px rgba(14,35,22,.1)}.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro) h1{font-size:clamp(2.45rem,11vw,3.45rem)}.legal-draft-page .lp-hero{padding-block:34px!important}.legal-draft-page .lp-layout{padding-block:28px}.legal-draft-page .lp-document{padding:24px 20px}.legal-draft-page .lp-sidebar{padding:14px}}
+@media(max-width:850px){.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro){min-height:auto;padding:42px 0 50px}.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro):before{inset:0 0 0 36%;opacity:.5}.account-page :is(.markets-intro-copy,.forex-intro-grid>div:first-child,.crypto-intro-grid>div:first-child,.metals-intro-grid>div:first-child,.shares-intro-grid>div:first-child,.indices-intro-grid>div:first-child,.commodities-intro-grid>div:first-child,.platform-guide-grid>div:first-child,.resource-intro-grid>div:first-child,.account-options-grid>div:first-child,.partners-intro-grid>div:first-child,.spreads-intro-grid>div:first-child,.promotions-intro-grid>div:first-child){max-width:100%;padding:28px}.account-page :is(.markets-intro-grid,.forex-intro-grid,.crypto-intro-grid,.metals-intro-grid,.shares-intro-grid,.indices-intro-grid,.commodities-intro-grid,.platform-guide-grid,.resource-intro-grid,.account-options-grid,.partners-intro-grid,.spreads-intro-grid,.promotions-intro-grid){min-height:0}.legal-doc-page .lp-hero-grid{grid-template-columns:1fr!important;gap:22px}.legal-doc-page .lp-layout{grid-template-columns:1fr;gap:26px}.legal-doc-page .lp-sidebar{position:static}}
+@media(max-width:600px){.account-page :is(.ac-container){width:calc(100% - 36px)}.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro){padding:23px 0 34px}.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro):before{inset:0;opacity:.62;background-image:linear-gradient(90deg,rgba(242,248,243,.55),rgba(242,248,243,.18)),var(--page-art);background-position:center;background-size:cover}.account-page :is(.markets-intro-copy,.forex-intro-grid>div:first-child,.crypto-intro-grid>div:first-child,.metals-intro-grid>div:first-child,.shares-intro-grid>div:first-child,.indices-intro-grid>div:first-child,.commodities-intro-grid>div:first-child,.platform-guide-grid>div:first-child,.resource-intro-grid>div:first-child,.account-options-grid>div:first-child,.partners-intro-grid>div:first-child,.spreads-intro-grid>div:first-child,.promotions-intro-grid>div:first-child){padding:23px 20px;background:rgba(255,255,255,.91);box-shadow:0 12px 38px rgba(14,35,22,.1)}.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro) h1{font-size:clamp(2.45rem,11vw,3.45rem)}.legal-doc-page .lp-hero{padding-block:34px!important}.legal-doc-page .lp-layout{padding-block:28px}.legal-doc-page .lp-document{padding:24px 20px}.legal-doc-page .lp-sidebar{padding:14px}}
 @media(prefers-reduced-motion:reduce){.account-page :is(.market-entry,.forex-pair-list article,.crypto-example-list article,.metals-table>div,.shares-company-list article,.indices-example-list article,.commodity-list article,.platform-option,.resource-guide-list article,.account-option-table>div,.partner-route-list article,.spreads-cost-list article,.promotion-condition-list article){transition:none}}
 
 /* New page-specific legal hero art */
-.legal-privacy{--page-art:url('../../public/inner-heroes/privacy-hero.png')}.legal-amlpolicy{--page-art:url('../../public/inner-heroes/aml-policy-hero.png')}.legal-deposits{--page-art:url('../../public/inner-heroes/deposits-hero.png')}.legal-restrictedcountries{--page-art:url('../../public/inner-heroes/restricted-countries-hero.png')}.legal-riskdisclosure{--page-art:url('../../public/inner-heroes/risk-disclosure-hero.png')}.legal-acknowledgement{--page-art:url('../../public/inner-heroes/acknowledgement-hero.png')}
-.legal-draft-page .lp-hero{position:relative;isolation:isolate;overflow:hidden}.legal-draft-page .lp-hero:before{content:'';position:absolute;z-index:-1;inset:0 0 0 43%;background-image:linear-gradient(90deg,#eef7ef 0%,rgba(238,247,239,.76) 18%,rgba(238,247,239,.08) 70%),var(--page-art);background-size:cover;background-position:center;opacity:.98}.legal-draft-page .lp-hero-grid{position:relative;z-index:1;align-items:center}
-@media(max-width:600px){.legal-draft-page .lp-hero:before{inset:0;opacity:.42;background-image:linear-gradient(90deg,rgba(238,247,239,.75),rgba(238,247,239,.48)),var(--page-art)}}
+.legal-privacy{--page-art:url('../../public/inner-heroes/privacy-hero.webp')}.legal-amlpolicy{--page-art:url('../../public/inner-heroes/aml-policy-hero.webp')}.legal-deposits{--page-art:url('../../public/inner-heroes/deposits-hero.webp')}.legal-restrictedcountries{--page-art:url('../../public/inner-heroes/restricted-countries-hero.webp')}.legal-riskdisclosure{--page-art:url('../../public/inner-heroes/risk-disclosure-hero.webp')}.legal-acknowledgement{--page-art:url('../../public/inner-heroes/acknowledgement-hero.webp')}
+.legal-doc-page .lp-hero{position:relative;isolation:isolate;overflow:hidden}.legal-doc-page .lp-hero:before{content:'';position:absolute;z-index:-1;inset:0 0 0 43%;background-image:linear-gradient(90deg,#eef7ef 0%,rgba(238,247,239,.76) 18%,rgba(238,247,239,.08) 70%),var(--page-art);background-size:cover;background-position:center;opacity:.98}.legal-doc-page .lp-hero-grid{position:relative;z-index:1;align-items:center}
+@media(max-width:600px){.legal-doc-page .lp-hero:before{inset:0;opacity:.42;background-image:linear-gradient(90deg,rgba(238,247,239,.75),rgba(238,247,239,.48)),var(--page-art)}}
 
 /* Fit the complete artwork and keep hero copy inside its panel at every width. */
 .markets-redesign .markets-intro:before,.forex-redesign .forex-intro:before,.crypto-redesign .crypto-intro:before,.metals-redesign .metals-intro:before,.shares-redesign .shares-intro:before,.indices-redesign .indices-intro:before,.commodities-redesign .commodities-intro:before,.platform-guide-page .platform-guide-intro:before,.resource-redesign .resource-intro:before,.account-options-page .account-options-intro:before,.partners-redesign .partners-intro:before,.spreads-redesign .spreads-intro:before,.promotions-redesign .promotions-intro:before{inset:0;background-image:linear-gradient(90deg,#f2f8f3 0%,rgba(242,248,243,.88) 34%,rgba(242,248,243,.2) 74%,rgba(16,26,34,.08) 100%),var(--page-art);background-size:cover,auto 100%;background-position:center,right center;background-repeat:no-repeat,no-repeat}
@@ -48,15 +48,15 @@ body.sc-brand-theme .account-page{overflow:clip}
 .account-page :is(.markets-intro-copy,.forex-intro-grid>div:first-child,.crypto-intro-grid>div:first-child,.metals-intro-grid>div:first-child,.shares-intro-grid>div:first-child,.indices-intro-grid>div:first-child,.commodities-intro-grid>div:first-child,.platform-guide-grid>div:first-child,.resource-intro-grid>div:first-child,.account-options-grid>div:first-child,.partners-intro-grid>div:first-child,.spreads-intro-grid>div:first-child,.promotions-intro-grid>div:first-child){width:100%;max-width:720px;min-width:0;padding:clamp(24px,2.6vw,38px);overflow-wrap:anywhere}
 .account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro) h1{max-width:22ch;font-size:clamp(2.35rem,3.35vw,3.75rem);line-height:1.04;letter-spacing:-.055em;overflow-wrap:normal;text-wrap:balance}
 .account-page :is(.markets-intro-grid,.forex-intro-grid,.crypto-intro-grid,.metals-intro-grid,.shares-intro-grid,.indices-intro-grid,.commodities-intro-grid,.platform-guide-grid,.resource-intro-grid,.account-options-grid,.partners-intro-grid,.spreads-intro-grid,.promotions-intro-grid)>:last-child{min-width:0;max-width:100%;}
-.legal-draft-page .lp-hero:before{inset:0;background-image:linear-gradient(90deg,#eef7ef 0%,rgba(238,247,239,.82) 36%,rgba(238,247,239,.18) 76%),var(--page-art);background-size:cover,auto 100%;background-position:center,right center;background-repeat:no-repeat,no-repeat}
-.legal-draft-page .lp-hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(260px,.65fr)!important;gap:clamp(24px,4vw,56px)}
-.legal-draft-page .lp-hero-grid>div:first-child{min-width:0;max-width:760px;padding:clamp(24px,2.6vw,38px);background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.85);box-shadow:0 18px 54px rgba(14,35,22,.1);overflow-wrap:anywhere}
-.legal-draft-page .lp-hero h1{max-width:20ch;font-size:clamp(2.35rem,3.35vw,3.75rem);line-height:1.04;letter-spacing:-.055em;text-wrap:balance;overflow-wrap:normal}
-.legal-draft-page .legal-draft-flag{min-width:0;overflow-wrap:anywhere}
-@media(max-width:1000px){.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro){min-height:0;padding-block:40px}.account-page :is(.markets-intro-grid,.forex-intro-grid,.crypto-intro-grid,.metals-intro-grid,.shares-intro-grid,.indices-intro-grid,.commodities-intro-grid,.platform-guide-grid,.resource-intro-grid,.account-options-grid,.partners-intro-grid,.spreads-intro-grid,.promotions-intro-grid){grid-template-columns:minmax(0,1fr);gap:22px}.account-page :is(.markets-intro-copy,.forex-intro-grid>div:first-child,.crypto-intro-grid>div:first-child,.metals-intro-grid>div:first-child,.shares-intro-grid>div:first-child,.indices-intro-grid>div:first-child,.commodities-intro-grid>div:first-child,.platform-guide-grid>div:first-child,.resource-intro-grid>div:first-child,.account-options-grid>div:first-child,.partners-intro-grid>div:first-child,.spreads-intro-grid>div:first-child,.promotions-intro-grid>div:first-child){max-width:720px}.legal-draft-page .lp-hero-grid{grid-template-columns:minmax(0,1fr)!important}.legal-draft-page .lp-hero-grid>div:first-child{max-width:720px}}
-@media(max-width:600px){.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro):before{inset:0;background-image:linear-gradient(180deg,rgba(242,248,243,.2),rgba(242,248,243,.58)),var(--page-art);background-size:cover,100% auto;background-position:center,center bottom}.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro) h1{font-size:clamp(2rem,8vw,2.75rem);line-height:1.08;letter-spacing:-.045em}.account-page :is(.markets-intro-copy,.forex-intro-grid>div:first-child,.crypto-intro-grid>div:first-child,.metals-intro-grid>div:first-child,.shares-intro-grid>div:first-child,.indices-intro-grid>div:first-child,.commodities-intro-grid>div:first-child,.platform-guide-grid>div:first-child,.resource-intro-grid>div:first-child,.account-options-grid>div:first-child,.partners-intro-grid>div:first-child,.spreads-intro-grid>div:first-child,.promotions-intro-grid>div:first-child){padding:22px 18px;background:rgba(255,255,255,.93)}.legal-draft-page .lp-hero:before{background-image:linear-gradient(180deg,rgba(238,247,239,.2),rgba(238,247,239,.62)),var(--page-art);background-size:cover,100% auto;background-position:center,center bottom}.legal-draft-page .lp-hero-grid>div:first-child{padding:22px 18px}.legal-draft-page .lp-hero h1{font-size:clamp(2rem,8vw,2.75rem);line-height:1.08}}
-@media(max-width:1000px){.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro){padding-bottom:clamp(260px,42vw,380px)}.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro):before{inset:auto 0 0;height:clamp(250px,40vw,360px);opacity:1;background-image:linear-gradient(180deg,#f2f8f3 0%,rgba(242,248,243,.68) 22%,rgba(242,248,243,.06) 58%,rgba(16,26,34,.08) 100%),var(--page-art);background-size:cover,cover;background-position:center,center 48%;background-repeat:no-repeat,no-repeat}.legal-draft-page .lp-hero{padding-bottom:clamp(260px,42vw,380px)!important}.legal-draft-page .lp-hero:before{inset:auto 0 0;height:clamp(250px,40vw,360px);opacity:1;background-image:linear-gradient(180deg,#eef7ef 0%,rgba(238,247,239,.7) 22%,rgba(238,247,239,.06) 58%,rgba(16,26,34,.08) 100%),var(--page-art);background-size:cover,cover;background-position:center,center 48%;background-repeat:no-repeat,no-repeat}}
-@media(max-width:600px){.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro){padding-bottom:clamp(225px,54vw,290px)}.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro):before{height:clamp(210px,50vw,270px);background-size:cover,cover;background-position:center,center 50%}.legal-draft-page .lp-hero{padding-bottom:clamp(225px,54vw,290px)!important}.legal-draft-page .lp-hero:before{height:clamp(210px,50vw,270px);background-size:cover,cover;background-position:center,center 50%}}
+.legal-doc-page .lp-hero:before{inset:0;background-image:linear-gradient(90deg,#eef7ef 0%,rgba(238,247,239,.82) 36%,rgba(238,247,239,.18) 76%),var(--page-art);background-size:cover,auto 100%;background-position:center,right center;background-repeat:no-repeat,no-repeat}
+.legal-doc-page .lp-hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(260px,.65fr)!important;gap:clamp(24px,4vw,56px)}
+.legal-doc-page .lp-hero-grid>div:first-child{min-width:0;max-width:760px;padding:clamp(24px,2.6vw,38px);background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.85);box-shadow:0 18px 54px rgba(14,35,22,.1);overflow-wrap:anywhere}
+.legal-doc-page .lp-hero h1,.premium-account .legal-doc-page .lp-hero h1{max-width:20ch;font-size:clamp(2.35rem,3.35vw,3.75rem);line-height:1.04;letter-spacing:-.055em;text-wrap:balance;overflow-wrap:normal;hyphens:none}
+.legal-doc-page .legal-entity-card{min-width:0;overflow-wrap:anywhere}
+@media(max-width:1000px){.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro){min-height:0;padding-block:40px}.account-page :is(.markets-intro-grid,.forex-intro-grid,.crypto-intro-grid,.metals-intro-grid,.shares-intro-grid,.indices-intro-grid,.commodities-intro-grid,.platform-guide-grid,.resource-intro-grid,.account-options-grid,.partners-intro-grid,.spreads-intro-grid,.promotions-intro-grid){grid-template-columns:minmax(0,1fr);gap:22px}.account-page :is(.markets-intro-copy,.forex-intro-grid>div:first-child,.crypto-intro-grid>div:first-child,.metals-intro-grid>div:first-child,.shares-intro-grid>div:first-child,.indices-intro-grid>div:first-child,.commodities-intro-grid>div:first-child,.platform-guide-grid>div:first-child,.resource-intro-grid>div:first-child,.account-options-grid>div:first-child,.partners-intro-grid>div:first-child,.spreads-intro-grid>div:first-child,.promotions-intro-grid>div:first-child){max-width:720px}.legal-doc-page .lp-hero-grid{grid-template-columns:minmax(0,1fr)!important}.legal-doc-page .lp-hero-grid>div:first-child{max-width:720px}}
+@media(max-width:600px){.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro):before{inset:0;background-image:linear-gradient(180deg,rgba(242,248,243,.2),rgba(242,248,243,.58)),var(--page-art);background-size:cover,100% auto;background-position:center,center bottom}.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro) h1{font-size:clamp(2rem,8vw,2.75rem);line-height:1.08;letter-spacing:-.045em}.account-page :is(.markets-intro-copy,.forex-intro-grid>div:first-child,.crypto-intro-grid>div:first-child,.metals-intro-grid>div:first-child,.shares-intro-grid>div:first-child,.indices-intro-grid>div:first-child,.commodities-intro-grid>div:first-child,.platform-guide-grid>div:first-child,.resource-intro-grid>div:first-child,.account-options-grid>div:first-child,.partners-intro-grid>div:first-child,.spreads-intro-grid>div:first-child,.promotions-intro-grid>div:first-child){padding:22px 18px;background:rgba(255,255,255,.93)}.legal-doc-page .lp-hero:before{background-image:linear-gradient(180deg,rgba(238,247,239,.2),rgba(238,247,239,.62)),var(--page-art);background-size:cover,100% auto;background-position:center,center bottom}.legal-doc-page .lp-hero-grid>div:first-child{padding:22px 18px}.legal-doc-page .lp-hero h1,.premium-account .legal-doc-page .lp-hero h1{font-size:clamp(1.65rem,7.2vw,2.45rem);line-height:1.1;letter-spacing:-.04em}}
+@media(max-width:1000px){.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro){padding-bottom:clamp(260px,42vw,380px)}.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro):before{inset:auto 0 0;height:clamp(250px,40vw,360px);opacity:1;background-image:linear-gradient(180deg,#f2f8f3 0%,rgba(242,248,243,.68) 22%,rgba(242,248,243,.06) 58%,rgba(16,26,34,.08) 100%),var(--page-art);background-size:cover,cover;background-position:center,center 48%;background-repeat:no-repeat,no-repeat}.legal-doc-page .lp-hero{padding-bottom:clamp(260px,42vw,380px)!important}.legal-doc-page .lp-hero:before{inset:auto 0 0;height:clamp(250px,40vw,360px);opacity:1;background-image:linear-gradient(180deg,#eef7ef 0%,rgba(238,247,239,.7) 22%,rgba(238,247,239,.06) 58%,rgba(16,26,34,.08) 100%),var(--page-art);background-size:cover,cover;background-position:center,center 48%;background-repeat:no-repeat,no-repeat}}
+@media(max-width:600px){.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro){padding-bottom:clamp(225px,54vw,290px)}.account-page :is(.markets-intro,.forex-intro,.crypto-intro,.metals-intro,.shares-intro,.indices-intro,.commodities-intro,.platform-guide-intro,.resource-intro,.account-options-intro,.partners-intro,.spreads-intro,.promotions-intro):before{height:clamp(210px,50vw,270px);background-size:cover,cover;background-position:center,center 50%}.legal-doc-page .lp-hero{padding-bottom:clamp(225px,54vw,290px)!important}.legal-doc-page .lp-hero:before{height:clamp(210px,50vw,270px);background-size:cover,cover;background-position:center,center 50%}}
 
 /* Scroll reveal: keep layout fixed and animate only compositor-friendly transforms. */
 .sc-brand-theme .sc-qa-section{position:relative;isolation:isolate}
@@ -77,6 +77,7 @@ body.sc-brand-theme .account-page{overflow:clip}
 .sc-brand-theme .sc-qa-legal .sc-qa-answer-track>*:last-child{margin-bottom:0}
 @media(max-width:760px){.sc-brand-theme .sc-qa-section .sc-qa-layout{grid-template-columns:minmax(0,1fr);gap:18px}.sc-brand-theme .sc-qa-section .sc-qa-prompt{grid-column:1;grid-row:1;grid-template-columns:minmax(0,1fr);gap:0}.sc-brand-theme .sc-qa-section .sc-qa-question{grid-column:1;left:0;width:fit-content;max-width:100%;margin-inline:auto;transform:none;text-align:left}.sc-brand-theme .sc-qa-section.sc-qa-moving-left .sc-qa-question{transform:none}.sc-brand-theme .sc-qa-section .sc-qa-layout:after{display:none}.sc-brand-theme .sc-qa-section .sc-qa-prompt:after{position:absolute;right:0;bottom:-9px;left:0;height:1px;background:linear-gradient(90deg,transparent,#13843b 12%,#13843b 88%,transparent);content:"";opacity:0;transform:scaleX(.2);transform-origin:left;transition:opacity .22s ease,transform .32s cubic-bezier(.2,.72,.2,1)}.sc-brand-theme .sc-qa-section.sc-qa-line .sc-qa-prompt:after{opacity:1;transform:scaleX(1)}.sc-brand-theme .sc-qa-section .sc-qa-answer{grid-column:1;grid-row:2}.sc-brand-theme .sc-qa-legal .sc-qa-layout,.sc-brand-theme .sc-qa-legal .sc-qa-prompt{grid-template-columns:minmax(0,1fr);gap:18px}}
 @media(prefers-reduced-motion:reduce){.sc-brand-theme .sc-qa-question,.sc-brand-theme .sc-qa-answer,.sc-brand-theme .sc-qa-answer-track{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}}
+.sc-brand-theme .sc-qa-section.sc-qa-instant :is(.sc-qa-question,.sc-qa-answer,.sc-qa-answer-track,.sc-qa-layout:after,.sc-qa-prompt:after){transition:none!important}
 body.sc-brand-theme .account-page :is(.markets-checks,.forex-drivers,.crypto-risk,.metals-drivers,.shares-drivers,.indices-drivers,.commodities-drivers,.account-pricing-guide) :is(h2,h3){color:#ffffff}
 body.sc-brand-theme .account-page :is(.markets-checks,.forex-drivers,.crypto-risk,.metals-drivers,.shares-drivers,.indices-drivers,.commodities-drivers,.account-pricing-guide) :is(p,li){color:#d2dce4;line-height:1.78}
 body.sc-brand-theme .account-page :is(.markets-checks-list article,.forex-driver-grid article,.crypto-risk-grid article,.metals-driver-grid article,.shares-driver-grid article,.indices-driver-grid article,.commodities-driver-grid article,.account-pricing-list article){padding:22px 20px;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(255,255,255,.045)}
@@ -213,8 +214,319 @@ body.sc-brand-theme .account-page .shares-compare-head{
   background: #f7f9f7;
 }
 @media (max-width: 860px){
-  body.sc-brand-theme .account-page :is(.account-table-head,.platform-compare-head,.shares-compare-head){
+  body.sc-brand-theme .account-page :is(.account-table-head,.platform-compare-head,.shares-compare-head,.sc-tier-head){
     top: 65px;
   }
 }
+
+/* Account Tier Specifications Table (Standard / Raw+ / Elite) */
+body.sc-brand-theme .account-page .sc-tier-table{
+  margin-bottom: 42px;
+  border-bottom: 1px solid #cbd5e1;
+}
+body.sc-brand-theme .account-page .sc-tier-head,
+body.sc-brand-theme .account-page .sc-tier-row{
+  display: grid;
+  grid-template-columns: minmax(160px, .9fr) repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: center;
+  padding: 16px 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+body.sc-brand-theme .account-page .sc-tier-head{
+  position: sticky;
+  top: 77px;
+  z-index: 25;
+  background: #ffffff;
+  border-top: 2px solid #0f8d32;
+  border-bottom: 1.5px solid #cbd5e1;
+  box-shadow: 0 6px 14px rgba(16, 24, 40, 0.06);
+}
+body.sc-brand-theme .account-page .sc-tier-head > span{
+  color: #64717d;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+body.sc-brand-theme .account-page .sc-tier-col{
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+body.sc-brand-theme .account-page .sc-tier-col strong{
+  color: #111b24;
+  font-size: .98rem;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+body.sc-brand-theme .account-page .sc-tier-col small{
+  color: #0f8d32;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+body.sc-brand-theme .account-page .sc-tier-row > span{
+  color: #34414d;
+  font-size: .82rem;
+  font-weight: 750;
+}
+body.sc-brand-theme .account-page .sc-tier-row > strong,
+body.sc-brand-theme .account-page .sc-tier-row > div{
+  color: #17212b;
+  font-size: .86rem;
+  font-weight: 600;
+}
+body.sc-brand-theme .account-page .sc-tier-row > div[data-tier]::before{
+  display: none;
+  content: attr(data-tier);
+  font-size: .64rem;
+  font-weight: 800;
+  color: #0f8d32;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+body.sc-brand-theme .account-page .sc-tier-cta-row{
+  border-bottom: 0;
+  padding-top: 20px;
+}
+body.sc-brand-theme .account-page .sc-tier-cta{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #0f8d32;
+  color: #ffffff;
+  font-size: .78rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background-color .18s ease, transform .18s ease;
+}
+body.sc-brand-theme .account-page .sc-tier-cta:hover{
+  background: #08752a;
+  transform: translateY(-1px);
+}
+body.sc-brand-theme .account-page .sc-tier-cta--secondary{
+  background: #eff8f1;
+  color: #0b6c28;
+  border: 1px solid #0f8d3240;
+}
+body.sc-brand-theme .account-page .sc-tier-cta--secondary:hover{
+  background: #e2f4e6;
+}
+body.sc-brand-theme .account-page .sc-sub-heading{
+  margin-top: 12px;
+}
+@media (max-width: 760px){
+  body.sc-brand-theme .account-page .sc-tier-head{
+    display: none;
+  }
+  body.sc-brand-theme .account-page .sc-tier-row{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px 0;
+  }
+  body.sc-brand-theme .account-page .sc-tier-row > span{
+    grid-column: 1 / -1;
+    color: #111b24;
+    font-size: .82rem;
+    padding-bottom: 2px;
+  }
+  body.sc-brand-theme .account-page .sc-tier-row > div[data-tier]::before{
+    display: block;
+  }
+  body.sc-brand-theme .account-page .sc-tier-cta-row{
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Enquiry Forms (Support, Partners, Promotions) */
+body.sc-brand-theme .account-page .sc-enquiry-section{
+  padding: 64px 0;
+  background: #f3faf5;
+  border-top: 1px solid #0f8d321a;
+  border-bottom: 1px solid #0f8d321a;
+}
+body.sc-brand-theme .account-page .sc-enquiry-grid{
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+body.sc-brand-theme .account-page .sc-enquiry-copy h2{
+  margin: 12px 0 14px;
+  color: #111b24;
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+body.sc-brand-theme .account-page .sc-enquiry-copy p{
+  max-width: 48ch;
+  margin: 0 0 16px;
+  color: #52606d;
+  font-size: .9rem;
+  line-height: 1.8;
+}
+body.sc-brand-theme .account-page .sc-direct-mail{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #0b6c28;
+  font-size: .86rem;
+  font-weight: 750;
+}
+body.sc-brand-theme .account-page .sc-enquiry-card{
+  padding: clamp(22px, 3vw, 32px);
+  background: #ffffff;
+  border: 1px solid #dbe6de;
+  border-top: 3px solid #0f8d32;
+  border-radius: 10px;
+  box-shadow: 0 14px 36px rgba(16, 36, 25, 0.06);
+}
+body.sc-brand-theme .account-page .sc-enquiry-form{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 16px;
+}
+body.sc-brand-theme .account-page .sc-field{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+body.sc-brand-theme .account-page .sc-field--full{
+  grid-column: 1 / -1;
+}
+body.sc-brand-theme .account-page .sc-field label{
+  color: #1e293b;
+  font-size: .76rem;
+  font-weight: 750;
+}
+body.sc-brand-theme .account-page .sc-field input,
+body.sc-brand-theme .account-page .sc-field select,
+body.sc-brand-theme .account-page .sc-field textarea{
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+  font-size: .88rem;
+  line-height: 1.45;
+}
+body.sc-brand-theme .account-page .sc-field textarea{
+  min-height: 96px;
+  resize: vertical;
+}
+body.sc-brand-theme .account-page .sc-field :is(input,select,textarea):focus{
+  outline: none;
+  border-color: #0f8d32;
+  box-shadow: 0 0 0 3px rgba(15, 141, 50, 0.12);
+}
+body.sc-brand-theme .account-page .sc-enquiry-submit{
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 7px;
+  background: #0f8d32;
+  color: #ffffff;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background-color .18s ease, transform .18s ease;
+}
+body.sc-brand-theme .account-page .sc-enquiry-submit:hover{
+  background: #08752a;
+  transform: translateY(-1px);
+}
+body.sc-brand-theme .account-page .sc-enquiry-confirm{
+  display: grid;
+  gap: 14px;
+}
+body.sc-brand-theme .account-page .sc-enquiry-confirm-head{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+body.sc-brand-theme .account-page .sc-enquiry-confirm-head span{
+  color: #0f8d32;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+body.sc-brand-theme .account-page .sc-enquiry-confirm-head strong{
+  color: #111b24;
+  font-size: 1.15rem;
+}
+body.sc-brand-theme .account-page .sc-enquiry-confirm p{
+  margin: 0;
+  color: #52606d;
+  font-size: .86rem;
+  line-height: 1.7;
+}
+body.sc-brand-theme .account-page .sc-enquiry-summary{
+  padding: 13px 15px;
+  border-radius: 7px;
+  background: #f8faf8;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: .8rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+body.sc-brand-theme .account-page .sc-enquiry-confirm-actions{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+body.sc-brand-theme .account-page .sc-enquiry-confirm-actions a,
+body.sc-brand-theme .account-page .sc-enquiry-confirm-actions button{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+body.sc-brand-theme .account-page .sc-btn-primary{
+  border: 0;
+  background: #0f8d32;
+  color: #ffffff;
+  text-decoration: none;
+}
+body.sc-brand-theme .account-page .sc-btn-secondary{
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+}
+@media (max-width: 860px){
+  body.sc-brand-theme .account-page .sc-enquiry-grid{
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+@media (max-width: 560px){
+  body.sc-brand-theme .account-page .sc-enquiry-form{
+    grid-template-columns: 1fr;
+  }
+}
+
 

@@ -3,27 +3,57 @@
  * Global interactive handlers, real-time ticker animation, modal dialogs, and navigation
  */
 
-// Keep page navigation at the start of each destination, including browser
-// back/forward restores. Same-page anchors still work as normal.
+// Keep non-hash page navigation at the top, while aligning #section anchors directly below the fixed header.
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+function alignToHash(hash, smooth = false) {
+  if (!hash || hash === '#') return false;
+  let target = null;
+  try {
+    target = document.getElementById(decodeURIComponent(hash.slice(1))) || document.querySelector(hash);
+  } catch {
+    return false;
+  }
+  if (!target) return false;
+
+  const qa = target.closest('.sc-qa-section') || target.querySelector('.sc-qa-section');
+  if (qa) qa.classList.add('sc-qa-instant', 'sc-qa-centered', 'sc-qa-moving-left', 'sc-qa-left', 'sc-qa-line', 'sc-qa-visible');
+
+  const header = document.querySelector('.header');
+  const getHeaderOffset = () => (header ? Math.ceil(header.getBoundingClientRect().bottom) : 0);
+
+  const initialTop = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - getHeaderOffset()));
+  window.scrollTo({ top: initialTop, left: 0, behavior: smooth ? 'smooth' : 'instant' });
+
+  if (!smooth) {
+    if (header) header.classList.toggle('scrolled', initialTop > 20);
+    requestAnimationFrame(() => {
+      const settledTop = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - getHeaderOffset()));
+      window.scrollTo({ top: settledTop, left: 0, behavior: 'instant' });
+    });
+  }
+  return true;
+}
+
 window.addEventListener('pageshow', () => {
-  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  if (!window.location.hash) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    return;
+  }
+  alignToHash(window.location.hash, false);
 });
 
-// Cross-page links with a fragment were landing halfway down the destination.
-// Preserve same-page anchors, but open a newly selected page at its top.
-document.addEventListener('click', (event) => {
-  const link = event.target.closest('a[href]');
-  if (!link) return;
+window.addEventListener('load', () => {
+  if (window.location.hash) {
+    alignToHash(window.location.hash, false);
+  }
+});
 
-  const destination = new URL(link.href, window.location.href);
-  if (destination.origin !== window.location.origin ||
-      destination.pathname === window.location.pathname ||
-      !destination.hash) return;
-
-  destination.hash = '';
-  link.href = `${destination.pathname}${destination.search}`;
-}, true);
+window.addEventListener('hashchange', () => {
+  if (window.location.hash) {
+    alignToHash(window.location.hash, false);
+  }
+});
 
 document.addEventListener('DOMContentLoaded', () => {
   initMotionVisibility();
@@ -32,6 +62,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initDesktopDropdowns();
   initModals();
   initSmoothScroll();
+  initEnquiryForms();
+  if (window.location.hash) alignToHash(window.location.hash, false);
 });
 
 /* Sticky Header & Dynamic Height Synchronizer */
@@ -343,12 +375,16 @@ function closeModal(modal) {
 
 /* Smooth Scrolling */
 function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(anchor => {
+  document.querySelectorAll('a[href*="#"]').forEach(anchor => {
+    const raw = anchor.getAttribute('href');
+    if (!raw || raw === '#') return;
     anchor.addEventListener('click', function(e) {
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
+      let dest;
+      try { dest = new URL(this.href, window.location.href); } catch { return; }
+      if (dest.origin !== window.location.origin || dest.pathname !== window.location.pathname || !dest.hash) return;
+      if (alignToHash(dest.hash, true)) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
+        history.pushState(null, '', dest.hash);
       }
     });
   });
@@ -399,4 +435,81 @@ function initMotionVisibility() {
   }, { rootMargin: '80px' });
   sections.forEach(section => observer.observe(section));
   window.addEventListener('pagehide', event => { if (!event.persisted) observer.disconnect(); });
+}
+
+/* Interactive Support, Partner, and Promotion Enquiry Forms */
+function initEnquiryForms() {
+  document.querySelectorAll('[data-enquiry-route]').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const route = trigger.getAttribute('data-enquiry-route');
+      const select = document.querySelector('#partner-enquiry select[name="topic"]');
+      if (select && route) {
+        const option = [...select.options].find(opt => opt.value === route || opt.textContent.trim() === route);
+        if (option) select.value = option.value;
+      }
+    });
+  });
+
+  document.querySelectorAll('form.sc-enquiry-form').forEach(form => {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const card = form.closest('.sc-enquiry-card');
+      const title = form.getAttribute('data-enquiry-type') || 'General Enquiry';
+      const data = new FormData(form);
+      const lines = [];
+      for (const [key, val] of data.entries()) {
+        const clean = String(val || '').trim();
+        if (!clean) continue;
+        const label = key.replace(/[-_]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        lines.push(`${label}: ${clean}`);
+      }
+
+      const ref = `SC-${Date.now().toString(36).slice(-6).toUpperCase()}`;
+      const summaryText = `Reference: ${ref}\nType: ${title}\n${lines.join('\n')}`;
+      const mailtoHref = `mailto:support@succeedcapital.com?subject=${encodeURIComponent(`${title} (${ref})`)}&body=${encodeURIComponent(summaryText)}`;
+
+      if (window.SucceedCapitalToast?.success) {
+        window.SucceedCapitalToast.success('Enquiry Prepared', `Reference ${ref} is ready to send to SucceedCapital support.`);
+      }
+
+      if (!card) return;
+      const existingConfirm = card.querySelector('.sc-enquiry-confirm');
+      if (existingConfirm) existingConfirm.remove();
+
+      const confirmBox = document.createElement('div');
+      confirmBox.className = 'sc-enquiry-confirm';
+      confirmBox.setAttribute('role', 'status');
+      confirmBox.innerHTML = `
+        <div class="sc-enquiry-confirm-head">
+          <span>Enquiry Prepared · ${ref}</span>
+          <strong>Ready to dispatch to SucceedCapital.</strong>
+        </div>
+        <p>Use your email client below to send directly to <strong>support@succeedcapital.com</strong>, or copy the formatted request.</p>
+        <pre class="sc-enquiry-summary"></pre>
+        <div class="sc-enquiry-confirm-actions">
+          <a class="sc-btn-primary" href="#">Send via Email App ↗</a>
+          <button type="button" class="sc-btn-secondary" data-action="copy">Copy Details</button>
+          <button type="button" class="sc-btn-secondary" data-action="reset">Edit / New Enquiry</button>
+        </div>
+      `;
+      confirmBox.querySelector('.sc-enquiry-summary').textContent = summaryText;
+      confirmBox.querySelector('a.sc-btn-primary').setAttribute('href', mailtoHref);
+      confirmBox.querySelector('[data-action="copy"]').addEventListener('click', () => {
+        navigator.clipboard?.writeText(summaryText).then(() => {
+          if (window.SucceedCapitalToast?.success) {
+            window.SucceedCapitalToast.success('Copied', 'Enquiry summary copied to clipboard.');
+          }
+        }).catch(() => {});
+      });
+      confirmBox.querySelector('[data-action="reset"]').addEventListener('click', () => {
+        confirmBox.remove();
+        form.hidden = false;
+      });
+
+      form.hidden = true;
+      card.appendChild(confirmBox);
+    });
+  });
 }

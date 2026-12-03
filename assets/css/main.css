@@ -1815,7 +1815,7 @@ ul, ol {
 
 /* Compact Markets mega menu */
 .header .nav-markets>.dropdown-menu{width:min(740px,calc(100vw - 32px));grid-template-columns:220px minmax(0,1fr);gap:0;padding:0;overflow:hidden;border:1px solid rgba(15,31,24,.1);border-radius:16px;background:#fff;color:#121a17;box-shadow:0 20px 50px rgba(7,22,14,.18)}
-.market-menu-visual{min-height:328px;padding:0;border-radius:15px 0 0 15px;background:#032214 url('../../public/inner-heroes/submenu-image.png') center center/cover no-repeat}
+.market-menu-visual{min-height:328px;padding:0;border-radius:15px 0 0 15px;background:#032214 url('../../public/inner-heroes/submenu-image.webp') center center/cover no-repeat}
 .market-menu-visual>*{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .market-menu-content{padding:16px 18px 14px;display:flex;flex-direction:column;min-width:0}
 .market-menu-top{margin:0 0 10px;color:#68736d;font-size:.66rem;letter-spacing:.12em}

@@ -2991,7 +2991,7 @@
 #platforms .platform-spline-stage[data-state="ready"] .platform-scene-status { display:none; }
 
 /* Account invitation: natural-ratio artwork and a centred, measured content stack. */
-#open-account.section-open-account-banner{background-image:url('../../public/inner-heroes/backgroundimage.png');background-size:cover!important;background-position:center bottom!important;background-repeat:no-repeat;background-color:#ffffff;aspect-ratio:2160/728;width:100%;height:auto;min-height:0;max-height:none;padding:32px 24px;display:flex;align-items:center;justify-content:center;overflow:visible}
+#open-account.section-open-account-banner{background-image:url('../../public/inner-heroes/backgroundimage.webp');background-size:cover!important;background-position:center bottom!important;background-repeat:no-repeat;background-color:#ffffff;aspect-ratio:2160/728;width:100%;height:auto;min-height:0;max-height:none;padding:32px 24px;display:flex;align-items:center;justify-content:center;overflow:visible}
 #open-account .open-account-center-wrap{display:flex;flex-direction:column;align-items:center;width:72%;max-width:1100px;margin:0 auto;padding:0;gap:0;text-align:center;transform:none}
 #open-account .open-account-tag-pill{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:9px 20px;margin:0 0 22px;font-size:clamp(.7rem,.85vw,.9rem);line-height:1.4;letter-spacing:.13em;font-weight:750}
 #open-account .open-account-tag-pill svg{width:17px;height:17px;flex-shrink:0}
@@ -3033,7 +3033,7 @@
 
 /* ==========================================================================
    HERO SECTION: CLEAN LIGHT 3D GLOBE (MATCHING REFERENCE IMAGE)
-   Background: public/inner-heroes/home-hero-bg.png
+   Background: public/inner-heroes/home-hero-bg.webp
    ========================================================================== */
 
 .hero-light-globe {
@@ -3042,7 +3042,7 @@
   min-height: 100vh;
   min-height: 100dvh;
   background-color: #FFFFFF;
-  background-image: url('../../public/inner-heroes/home-hero-bg.png');
+  background-image: url('../../public/inner-heroes/home-hero-bg.webp');
   background-size: cover;
   background-position: right center;
   background-repeat: no-repeat;
@@ -4917,11 +4917,11 @@
 
 /* ==========================================================================
    TRADE GLOBAL MARKETS WITH CONFIDENCE (#cta-opportunity.cta-confidence-section)
-   Uses public/inner-heroes/bgimg1.png with vertical green rule & clean CTAs
+   Uses public/inner-heroes/bgimg1.webp with vertical green rule & clean CTAs
    ========================================================================== */
 #cta-opportunity.cta-confidence-section {
   position: relative;
-  background: #04090d url('../../public/inner-heroes/bgimg1.png') no-repeat center right;
+  background: #04090d url('../../public/inner-heroes/bgimg1.webp') no-repeat center right;
   background-size: cover;
   padding: 96px 0 104px;
   min-height: 500px;
